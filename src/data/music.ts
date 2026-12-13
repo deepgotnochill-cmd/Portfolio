@@ -1,0 +1,22 @@
+export const music = [
+  {"title":"Can't Hold Us","artist":"Macklemore, Ryan Lewis, Ray Dalton","id":"3bidbhpOYeV4knp8AIu8Xn","art":"98a02fef3a8b1d80a0f164ec"},
+  {"title":"Dilhaara","artist":"OutStation","id":"43RMan6JJampgJy3u7Dqjj","art":"526cfac8f8611e98b178cefa"},
+  {"title":"Darkhaast","artist":"Mithoon, Arijit Singh, Sunidhi Chauhan","id":"1awtp7rf6ajhGY9BgzCHeZ","art":"e7fe7d656750737e8d369f95"},
+  {"title":"One Kiss","artist":"Calvin Harris, Dua Lipa","id":"7ef4DlsgrMEH11cDZd32M6","art":"d09f96d82310d4d77c14c108"},
+  {"title":"Yellow","artist":"Coldplay","id":"3AJwUDP919kvQ9QcozQPxg","art":"9164bafe9aaa168d93f4816a"},
+  {"title":"Reflections","artist":"The Neighbourhood","id":"2xql0pid3EUwW38AsywxhV","art":"9b6ac98a52f62d5cb473da40"},
+  {"title":"Those Eyes","artist":"New West","id":"50x1Ic8CaXkYNvjmxe3WXy","art":"1bb5dc21200bfc56d8f7ef41"},
+  {"title":"Line Without a Hook","artist":"Ricky Montgomery","id":"5NvOZCjZaGGGL597exlQWv","art":"5d0b970342518ac22be8e844"},
+  {"title":"Car's Outside","artist":"James Arthur","id":"0otRX6Z89qKkHkQ9OqJpKt","art":"f740f5f279648d0a1147e6a6"},
+  {"title":"Love Me Not","artist":"Ravyn Lenae","id":"1UNEuG9DYOWiikf00ayr52","art":"33b05d358247bbe9971370f2"},
+  {"title":"No Lie","artist":"Sean Paul, Dua Lipa","id":"48QmG1dfvMuYLxMPt7KSRA","art":"2d564195ed3dd7b70d64862c"},
+  {"title":"Danza Kuduro","artist":"Lucenzo, Don Omar","id":"0rCxlp7KdpW1JR8uG6Uno0","art":"e735b1d6f3b7d27654794d44"},
+  {"title":"Jeno Tomari Kache","artist":"Ash King, Arindom, Prasen","id":"6Q0LyDux0ZBbuxWfCKxg7V","art":"bef9f48f1c15ddeb53348d64"},
+  {"title":"Theher Ja","artist":"Garvit - Priyansh","id":"62G4WNFaG4HlsD5it4kgsw","art":"b9b56a91fa328950bc1b05ac"},
+  {"title":"Tenu Sang Rakhna","artist":"Achint, Arijit Singh, Anumita Nadesan","id":"67oNO9GjcDn7NO08lg08jj","art":"e461b9dfdf50466bc608a280"},
+  {"title":"Samjhawan","artist":"Jawad Ahmad, Shaarib Toshi, Arijit Singh","id":"0rk2X5TAhraBC5aCIXK2Rq","art":"8a7ae7092464f6685355dc3c"},
+  {"title":"Dream Lantern (Hindi Version)","artist":"Anny K","id":"01XizpywBhoFOGAjwyeVic","art":"75a6e70c17b0dd2a6fdb2de6"},
+  {"title":"Bin Tere","artist":"Vishal-Shekhar, Shafqat Amanat Ali, Sunidhi Chauhan","id":"3bZPdEskcnMdepwCaDSJRl","art":"1992dd7b33baf5887ea4a1ec"},
+  {"title":"Safar","artist":"Bayaan, Sherazam","id":"0q4442eIt44kTWEhkoTlh8","art":"b0e468596edd122e283259db"},
+  {"title":"Rabba","artist":"Mohit Chauhan","id":"5jOHD4c6UayVZn9Xm7IvyO","art":"2317f776cff461790cba7222"}
+] as const
