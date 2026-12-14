@@ -106,17 +106,40 @@ export default function Music() {
   const [index, select] = useState<number | null>(null)
   const [hovered, setHovered] = useState<number | null>(null)
   const [paused, freeze] = useState(false)
+  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const track = index === null ? null : music[index]
   const hoveredTrack = hovered === null ? null : music[hovered]
   const captionTrack = hoveredTrack ?? track
+
+  useEffect(() => {
+    return () => {
+      if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current)
+    }
+  }, [])
+
+  const handleHoverStart = (i: number) => {
+    setHovered(i)
+    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current)
+    hoverTimerRef.current = setTimeout(() => {
+      select(i)
+    }, 150)
+  }
+
+  const handleHoverEnd = () => {
+    setHovered(null)
+    if (hoverTimerRef.current) {
+      clearTimeout(hoverTimerRef.current)
+      hoverTimerRef.current = null
+    }
+  }
 
   const change = (delta: number) =>
     select((i) => ((i ?? 0) + delta + music.length) % music.length)
 
   return (
     <div className="musicBand" id="music">
-      {/* Level, Full-Bleed Album Strip */}
+      {/* Level, Full-Bleed HD Album Strip */}
       <div
         className="relative w-full overflow-x-clip py-6"
         style={{
@@ -129,6 +152,7 @@ export default function Music() {
         <div
           className="flex w-max gap-6 sm:gap-8 animate-song-marquee"
           style={{
+            animationDuration: '90s',
             animationPlayState: paused ? 'paused' : undefined,
           }}
         >
@@ -147,8 +171,8 @@ export default function Music() {
                     aria-label={'Play ' + title + ' by ' + artist}
                     tabIndex={n ? -1 : 0}
                     onClick={() => select(i)}
-                    onMouseEnter={() => setHovered(i)}
-                    onMouseLeave={() => setHovered(null)}
+                    onMouseEnter={() => handleHoverStart(i)}
+                    onMouseLeave={handleHoverEnd}
                     whileHover={{ y: -4 }}
                     transition={{ type: 'spring', stiffness: 360, damping: 26 }}
                     className="group relative shrink-0 w-[220px] sm:w-[270px] aspect-[16/10] rounded-2xl focus:outline-none cursor-pointer"
@@ -183,7 +207,7 @@ export default function Music() {
                       )}
                     </AnimatePresence>
 
-                    {/* Full-Bleed Artwork Card */}
+                    {/* Full-Bleed HD Artwork Card */}
                     <div
                       className={`relative h-full w-full overflow-hidden rounded-2xl bg-[#024950] transition-all duration-300 ${
                         isActive
@@ -192,11 +216,17 @@ export default function Music() {
                       }`}
                     >
                       <img
-                        src={'https://i.scdn.co/image/ab67616d00004851' + art}
+                        src={'https://i.scdn.co/image/ab67616d0000b273' + art}
                         loading="lazy"
                         alt={`${title} — ${artist}`}
                         onError={(e) => {
-                          e.currentTarget.hidden = true
+                          const img = e.currentTarget
+                          if (!img.dataset.fallback) {
+                            img.dataset.fallback = '1'
+                            img.src = 'https://i.scdn.co/image/ab67616d00004851' + art
+                          } else {
+                            img.hidden = true
+                          }
                         }}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                       />
@@ -213,7 +243,7 @@ export default function Music() {
       <small className="mt-4 block text-center tracking-[0.2em]">
         {captionTrack
           ? `${captionTrack.title} — ${captionTrack.artist}`
-          : "A FEW SONGS I CAN RECOMMEND IF YOU'RE LOOKING FOR SOME FRESH TUNES :)"}
+          : 'CURATED FOCUS & LATE-NIGHT CODING TRACKS'}
       </small>
 
       {/* Existing Controls */}
