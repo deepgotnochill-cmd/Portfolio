@@ -56,7 +56,7 @@ export default function Header({ resume, menu }: { resume: () => void; menu: () 
           <span>Contact Me</span>
         </Link>
 
-        {/* Center: Floating Gooey Pill Dock (Desktop) */}
+        {/* Center: Floating Gooey Pill Dock (Desktop Only) */}
         <nav
           aria-label="Portfolio"
           onMouseLeave={() => setHovered(null)}
