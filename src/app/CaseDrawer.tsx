@@ -32,8 +32,10 @@ function Sandbox({project}:{project:Project}){
 
 export default function CaseDrawer({closeMenu}:{closeMenu:()=>void}){
  const dialog=useRef<HTMLDialogElement>(null)
+ const returnPath=useRef<string|null>(null)
  const [project,select]=useState<Project|null>(null)
  const [live,preview]=useState(false)
+
  useEffect(()=>{
   function follow(e:MouseEvent){
    if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!(e.target instanceof Element))return
@@ -45,18 +47,40 @@ export default function CaseDrawer({closeMenu}:{closeMenu:()=>void}){
    e.stopPropagation()
    closeMenu()
    preview(false)
+   returnPath.current=location.pathname+location.search+location.hash
+   history.pushState({caseSlug:item.slug},'','/projects/'+item.slug)
    select(item)
   }
+  function onPopState(){
+   if(dialog.current?.open){
+    returnPath.current=null
+    dialog.current.close()
+   }
+  }
   document.addEventListener('click',follow,true)
-  return ()=>document.removeEventListener('click',follow,true)
+  window.addEventListener('popstate',onPopState)
+  return ()=>{
+   document.removeEventListener('click',follow,true)
+   window.removeEventListener('popstate',onPopState)
+  }
  },[closeMenu])
+
  useEffect(()=>{
   if(project&&dialog.current){
    dialog.current.showModal()
    dialog.current.scrollTop=0
   }
  },[project])
- return <dialog ref={dialog} className="caseDrawer" aria-labelledby="case-title" onClose={()=>select(null)}
+
+ function handleClose(){
+  if(returnPath.current&&location.pathname.startsWith('/projects/')){
+   history.replaceState(null,'',returnPath.current)
+  }
+  returnPath.current=null
+  select(null)
+ }
+
+ return <dialog ref={dialog} className="caseDrawer" aria-labelledby="case-title" onClose={handleClose}
   onClick={e=>{if(e.target===dialog.current)dialog.current?.close()}}>
   {project&&<div className="casePaper">
    <div className="caseTop"><small>{project.year} · {project.category}</small>

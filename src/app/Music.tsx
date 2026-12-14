@@ -106,33 +106,10 @@ export default function Music() {
   const [index, select] = useState<number | null>(null)
   const [hovered, setHovered] = useState<number | null>(null)
   const [paused, freeze] = useState(false)
-  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const track = index === null ? null : music[index]
   const hoveredTrack = hovered === null ? null : music[hovered]
   const captionTrack = hoveredTrack ?? track
-
-  useEffect(() => {
-    return () => {
-      if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current)
-    }
-  }, [])
-
-  const handleHoverStart = (i: number) => {
-    setHovered(i)
-    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current)
-    hoverTimerRef.current = setTimeout(() => {
-      select(i)
-    }, 150)
-  }
-
-  const handleHoverEnd = () => {
-    setHovered(null)
-    if (hoverTimerRef.current) {
-      clearTimeout(hoverTimerRef.current)
-      hoverTimerRef.current = null
-    }
-  }
 
   const change = (delta: number) =>
     select((i) => ((i ?? 0) + delta + music.length) % music.length)
@@ -171,8 +148,8 @@ export default function Music() {
                     aria-label={'Play ' + title + ' by ' + artist}
                     tabIndex={n ? -1 : 0}
                     onClick={() => select(i)}
-                    onMouseEnter={() => handleHoverStart(i)}
-                    onMouseLeave={handleHoverEnd}
+                    onMouseEnter={() => setHovered(i)}
+                    onMouseLeave={() => setHovered(null)}
                     whileHover={{ y: -4 }}
                     transition={{ type: 'spring', stiffness: 360, damping: 26 }}
                     className="group relative shrink-0 w-[220px] sm:w-[270px] aspect-[16/10] rounded-2xl focus:outline-none cursor-pointer"
@@ -243,7 +220,7 @@ export default function Music() {
       <small className="mt-4 block text-center tracking-[0.2em]">
         {captionTrack
           ? `${captionTrack.title} — ${captionTrack.artist}`
-          : 'CURATED FOCUS & LATE-NIGHT CODING TRACKS'}
+          : 'CURATED FOCUS & LATE-NIGHT CODING TRACKS · CLICK ANY TRACK TO PLAY'}
       </small>
 
       {/* Existing Controls */}

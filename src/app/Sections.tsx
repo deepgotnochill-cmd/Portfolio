@@ -162,6 +162,7 @@ export function Contact() {
   const [status, notify] = useState('')
   const [sending, setSending] = useState(false)
   const [sentMsg, setSentMsg] = useState('')
+  const [fallbackHref, setFallbackHref] = useState('')
   const formRef = useRef<HTMLFormElement>(null)
 
   const directGmail = gmailComposeUrl(p.email, 'Hey Deep — reaching out from your portfolio', '')
@@ -184,35 +185,39 @@ export function Contact() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const data = new FormData(e.currentTarget)
-    const name = String(data.get('name') || '')
-    const email = String(data.get('email') || '')
-    const message = String(data.get('message') || '')
+    const name = String(data.get('name') || '').trim()
+    const email = String(data.get('email') || '').trim()
+    const message = String(data.get('message') || '').trim()
+    const website = String(data.get('website') || '').trim()
 
     setSending(true)
     setSentMsg('')
+    setFallbackHref('')
+
+    const subject = `${topic} inquiry from ${name}`
+    const body = `${message}\n\n— ${name} (${email})`
+    const composeUrl = gmailComposeUrl(p.email, subject, body)
 
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, topic, message }),
+        body: JSON.stringify({ name, email, topic, message, website }),
       })
       const json = await res.json()
 
       if (json.ok) {
         setSentMsg("Message sent directly to Deep's inbox!")
         formRef.current?.reset()
+      } else if (res.status === 400) {
+        setSentMsg(json.error || 'Please check your name, email, and message.')
       } else {
-        const subject = `${topic} inquiry from ${name}`
-        const body = `${message}\n\n— ${name} (${email})`
-        window.open(gmailComposeUrl(p.email, subject, body), '_blank', 'noopener,noreferrer')
-        setSentMsg('Opened Gmail with your message pre-filled!')
+        setFallbackHref(composeUrl)
+        setSentMsg('Direct email delivery is offline right now — click below to send via Gmail.')
       }
     } catch {
-      const subject = `${topic} inquiry from ${name}`
-      const body = `${message}\n\n— ${name} (${email})`
-      window.open(gmailComposeUrl(p.email, subject, body), '_blank', 'noopener,noreferrer')
-      setSentMsg('Opened Gmail with your message pre-filled!')
+      setFallbackHref(composeUrl)
+      setSentMsg('Could not reach the server — click below to send via Gmail.')
     } finally {
       setSending(false)
     }
@@ -243,6 +248,7 @@ export function Contact() {
             </button>
           ))}
         </div>
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
         <label>
           Name
           <input name="name" required autoComplete="name" maxLength={90} />
@@ -260,15 +266,15 @@ export function Contact() {
             {sending ? 'SENDING...' : 'SEND MESSAGE →'}
           </button>
           <a
-            href={directGmail}
+            href={fallbackHref || directGmail}
             {...ext}
             className="inline-flex items-center gap-2 rounded-full border border-[#0FA4AF]/35 bg-[#024950]/70 px-4 py-2.5 font-mono text-xs tracking-wider text-[#AFDDE5] transition hover:border-[#0FA4AF] hover:text-white"
           >
             <Mail size={14} />
-            <span>OPEN IN GMAIL ↗</span>
+            <span>{fallbackHref ? 'SEND PRE-FILLED IN GMAIL ↗' : 'OPEN IN GMAIL ↗'}</span>
           </a>
         </div>
-        <p role="status">{sentMsg || 'Sends directly or opens pre-filled in Gmail.'}</p>
+        <p role="status">{sentMsg || 'Sends directly to Deep’s inbox or via Gmail.'}</p>
       </form>
     </div>
   )
