@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 import React, { useState, useRef } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'

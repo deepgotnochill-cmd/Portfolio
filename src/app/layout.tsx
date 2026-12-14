@@ -1,4 +1,4 @@
-﻿import {display,archiveFonts} from '@display'
+import {display,archiveFonts} from '@display'
 import './globals.css'
 import './archive/archive.css'
 import './express.css'
