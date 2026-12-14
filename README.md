@@ -1,38 +1,55 @@
-# Deep Datta Chaudhury
+# Deep Datta Chaudhury / Portfolio
 
-Use Node.js 22.18+ and npm. Extract the ZIP, then run the following in the folder containing package.json.
+[Live portfolio](https://deepdattachaudhury.vercel.app/) · [Work](https://deepdattachaudhury.vercel.app/#work) · [Archive](https://deepdattachaudhury.vercel.app/archive)
 
-```powershell
+A personal engineering portfolio covering repository intelligence, computer vision and embedded systems. Start with a working demo, read the design decisions behind it, or search the archive by tool, issuer or year.
+
+## Architecture
+
+| Path | Responsibility |
+| --- | --- |
+| `src/data/portfolio.ts` | Typed project records, credentials, activities, music and profile links. The archive derives its search index from these records. |
+| `src/app/` | Next.js App Router pages, shared navigation, command palette and metadata. |
+| `src/app/projects/[slug]/` | Statically generated case studies. Source and live actions appear when the project supplies a URL. |
+| `src/app/archive/` | Search, category filters, showcase and compact index views. |
+| `scripts/` | Local entry creation through the CLI and development studio. |
+
+TypeScript and React power the site. Tailwind CSS and route styles define the layout. Framer Motion handles scroll interactions, and Lenis provides optional smooth scrolling.
+
+## Type and motion
+
+Anton sets the two-line name and section titles. Instrument Serif carries italic accents, Inter handles body copy, and JetBrains Mono labels the index. Next.js self-hosts the Google fonts at build time.
+
+The canvas uses `#061316`, with `#003135` panels and `#024950` elevated surfaces. Ice `#F4FBFC` and mist `#AFDDE5` carry text. Terracotta `#964734` marks active controls and cyan `#0FA4AF` tracks progress.
+
+The name ships in the initial HTML. A 550 ms horizontal entrance runs without a blocking loader. Reduced motion disables the entrance and ticker. The cursor follower requires a fine pointer and hover.
+
+## Performance targets
+
+Aim for LCP under 1.2 s, CLS at or below 0.1 and INP at or below 200 ms at the 75th percentile. These are targets. Check production field data separately for mobile and desktop. Test the home and archive routes at 360, 375, 768 and 1440 px, including keyboard navigation and reduced motion.
+
+## Local development
+
+Use Node.js 22.18+ and npm.
+
+```sh
+git clone https://github.com/deepgotnochill-cmd/Portfolio.git
+cd Portfolio
 npm ci
 npm run dev -- --hostname 127.0.0.1
 ```
 
-Open http://127.0.0.1:3000 and http://127.0.0.1:3000/studio. Keep the development server private because Studio writes to the source tree. Production returns 404 for Studio and rejects saves.
+Open [localhost:3000](http://127.0.0.1:3000). Use `npm run add` or the [local studio](http://127.0.0.1:3000/studio) to add entries. Keep the development server private because the editor writes to the source tree. Commit uploaded images alongside the data changes.
 
-## Personalize
-
-- Public contact and social links are configured in `src/data/portfolio.ts`.
-- Replace `public/resume.pdf` when your résumé changes. The included one-page draft uses the supplied facts.
-- Add `public/deep-datta-chaudhury.jpg` for the résumé portrait and Person schema. Rebuild after adding it.
-- Place screenshots in `public/uploads/` and reference them as `/uploads/filename.webp` in `src/data/portfolio.ts`. The CLI and Studio copy images automatically.
-- The portfolio file also contains interests, music, coursework and video entries.
-- Review your birth date in `src/app/layout.tsx` before publishing. Structured data is public. Review the architecture write-ups and résumé for accuracy.
-
-## Publish entries
-
-Run `npm run add` or use Studio. Choose a type, fill in the fields, use commas between tags and vertical bars between architecture stages. Videos need a YouTube watch or share URL and a duration like 4:30. Images must be JPG, PNG or WebP under 800 KB. Save once, then check the entry on the home page. The searchable archive is derived from the typed lists in the same file. The contact form opens a prefilled email draft using the visitor's mail app. Entries append to their typed module. Edit the module directly to revise or remove an entry. Commit the data file and uploaded image together.
-
-## Launch
-
-Set NEXT_PUBLIC_SITE_URL to your HTTPS origin with no path in .env.local and your hosting environment before building. Otherwise generated links point to localhost. Use a Next.js host with Node.js support at the domain root.
-
-```powershell
-npx tsc --noEmit
-npm run build
+```sh
+npx tsc --noEmit && npm run build
 npm start
 ```
 
-Check /robots.txt, /sitemap.xml, /opengraph-image, /archive and each project. Submit the deployed sitemap to Google Search Console. Indexing and search position are not guaranteed.
+For offline font builds, set `OFFLINE_FONTS=1` in your shell. This selects bundled Geist fonts. Leave it unset on Vercel.
 
-The connected build uses next/font/google for Instrument Serif and Lenis for scrolling. If Google Fonts is unreachable, set $env:OFFLINE_FONTS="1" in PowerShell before building or running dev. The offline build uses bundled Geist and Geist Mono. If Lenis is missing, the app preserves native scrolling. The reduced-motion preference turns off inertia, parallax and the ticker. Verify the font paths when upgrading Next. Reduced motion skips the intro. Clear the ddc sessionStorage key to replay it.
+## Vercel
 
+Import `deepgotnochill-cmd/Portfolio` with the Next.js preset, repository root and `main` as the production branch. Use `npm run build` and the default output directory. The canonical origin defaults to `https://deepdattachaudhury.vercel.app`. Set `NEXT_PUBLIC_SITE_URL` only when changing the public origin.
+
+Review a preview deployment before merging. After production deploys, check the [archive](https://deepdattachaudhury.vercel.app/archive), [sitemap](https://deepdattachaudhury.vercel.app/sitemap.xml), [robots file](https://deepdattachaudhury.vercel.app/robots.txt) and [share image](https://deepdattachaudhury.vercel.app/opengraph-image). Confirm that `/studio` returns 404 in production.
