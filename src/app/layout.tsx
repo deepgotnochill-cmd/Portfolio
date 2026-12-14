@@ -1,4 +1,4 @@
-import {display,archiveFonts} from '@display'
+﻿import {display,archiveFonts} from '@display'
 import './globals.css'
 import './archive/archive.css'
 import './express.css'
@@ -13,26 +13,42 @@ import {profile as p,highlights,socials,skills} from '@/data/portfolio'
 import {certificates} from '@/data/portfolio'
 import {Shell} from './ui'
 import {base} from './site'
+
 const sans=local({src:'../../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2',variable:'--sans',weight:'100 900',adjustFontFallback:false})
 const mono=local({src:'../../node_modules/next/dist/next-devtools/server/font/geist-mono-latin.woff2',variable:'--mono',adjustFontFallback:false})
-const title=p.name+' | AI, Full-Stack & Robotics Projects'
+
+const siteName='Deep Datta Chaudhury Portfolio'
+const title='Deep Datta Chaudhury Portfolio | IIT Guwahati & DDUC, University of Delhi'
+const seoDescription='Portfolio of Deep Datta Chaudhury — B.Sc. (Hons.) Data Science & AI at IIT Guwahati (IITG) and B.Sc. (Hons.) Electronics at Deen Dayal Upadhyaya College (DDUC), University of Delhi. AI, Full-Stack & Robotics projects.'
+
 export const metadata:Metadata={
- metadataBase:new URL(base),title:{default:title,template:'%s | '+p.name},
- description:p.description,authors:[{name:p.name,url:base}],creator:p.name,
- openGraph:{type:'website',siteName:p.name,title,description:p.description,url:base},
- twitter:{card:'summary_large_image'},
+ metadataBase:new URL(base),
+ title:{default:title,template:'%s | '+siteName},
+ description:seoDescription,
+ authors:[{name:p.name,url:base}],
+ creator:p.name,
+ openGraph:{
+  type:'website',
+  siteName,
+  title,
+  description:seoDescription,
+  url:base,
+  images:[{url:'/logo.jpg',alt:siteName}]
+ },
+ twitter:{card:'summary_large_image',title,description:seoDescription,images:['/logo.jpg']},
  robots:{index:true,follow:true,googleBot:{'max-image-preview':'large'}}
 }
+
 export default function Layout({children}:{children:React.ReactNode}){
 const portrait=existsSync('public/deep-datta-chaudhury.jpg')
 const person={'@type':'Person','@id':base+'/#deep',name:p.name,url:base,
  alternateName:['deepdattachaudhury','deepgotnochill-cmd','deep.logarithm'],
- description:p.description,homeLocation:{'@type':'Place',name:p.location},
+ description:seoDescription,homeLocation:{'@type':'Place',name:p.location},
  alumniOf:{'@type':'School',name:'Jermels Academy',address:'Siliguri, West Bengal, India'},
  affiliation:p.degrees.map(({school:name})=>({'@type':'CollegeOrUniversity',name})),
  knowsAbout:Object.values(skills),sameAs:[...socials.map(s=>s[1]),p.spotify],
  hasCredential:certificates.filter(c=>!c.tags.includes("Learning")).map(c=>({'@type':'EducationalOccupationalCredential',name:c.title,url:c.url})),
- image:portrait?base+'/deep-datta-chaudhury.jpg':undefined}
+ image:portrait?base+'/deep-datta-chaudhury.jpg':base+'/logo.jpg'}
 
 const showcase={
  '@type':'ItemList','@id':base+'/#work',name:'Featured engineering projects',
@@ -45,5 +61,5 @@ const showcase={
  }))
 }
 return <html lang="en" className={sans.variable+' '+mono.variable+' '+display.variable+' '+archiveFonts}><body>
-<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@graph':[person,showcase,{'@type':'WebSite','@id':base+'/#website',name:p.name,alternateName:'deepdattachaudhury',url:base,publisher:{'@id':base+'/#deep'}}]}).replace(/</g,'\\u003c')}}/>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@graph':[person,showcase,{'@type':'WebSite','@id':base+'/#website',name:siteName,alternateName:[p.name,'deepdattachaudhury'],url:base,publisher:{'@id':base+'/#deep'}}]}).replace(/</g,'\\u003c')}}/>
 <Shell portrait={portrait}>{children}</Shell></body></html>}
