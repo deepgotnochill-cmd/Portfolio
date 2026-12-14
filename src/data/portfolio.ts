@@ -1,7 +1,7 @@
 export const profile = {
  degrees:[
-   {title:'B.Sc. (Hons.) Electronics',school:'Deen Dayal Upadhyaya College, University of Delhi'},
-   {title:'B.Sc. (Hons.) Data Science & Artificial Intelligence',school:'IIT Guwahati'}
+   {title:'B.Sc. (Hons.) in Electronics',focus:'Semiconductor physics, embedded systems and hardware-software co-design.',school:'Deen Dayal Upadhyaya College, University of Delhi'},
+   {title:'B.Sc. (Hons.) in Data Science & AI',focus:'Machine learning, statistical modeling and Python/C++ systems.',school:'IIT Guwahati'}
  ],
  telemetry:'NEW DELHI ↔ IIT GUWAHATI · B.SC. ELECTRONICS & DS/AI',
  focus:[
@@ -11,7 +11,7 @@ export const profile = {
  name:"Deep Datta Chaudhury", github:"https://github.com/deepgotnochill-cmd",
  spotify:"https://open.spotify.com/user/bjpgwhzk99bmjs697z0xp0q6r", linkedin:"https://www.linkedin.com/in/deep-datta-chaudhury-99a7743a1", youtube:"https://www.youtube.com/channel/UCpAsa2RpG9uIiXG6BPauzsQ", instagram:"https://instagram.com/deep.logarithm", email:"dattachaudhurydeep17@gmail.com",
  duolingo:{username:"",url:"",streakDays:0,totalXp:0,learning:"Japanese"},
- age:18, location:"New Delhi, India", githubHandle:"deepgotnochill-cmd", instagramHandle:"@deep.logarithm", spotifyHandle:"Deepx69", status:"Open to AI, Systems & Research Collaborations — DM or Email", hometown:"Siliguri, West Bengal", bio:"Code. Learn. Improve. Repeat.", stats:{repos:8,stars:8,contributions:352,badge:"Quickdraw",followers:846,connections:"500+"}, goal:"GATE & M.Tech in Deep Tech / Systems Engineering", available:true,
+ age:18, location:"New Delhi, India", githubHandle:"deepgotnochill-cmd", instagramHandle:"@deep.logarithm", spotifyHandle:"Deepx69", status:"Open to AI, Systems & Research Collaborations — DM or Email", hometown:"Siliguri, West Bengal", bio:"Code. Learn. Improve. Repeat.", stats:{repos:8,stars:8,contributions:352,badge:"Quickdraw",followers:846,connections:"500+"}, goal:"GATE & M.Tech in Embedded Systems / AI", available:true,
  description:"Deep Datta Chaudhury (@deepgotnochill-cmd) builds Revlyth, Bahi Atlas and AquaNova. Explore his AI, software and robotics projects at IIT Guwahati and the University of Delhi."
 }
 export const socials=Object.entries({GitHub:profile.github,LinkedIn:profile.linkedin,YouTube:profile.youtube,Duolingo:profile.duolingo.url,Instagram:profile.instagram}).filter(([,url])=>url.startsWith("https://"))
@@ -24,22 +24,217 @@ export const skills={
  "Design & tools":"Figma-style UI, Canva, SVG, Unity, Git, GitHub, PowerShell, GitHub Pages, Cloudflare Workers"
 }
 export type Entry={title:string,summary:string,tags:string[],url?:string,image?:string,year?:string}
-export const filters=['AI & ML','Full-Stack','Hardware & IoT','Games & CV','Coursework'] as const
-export type Project=Entry & {slug:string,category:typeof filters[number],field:string,problem:string,solution:string,architecture:string[],live?:string,stars?:number}
+export const filters=['AI & ML','Full-Stack','Embedded & IoT','AI & Computer Vision','Robotics','Games & CV','Coursework'] as const
+export type Project=Entry & {id?:string,subtitle?:string,repoUrl?:string,liveUrl?:string,slug:string,category:typeof filters[number],field:string,problem:string,solution:string,architecture:string[],live?:string,stars?:number}
 export type Video=Entry & {videoId:string,duration:string}
 
 
 export const projects:Project[]=[
-{slug:"revlyth",title:"Revlyth",stars:4,year:"2026",category:"AI & ML",field:"AI & Developer Tools",summary:"An AI-powered GitHub repository intelligence platform. Explore commit history and interactive file maps, then follow each source citation to the exact revision it references.",problem:"A list of commits tells you which files changed. It takes more digging to see what those changes mean for a project.",solution:"Revlyth, formerly DevLens AI, pairs AI explanations with repository structure, maintenance signals and branch or commit comparisons in a monochrome workspace.",architecture:["GitHub repository and comparison data","FastAPI analysis and retrieval with PostgreSQL and pgvector","Next.js interface for exploring findings and changes"],tags:["Next.js 16","React 19","TypeScript","FastAPI","PostgreSQL","pgvector"],url:"https://github.com/deepgotnochill-cmd/Revlyth",live:"https://deepgotnochill-cmd.github.io/Revlyth/"},
-{slug:"bahi-atlas",title:"Bahi Atlas",stars:1,live:"https://deepgotnochill-cmd.github.io/BahiAtlas/",year:"2026",category:"Full-Stack",field:"FinTech & full-stack",summary:"A personal finance ledger inspired by the Indian bahi-khata, with decisions calculated down to the paise.",problem:"Rounding errors can creep into totals when software treats rupees as floating-point values.",solution:"Both editions represent money in integer paise. The ledger connects each transaction to the financial decisions it affects.",architecture:["Transaction entry in Next.js","Integer-paise calculations shared across editions","Browser storage or authenticated persistence with NextAuth, Prisma and PostgreSQL","Recharts ledger views"],tags:["Next.js","TypeScript","Prisma","PostgreSQL","Framer Motion"],url:"https://github.com/deepgotnochill-cmd/BahiAtlas"},
-{slug:"aquanova",title:"AquaNova",url:"https://github.com/deepgotnochill-cmd/32BASED-Water-Leak-Detection-System",year:"2026",category:"Hardware & IoT",field:"IoT & embedded systems",summary:"Distributed leak detection for water pipelines, built with Team Aqua for Smart India Hackathon.",problem:"A change in water flow at one point gives little information about where a leak might be.",solution:"Compare readings across ESP32 nodes to narrow the search to a section of pipe and highlight it on a 3D simulation dashboard.",architecture:["Flow and pressure sensors","Distributed ESP32 telemetry","Leak localization and pipeline visualization"],tags:["ESP32","Flow sensors","Pressure sensors"]},
-{slug:"hand-frame-ar-studio",title:"Hand Frame AR Studio",year:"2026",category:"Games & CV",field:"Browser AR",summary:"Frame a word with your thumbs and index fingers and watch it move with your hands.",problem:"Animated text needs a stable reference in the camera image as your hands move.",solution:"Use the thumb and index landmarks to define a frame for the lettering on each update.",architecture:["Browser camera stream","MediaPipe fingertip landmarks","Animated lettering anchored to the hand frame"],tags:["MediaPipe","Browser AR"],url:"https://github.com/deepgotnochill-cmd/hand-frame-ar-studio"},
-{slug:"weathergpt",title:"WeatherGPT",year:"2026",category:"AI & ML",field:"Multi-agent AI · SIH 2026",summary:"Conversational forecasts and early warnings with multilingual voice support.",problem:"Numerical weather forecasts can be hard to interpret, especially across languages.",solution:"WeatherGPT uses multiple language-model agents to turn forecast data into answers people can ask for by voice.",architecture:["Numerical weather prediction datasets","Multi-agent interpretation of forecasts and disaster risks","Multilingual conversational voice interface"],tags:["LLMs","NWP","Voice"]},
-{slug:"the-mask-within",title:"The Mask Within",year:"2024–2025",stars:3,url:"https://github.com/deepgotnochill-cmd/the-mask-within",category:"Games & CV",field:"Game development",summary:"A school survival horror game with state-machine enemy AI in Unity.",problem:"How can an interactive environment sustain tension while giving the player control?",solution:"I explored that question through a school game project, building a playable survival horror experience in Unity.",architecture:["Player input","C# enemy state machine and gameplay logic","On-screen feedback"],tags:["Unity","C#","Survival horror"]},
-{slug:"airdraw-ai",title:"AirDraw AI",year:"2026",category:"Games & CV",field:"Computer vision",summary:"A webcam canvas that turns hand movements into digital ink.",problem:"Drawing in the air requires a way to separate intentional strokes from hand repositioning.",solution:"Track the hand in each webcam frame and use gestures to control when the canvas receives a stroke.",architecture:["Webcam frames","OpenCV hand tracking and gesture recognition","Real-time Python drawing canvas"],tags:["Python","OpenCV"]},
-{"slug":"cs50-python","title":"CS50 Python & Smart Expense CLI","year":"2026","category":"Coursework","field":"Programming","url":"https://github.com/deepgotnochill-cmd/cs50-python","tags":["Python"],"summary":"Harvard CS50P solutions and my command-line expense tracker.","problem":"How can I keep track of spending from a terminal?","solution":"I used Python to turn expense entries into a spending summary.","architecture":["Command-line input","Expense processing","Spending summary"]},
-{"slug":"cpp-practice","title":"C++ DSA & Problem Solving","year":"2026","category":"Coursework","field":"Programming","url":"https://github.com/deepgotnochill-cmd/cpp-practice","tags":["C++","STL"],"summary":"Competitive programming practice using the C++ Standard Template Library.","problem":"How can I turn a problem statement into a suitable algorithm?","solution":"I practise matching data structures and STL operations to the input constraints.","architecture":["Problem constraints","Container selection and algorithm","Computed output"]},
-{"slug":"c-programming-practice-iitg","title":"C Programming — IIT Guwahati","year":"2026","category":"Coursework","field":"Programming","url":"https://github.com/deepgotnochill-cmd/c-programming-practice-iitg","tags":["C"],"summary":"My C lab coursework for Data Science & AI at IIT Guwahati.","problem":"How do I turn lab requirements into working C programs?","solution":"I break each exercise into inputs, processing steps and expected outputs.","architecture":["Lab specification","C implementation","Output checks"]},
+  {
+    slug: "revlyth",
+    title: "Revlyth",
+    stars: 4,
+    year: "2026",
+    category: "AI & ML",
+    field: "AI & Developer Tools",
+    summary: "An AI-powered GitHub repository intelligence platform. Explore commit history and interactive file maps, then follow each source citation to the exact revision it references.",
+    problem: "A list of commits tells you which files changed. It takes more digging to see what those changes mean for a project.",
+    solution: "Revlyth, formerly DevLens AI, pairs AI explanations with repository structure, maintenance signals and branch or commit comparisons in a monochrome workspace.",
+    architecture: [
+      "GitHub repository and comparison data",
+      "FastAPI analysis and retrieval with PostgreSQL and pgvector",
+      "Next.js interface for exploring findings and changes"
+    ],
+    tags: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL",
+      "pgvector"
+    ],
+    url: "https://github.com/deepgotnochill-cmd/Revlyth",
+    live: "https://deepgotnochill-cmd.github.io/Revlyth/",
+    subtitle: "AI-Powered GitHub Repository Intelligence Platform"
+  },
+  {
+    slug: "bahi-atlas",
+    title: "BahiAtlas",
+    stars: 1,
+    year: "2026",
+    category: "Full-Stack",
+    field: "FinTech & full-stack",
+    summary: "A personal finance ledger inspired by the Indian bahi-khata, with decisions calculated down to the paise.",
+    problem: "Rounding errors can creep into totals when software treats rupees as floating-point values.",
+    solution: "Both editions represent money in integer paise. The ledger connects each transaction to the financial decisions it affects.",
+    architecture: [
+      "Transaction entry in Next.js",
+      "Integer-paise calculations shared across editions",
+      "Browser storage or authenticated persistence with NextAuth, Prisma and PostgreSQL",
+      "Recharts ledger views"
+    ],
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Framer Motion"
+    ],
+    url: "https://github.com/deepgotnochill-cmd/BahiAtlas",
+    subtitle: "Neo-Bahi-Khata Indian Personal Finance Platform"
+  },
+  {
+    slug: "aquanova",
+    title: "AquaNova",
+    url: "https://github.com/deepgotnochill-cmd/32BASED-Water-Leak-Detection-System",
+    year: "2026",
+    category: "Embedded & IoT",
+    field: "Embedded & IoT",
+    summary: "Smart ESP32-based water pipeline leak detection and localization system featuring real-time flow/pressure anomaly logic and an interactive 3D pipeline simulation dashboard.",
+    problem: "A change in water flow at one point gives little information about where a leak might be.",
+    solution: "Compare readings across ESP32 nodes to narrow the search to a section of pipe and highlight it on a 3D simulation dashboard.",
+    architecture: [
+      "ESP32 edge sensor polling & differential pressure threshold localization",
+      "Real-time 3D pipeline twin rendering node-level leak coordinates",
+      "Designed for municipal & campus distribution fault prevention (IIC-DDUC SIH Ideathon)"
+    ],
+    tags: [
+      "ESP32",
+      "C++",
+      "IoT Telemetry",
+      "3D Web Dashboard",
+      "Signal Processing"
+    ],
+    subtitle: "ESP32 Water Pipeline Leak Detection & 3D Telemetry Dashboard",
+    live: "https://deepgotnochill-cmd.github.io/32BASED-Water-Leak-Detection-System/"
+  },
+  {
+    slug: "hand-frame-ar-studio",
+    title: "Hand Frame AR Studio",
+    year: "2026",
+    category: "AI & Computer Vision",
+    field: "AI & Computer Vision",
+    summary: "Low-latency browser-based augmented reality studio that tracks 21-point hand landmarks in real time to frame, manipulate, and composite spatial overlays without native installs.",
+    problem: "Animated text needs a stable reference in the camera image as your hands move.",
+    solution: "Use the thumb and index landmarks to define a frame for the lettering on each update.",
+    architecture: [
+      "Real-time webcam landmark inference with gesture-state debouncing",
+      "Zero-install WebGL/Canvas spatial framing pipeline",
+      "Sub-frame coordinate smoothing for jitter-free AR manipulation"
+    ],
+    tags: [
+      "Computer Vision",
+      "Hand Landmark Tracking",
+      "WebGL / Canvas",
+      "JavaScript"
+    ],
+    url: "https://github.com/deepgotnochill-cmd/hand-frame-ar-studio",
+    subtitle: "Browser-Native Computer Vision & Spatial AR Canvas",
+    live: "https://deepgotnochill-cmd.github.io/hand-frame-ar-studio/"
+  },
+  {
+    slug: "e-yantra",
+    title: "e-Yantra Robotics (eYRC 2026-27)",
+    year: "2026–27",
+    category: "Robotics",
+    field: "IIT Bombay · Robotics",
+    subtitle: "IIT Bombay Autonomous Robotics & CoppeliaSim Control Pipeline",
+    summary: "As a participant in IIT Bombay’s e-Yantra Robotics Competition, I study how to balance a rotary inverted pendulum in CoppeliaSim.",
+    problem: "The pendulum tips away from vertical even after a small disturbance. The rotating arm has to correct the motion without driving it into a larger swing.",
+    solution: "I compare PID and LQR control in simulation and tune the response using the angle and velocity of the pendulum.",
+    architecture: [
+      "Read joint positions and angular velocities from CoppeliaSim",
+      "Compute a corrective motor command with PID or state feedback",
+      "Compare settling time and overshoot across simulation runs"
+    ],
+    tags: [
+      "CoppeliaSim",
+      "Python",
+      "PID",
+      "LQR"
+    ]
+  },
+  {
+    slug: "the-mask-within",
+    title: "The Mask Within",
+    year: "2024–2025",
+    stars: 3,
+    url: "https://github.com/deepgotnochill-cmd/the-mask-within",
+    category: "Games & CV",
+    field: "Game development",
+    summary: "A school survival horror game with state-machine enemy AI in Unity.",
+    problem: "How can an interactive environment sustain tension while giving the player control?",
+    solution: "I explored that question through a school game project, building a playable survival horror experience in Unity.",
+    architecture: [
+      "Player input",
+      "C# enemy state machine and gameplay logic",
+      "On-screen feedback"
+    ],
+    tags: [
+      "Unity",
+      "C#",
+      "Survival horror"
+    ],
+    subtitle: "Unity & C# Survival-Horror Game"
+  },
+  {
+    slug: "cs50-python",
+    title: "CS50 Python & Smart Expense CLI",
+    year: "2026",
+    category: "Coursework",
+    field: "Programming",
+    url: "https://github.com/deepgotnochill-cmd/cs50-python",
+    tags: [
+      "Python"
+    ],
+    summary: "Harvard CS50P solutions and my command-line expense tracker.",
+    problem: "How can I keep track of spending from a terminal?",
+    solution: "I used Python to turn expense entries into a spending summary.",
+    architecture: [
+      "Command-line input",
+      "Expense processing",
+      "Spending summary"
+    ]
+  },
+  {
+    slug: "cpp-practice",
+    title: "C++ DSA & Problem Solving",
+    year: "2026",
+    category: "Coursework",
+    field: "Programming",
+    url: "https://github.com/deepgotnochill-cmd/cpp-practice",
+    tags: [
+      "C++",
+      "STL"
+    ],
+    summary: "Competitive programming practice using the C++ Standard Template Library.",
+    problem: "How can I turn a problem statement into a suitable algorithm?",
+    solution: "I practise matching data structures and STL operations to the input constraints.",
+    architecture: [
+      "Problem constraints",
+      "Container selection and algorithm",
+      "Computed output"
+    ]
+  },
+  {
+    slug: "c-programming-practice-iitg",
+    title: "C Programming — IIT Guwahati",
+    year: "2026",
+    category: "Coursework",
+    field: "Programming",
+    url: "https://github.com/deepgotnochill-cmd/c-programming-practice-iitg",
+    tags: [
+      "C"
+    ],
+    summary: "My C lab coursework for Data Science & AI at IIT Guwahati.",
+    problem: "How do I turn lab requirements into working C programs?",
+    solution: "I break each exercise into inputs, processing steps and expected outputs.",
+    architecture: [
+      "Lab specification",
+      "C implementation",
+      "Output checks"
+    ]
+  }
 ]
 
 
@@ -77,7 +272,7 @@ export const videos:Video[]=[]
 
 export const extracurriculars:Entry[]=[
 {title:"Smart India Hackathon",summary:"Team leader, Team Aqua",year:"2026",tags:["IoT"]},
-{title:"e-Yantra Robotics Competition",summary:"Participant, IIT Bombay",year:"2026",tags:["Robotics"]},
+{...projects.find(p=>p.slug==='e-yantra')!},
 {title:"Kalraav",summary:"Selected IT team member, DDUC, University of Delhi",year:"2027",tags:["Web"]},
 {title:"The Deep Archive",summary:"Creator · Programming, robotics and university life on YouTube",tags:["Video"]}
 ]
@@ -108,18 +303,22 @@ export const music = [
 
 
 
+for(const p of projects) Object.assign(p,{id:p.slug,repoUrl:p.url,liveUrl:p.live})
 export const categories=['Projects','Certificates','Activities','Videos'] as const
 export type Kind=typeof categories[number]
 export type RecordItem=Entry & {
  kind:Kind
+ repoUrl?:string
+ liveUrl?:string
  slug?:string
  field?:string
  credential?:string
  demo?:string
 }
-export const featured=['revlyth','bahi-atlas','aquanova','hand-frame-ar-studio','weathergpt','airdraw-ai']
+export const featured=['revlyth','bahi-atlas','aquanova','hand-frame-ar-studio','e-yantra','the-mask-within']
+export const highlights=featured.map(slug=>projects.find(p=>p.slug===slug)!)
 export const entries:RecordItem[]=[
- ...projects.map(p=>({...p,kind:'Projects' as const,demo:featured.includes(p.slug)?p.slug:undefined})),
+ ...projects.filter(p=>p.slug!=='e-yantra').map(p=>({...p,kind:'Projects' as const,demo:featured.includes(p.slug)?p.slug:undefined})),
  ...[...certificates.filter(c=>c.archive!==false),...coursework].map(c=>({...c,kind:'Certificates' as const,
   summary:c.summary==='OpenAI'?'OpenAI Academy':c.summary==='Harvard University'?'Harvard CS50P':c.summary,
   title:c.summary==='Harvard University'?'Introduction to Programming with Python':c.title})),
@@ -133,7 +332,7 @@ export function normalize(value:string){
 }
 export const catalog=entries.map((item,index)=>({
  item,index,
- search:normalize([item.title,item.kind,item.summary,item.year,item.field,item.credential,...item.tags,
+ search:normalize([item.title,item.kind,item.summary,item.year,item.field,"subtitle" in item?item.subtitle:"",item.credential,...item.tags,
  'category' in item?item.category:''].join(' '))
 }))
 

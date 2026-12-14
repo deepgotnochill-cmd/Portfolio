@@ -17,7 +17,7 @@ export function Showcase({item}:{item:Project}){
  const opacity=useTransform(scrollYProgress,[0,.45],[1,0])
  const reduce=useReducedMotion()
  return <div ref={node} className="sequence">
-  <motion.div className="splashTitle" aria-hidden style={reduce?{}:{scale,opacity}}>{item.slug==='hand-frame-ar-studio'?'Hand Frame AR':item.title}</motion.div>
+  <motion.div className="splashTitle" aria-hidden style={reduce?{}:{scale,opacity}}>{item.slug==='hand-frame-ar-studio'?'Hand Frame AR':item.slug==='e-yantra'?'e-Yantra':item.title}</motion.div>
   <article className="build spotPanel">
    <div className="buildBar">
     {item.url&&<a href={item.url} aria-label={item.title+' GitHub'} {...ext}><Github/></a>}
@@ -25,7 +25,7 @@ export function Showcase({item}:{item:Project}){
     <small>{item.year}</small><small>{item.field}</small>
     <Link href={'/projects/'+item.slug} aria-label={item.title+' case study'}><ArrowUpRight/></Link>
    </div>
-   <div className="buildBody"><div><h3><Link href={'/projects/'+item.slug}>{item.title}</Link></h3><p>{item.summary} {item.solution}</p>
+   <div className="buildBody"><div><h3><Link href={'/projects/'+item.slug}>{item.title}</Link></h3><p>{item.summary}</p>
     <div className="toolset">{item.tags.map(t=><span key={t}>{t}</span>)}</div><Link className="caseStudy" href={"/projects/"+item.slug}>Read case study <ArrowUpRight/></Link></div>
     <Preview id={item.slug}/>
    </div>

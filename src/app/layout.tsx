@@ -5,10 +5,11 @@ import './express.css'
 import './stage.css'
 import './editorial.css'
 import './project-train.css'
+import './case.css'
 import local from 'next/font/local'
 import type {Metadata} from 'next'
 import {existsSync} from 'node:fs'
-import {profile as p,socials,skills} from '@/data/portfolio'
+import {profile as p,highlights,socials,skills} from '@/data/portfolio'
 import {certificates} from '@/data/portfolio'
 import {Shell} from './ui'
 import {base} from './site'
@@ -33,6 +34,16 @@ const person={'@type':'Person','@id':base+'/#deep',name:p.name,url:base,
  hasCredential:certificates.filter(c=>!c.tags.includes("Learning")).map(c=>({'@type':'EducationalOccupationalCredential',name:c.title,url:c.url})),
  image:portrait?base+'/deep-datta-chaudhury.jpg':undefined}
 
+const showcase={
+ '@type':'ItemList','@id':base+'/#work',name:'Featured engineering projects',
+ itemListElement:highlights.map((x,index)=>({
+  '@type':'ListItem',position:index+1,item:{
+   '@type':'SoftwareApplication',name:x.title,description:x.summary,
+   '@id':base+'/projects/'+x.slug+'#app',url:x.liveUrl||base+'/projects/'+x.slug,
+   sameAs:x.repoUrl,applicationCategory:x.category,author:{'@id':base+'/#deep'}
+  }
+ }))
+}
 return <html lang="en" className={sans.variable+' '+mono.variable+' '+display.variable+' '+archiveFonts}><body>
-<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@graph':[person,{'@type':'WebSite','@id':base+'/#website',name:p.name,alternateName:'deepdattachaudhury',url:base,publisher:{'@id':base+'/#deep'}}]}).replace(/</g,'\\u003c')}}/>
+<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@graph':[person,showcase,{'@type':'WebSite','@id':base+'/#website',name:p.name,alternateName:'deepdattachaudhury',url:base,publisher:{'@id':base+'/#deep'}}]}).replace(/</g,'\\u003c')}}/>
 <Shell portrait={portrait}>{children}</Shell></body></html>}

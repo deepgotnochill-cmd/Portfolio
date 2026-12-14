@@ -40,7 +40,7 @@ export function CopyID({id}:{id:string}){
  </div>
 }
 function Action({item}:{item:RecordItem}){
- if(item.slug)return <Link className="action" href={'/projects/'+item.slug}>View project <ArrowUpRight/></Link>
+ if(item.slug)return <><Link className="action" href={'/projects/'+item.slug}>View project <ArrowUpRight/></Link>{item.liveUrl&&<a className="action" href={item.liveUrl} {...external}>Live deployment ↗</a>}{item.repoUrl&&<a className="action" href={item.repoUrl} {...external}>Source code ↗</a>}</>
  if(item.url)return <a className="action" href={item.url} {...external}>{item.kind==='Videos'?'Watch':'Verify'} <ArrowUpRight/></a>
  return null
 }
@@ -48,7 +48,7 @@ function RecordView({item,index,compact,order}:{item:RecordItem,index:number,com
  const classes=compact?'indexRow':item.demo?'folio flagship':'folio tile'
  const body=<div className="recordBody">
   <small>{number(index+1)} &nbsp; / &nbsp; {[item.year,item.field||item.kind].filter(Boolean).join(' · ')}</small>
-  <h3>{item.title}</h3><p>{item.summary}</p>
+  <h3>{item.slug?<Link href={'/projects/'+item.slug}>{item.title}</Link>:item.title}</h3><p>{item.summary}</p>
   {!compact&&item.kind!=='Certificates'&&<div className="toolset">{item.tags.map(t=><span key={t}>{t}</span>)}</div>}
   {item.credential&&<CopyID id={item.credential}/>}
   <Action item={item}/>

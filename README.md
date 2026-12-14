@@ -1,34 +1,31 @@
 # Deep Datta Chaudhury / Portfolio
 
-[Live portfolio](https://deepdattachaudhury.vercel.app/) · [Work](https://deepdattachaudhury.vercel.app/#work) · [Archive](https://deepdattachaudhury.vercel.app/archive)
+[![Live portfolio](https://img.shields.io/badge/Live%20portfolio-024950?style=for-the-badge&logo=vercel&logoColor=F4FBFC)](https://deepdattachaudhury.vercel.app) · [Work](https://deepdattachaudhury.vercel.app/#work) · [Archive](https://deepdattachaudhury.vercel.app/archive)
 
-A personal engineering portfolio covering repository intelligence, computer vision and embedded systems. Start with a working demo, read the design decisions behind it, or search the archive by tool, issuer or year.
+A railway through six engineering projects, from GitHub repository analysis to a simulated robotic pendulum. Select a carriage or press **⌘K / Ctrl+K** to open a case study. Each project has a standalone URL for sharing.
+
+## Engineering projects
+
+| Project | System | Deployment |
+| --- | --- | --- |
+| [Revlyth](https://github.com/deepgotnochill-cmd/Revlyth) | Repository intelligence with revision-pinned evidence | [Analyze a repository](https://deepgotnochill-cmd.github.io/Revlyth/) |
+| [BahiAtlas](https://github.com/deepgotnochill-cmd/BahiAtlas) | Personal finance ledger with integer-paise calculations | [Case study](https://deepdattachaudhury.vercel.app/projects/bahi-atlas) |
+| [AquaNova](https://github.com/deepgotnochill-cmd/32BASED-Water-Leak-Detection-System) | ESP32 leak localization and 3D telemetry | [Explore the dashboard](https://deepgotnochill-cmd.github.io/32BASED-Water-Leak-Detection-System/) |
+| [Hand Frame AR Studio](https://github.com/deepgotnochill-cmd/hand-frame-ar-studio) | Browser-based hand landmark tracking | [Open the studio](https://deepgotnochill-cmd.github.io/hand-frame-ar-studio/) |
+| e-Yantra Robotics (eYRC 2026-27) | IIT Bombay control experiments in CoppeliaSim | [Case study](https://deepdattachaudhury.vercel.app/projects/e-yantra) |
+| [The Mask Within](https://github.com/deepgotnochill-cmd/the-mask-within) | Unity and C# survival horror | [Case study](https://deepdattachaudhury.vercel.app/projects/the-mask-within) |
 
 ## Architecture
 
-| Path | Responsibility |
-| --- | --- |
-| `src/data/portfolio.ts` | Typed project records, credentials, activities, music and profile links. The archive derives its search index from these records. |
-| `src/app/` | Next.js App Router pages, shared navigation, command palette and metadata. |
-| `src/app/projects/[slug]/` | Statically generated case studies. Source and live actions appear when the project supplies a URL. |
-| `src/app/archive/` | Search, category filters, showcase and compact index views. |
-| `scripts/` | Local entry creation through the CLI and development studio. |
+Next.js App Router · React · TypeScript · Tailwind CSS · Framer Motion · Lucide · SVG
 
-TypeScript and React power the site. Tailwind CSS and route styles define the layout. Framer Motion handles scroll interactions, and Lenis provides optional smooth scrolling.
+- `src/data/portfolio.ts` supplies the six featured projects, 25 archive records, search fields and structured metadata. The robotics activity and its case study share one archive record.
+- `src/app/ProjectTrain.tsx` supports swipe, keyboard navigation and reduced motion. The server renders the name and degree details immediately.
+- `src/app/CaseDrawer.tsx` mounts a sandboxed iframe only on request. Desktop and mobile modes change the viewport. The AR studio can request camera access.
+- `src/app/layout.tsx` publishes Person, WebSite and ItemList metadata. Anton, Instrument Serif, Inter and JetBrains Mono pair oceanic teal surfaces with terracotta controls.
+- `github-profile-kit/` is a separate profile repository starter. Copy its contents, including `.github/`, to the root of `deepgotnochill-cmd/deepgotnochill-cmd`. Run **Update engineering campus** from Actions once. Scheduled runs refresh the map every six hours using public repository disk usage in KB and default-branch history. The bundled local snapshot covers only repositories available at build time.
 
-## Type and motion
-
-Anton sets the two-line name and section titles. Instrument Serif carries italic accents, Inter handles body copy, and JetBrains Mono labels the index. Next.js self-hosts the Google fonts at build time.
-
-The canvas uses `#061316`, with `#003135` panels and `#024950` elevated surfaces. Ice `#F4FBFC` and mist `#AFDDE5` carry text. Terracotta `#964734` marks active controls and cyan `#0FA4AF` tracks progress.
-
-The name ships in the initial HTML. A 550 ms horizontal entrance runs without a blocking loader. Reduced motion disables the entrance and ticker. The cursor follower requires a fine pointer and hover.
-
-## Performance targets
-
-Aim for LCP under 1.2 s, CLS at or below 0.1 and INP at or below 200 ms at the 75th percentile. These are targets. Check production field data separately for mobile and desktop. Test the home and archive routes at 360, 375, 768 and 1440 px, including keyboard navigation and reduced motion.
-
-## Local development
+## Local setup
 
 Use Node.js 22.18+ and npm.
 
@@ -39,17 +36,13 @@ npm ci
 npm run dev -- --hostname 127.0.0.1
 ```
 
-Open [localhost:3000](http://127.0.0.1:3000). Use `npm run add` or the [local studio](http://127.0.0.1:3000/studio) to add entries. Keep the development server private because the editor writes to the source tree. Commit uploaded images alongside the data changes.
+Open [localhost:3000](http://127.0.0.1:3000). Keep the development studio local because it edits source files. For offline builds, set `OFFLINE_FONTS=1` to use bundled fonts.
 
 ```sh
 npx tsc --noEmit && npm run build
 npm start
 ```
 
-For offline font builds, set `OFFLINE_FONTS=1` in your shell. This selects bundled Geist fonts. Leave it unset on Vercel.
+## Deployment
 
-## Vercel
-
-Import `deepgotnochill-cmd/Portfolio` with the Next.js preset, repository root and `main` as the production branch. Use `npm run build` and the default output directory. The canonical origin defaults to `https://deepdattachaudhury.vercel.app`. Set `NEXT_PUBLIC_SITE_URL` only when changing the public origin.
-
-Review a preview deployment before merging. After production deploys, check the [archive](https://deepdattachaudhury.vercel.app/archive), [sitemap](https://deepdattachaudhury.vercel.app/sitemap.xml), [robots file](https://deepdattachaudhury.vercel.app/robots.txt) and [share image](https://deepdattachaudhury.vercel.app/opengraph-image). Confirm that `/studio` returns 404 in production.
+Import the repository root into Vercel with the Next.js preset and production branch `main`. Leave offline fonts disabled. Check the archive, camera permission flow, sitemap and case-study links in preview. Performance targets at the 75th percentile are LCP below 1.2 s, CLS at most 0.1 and INP at most 200 ms.

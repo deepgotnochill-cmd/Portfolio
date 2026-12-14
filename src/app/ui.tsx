@@ -6,6 +6,7 @@ import {Cursor} from './archive/Artwork'
 import {ArchiveFooter} from './archive/Archive'
 import SmoothScrollProvider from './SmoothScrollProvider'
 import Portrait from './Portrait'
+import CaseDrawer from './CaseDrawer'
 import ProjectTrain from './ProjectTrain'
 import Link from 'next/link'
 import {MotionConfig} from 'framer-motion'
@@ -17,19 +18,19 @@ const email=p.email.includes('@')
 function Social(){return <div className="social">{socials.map(([name,url])=>{const Icon=({GitHub:Github,LinkedIn:Linkedin,YouTube:Youtube,Instagram:Instagram} as Record<string,typeof Github>)[name]||Languages;return <a href={url} target="_blank" rel="noopener noreferrer" key={name} aria-label={name} title={name}><Icon/></a>})}</div>}
 function Degrees(){
  return <div className="degrees">{p.degrees.map(d=><article key={d.school}>
-  <h4>{d.title}</h4><p>{d.school}</p>
- </article>)}</div>
+  <h4>{d.title}</h4><p>{d.school}</p><p>{d.focus}</p>
+ </article>)}<article className="trajectory"><small>Engineering trajectory</small><h4>{p.goal}</h4><p>Creator of <a href={p.youtube}>The Deep Archive</a> on YouTube · Selected IT Team Member for Kalraav 2027 (DDUC)</p></article></div>
 }
 function Education(){return <><Degrees/><h4>Jermels Academy, Siliguri</h4><p>Blue House Prefect · Presented an AI-assisted game at the school exhibition.</p></>}
 export function Shell({children,portrait}:{children:React.ReactNode,portrait:boolean}){
  const [mode,open]=useState<Mode>(null),[q,query]=useState(''),[toast,tell]=useState('')
  const ref=useRef<HTMLDialogElement>(null)
- useEffect(()=>{function key(e:KeyboardEvent){if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open(v=>v==='menu'?null:'menu')}}window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[])
+ useEffect(()=>{function key(e:KeyboardEvent){if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.querySelector<HTMLDialogElement>('.caseDrawer[open]')?.close();open(v=>v==='menu'?null:'menu')}}window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[])
  useEffect(()=>{if(mode){ref.current?.showModal();ref.current?.querySelector('input')?.focus()}else{ref.current?.close();query('')}},[mode])
  async function copy(){try{await navigator.clipboard.writeText(p.email);tell('Email copied')}catch{tell(p.email)}setTimeout(()=>tell(''),3500)}
- const commands=[['Home','/'],['Credentials','/#credentials'],['Interests','/#beyond'],['Contact','/#contact'],['Arsenal','/#arsenal'],['Spotify',p.spotify],...nav,['Inspect resume','resume'],...(email?[['Copy email','copy']]:[]),...socials,...projects.map(x=>[x.title,'/projects/'+x.slug])].filter(([s])=>s.toLowerCase().includes(q.toLowerCase()))
+ const commands=[['Home','/'],['Credentials','/#credentials'],['Interests','/#beyond'],['Contact','/#contact'],['Arsenal','/#arsenal'],['Spotify',p.spotify],...nav,['Inspect resume','resume'],...(email?[['Copy email','copy']]:[]),...socials.map(([name,url])=>[name==='YouTube'?'YouTube · The Deep Archive':name,url]),...projects.map(x=>[x.title,'/projects/'+x.slug])].filter(([s])=>s.toLowerCase().includes(q.toLowerCase()))
  return <MotionConfig reducedMotion="user"><Open.Provider value={open}>
- <div id="top"/><SmoothScrollProvider/><Cursor/><Header resume={()=>open('resume')} menu={()=>open('menu')}/>
+ <CaseDrawer closeMenu={()=>open(null)}/><div id="top"/><SmoothScrollProvider/><Cursor/><Header resume={()=>open('resume')} menu={()=>open('menu')}/>
  {children}
  <ArchiveFooter/>
  {toast&&<output>{toast}</output>}
@@ -40,7 +41,7 @@ export function Shell({children,portrait}:{children:React.ReactNode,portrait:boo
  e.preventDefault()
  items[(index+(e.key==='ArrowDown'?1:-1)+items.length)%items.length]?.focus()
 }} ref={ref} aria-label={mode==='menu'?'Search commands':mode==='resume'?'Resume':mode?.title} onCancel={()=>open(null)} onClick={e=>{if(e.target===ref.current)open(null)}}><article><button className="close" aria-label="Close" onClick={()=>open(null)}><X/></button>
- {mode==='menu'?<><label><Search/><input placeholder="Search pages, projects and actions" value={q} onChange={e=>query(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')ref.current?.querySelector<HTMLElement>('.row')?.click()}}/></label>{!commands.length&&<p>No matches</p>}{commands.map(([s,url])=>url==='resume'||url==='copy'?<button className="row" key={s} onClick={()=>{open(url==='resume'?'resume':null);if(url==='copy')copy()}}>{s}</button>:<Link className="row" onClick={()=>open(null)} key={s} href={url}>{s}<ArrowUpRight/></Link>)}</>:mode==='resume'?<>
+ {mode==='menu'?<><label><Search/><input placeholder="Search pages, projects and actions" value={q} onChange={e=>query(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')ref.current?.querySelector<HTMLElement>('.row')?.click()}}/></label>{!commands.length&&<p>No matches</p>}{commands.map(([s,url])=>url==='resume'||url==='copy'?<button className="row" key={s} onClick={()=>{open(url==='resume'?'resume':null);if(url==='copy')copy()}}>{s}</button>:<Link className="row" onClick={()=>open(null)} key={s} href={url} target={url.startsWith("https:")?"_blank":undefined} rel="noopener noreferrer">{s}<ArrowUpRight/></Link>)}</>:mode==='resume'?<>
  {portrait&&<img className="portrait" src="/deep-datta-chaudhury.jpg" alt="Deep Datta Chaudhury — AI Engineer and Developer"/>}<h3>{p.name}</h3><a className="btn white my-5" href="/resume.pdf" download><ArrowDown/>Download PDF</a><Education/><h4>Selected engineering</h4>{projects.slice(0,3).map(x=><p key={x.slug}><b>{x.title}</b> · {x.summary}</p>)}</>:mode&&<><h3>{mode.title}</h3><iframe className="w-full aspect-video mt-6" title={mode.title} allowFullScreen allow="autoplay" src={'https://www.youtube-nocookie.com/embed/'+mode.videoId+'?autoplay=1'}/></>}
  </article></dialog></Open.Provider></MotionConfig>
 }
@@ -82,6 +83,7 @@ export function Home(){
    <div>{[0,1,2,3].map(i=><span key={i} aria-hidden={i>0}>{p.telemetry}</span>)}</div>
  </div>
  <Name/>
+ <p className="heroStudy">B.Sc. (Hons.) Electronics · University of Delhi<br/>B.Sc. (Hons.) Data Science & AI · IIT Guwahati</p>
  <div className="byline">Aspiring AI engineer <em>working across code and circuits.</em></div>
  <div className="introLinks"><a href="#work">Board the train <ArrowDown/></a><Link href="/archive">Archive ↗</Link></div>
  </div>
@@ -97,7 +99,7 @@ export function Home(){
  <div className="school"><small>Siliguri · West Bengal</small><h3>Jermels Academy</h3>
  <p>As Blue House Prefect, I learned to lead a team. I played football, competed in athletics, danced at cultural events and took part in community service.</p>
  <p>Filmmaking workshops and poster making gave me another way to tell stories. At our school exhibition, I presented an AI-assisted game.</p></div>
- <Link href="/projects/revlyth">Revlyth · AI repo intel ↗</Link><Link href="/projects/bahi-atlas">Bahi Atlas · Ledger ↗</Link>
+ <Link href="/projects/revlyth">Revlyth · AI repo intel ↗</Link><Link href="/projects/bahi-atlas">BahiAtlas · Ledger ↗</Link>
  <a href={p.youtube} target="_blank" rel="noopener noreferrer">The Deep Archive · YT ↗</a></div></div>
  <Music/></section>
  <section id="work" data-stop><Heading n="02 — Work" title="Work"/>

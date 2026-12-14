@@ -9,7 +9,7 @@ const kind=kinds[Number(await ask('1 Project / 2 Video / 3 Certificate / 4 Extra
 if(!kind)throw Error('Choose 1–4.')
 const data={kind}
 for(const key of ['title','summary','year','tags','url',...(kind==='projects'?['category','field','problem','solution','architecture','live']:kind==='videos'?['duration']:[])]){
-data[key]=await ask(({category:'Category (AI & ML / Full-Stack / Hardware & IoT / Games & CV / Coursework)',tags:'Stack or tags, comma separated',architecture:'Architecture stages, separated by |',url:'HTTPS link (YouTube URL for videos)',duration:'Duration (m:ss)',live:'Live URL (optional)'})[key]||key)
+data[key]=await ask(({category:'Category (AI & ML / Full-Stack / Embedded & IoT / AI & Computer Vision / Robotics / Games & CV / Coursework)',tags:'Stack or tags, comma separated',architecture:'Architecture stages, separated by |',url:'HTTPS link (YouTube URL for videos)',duration:'Duration (m:ss)',live:'Live URL (optional)'})[key]||key)
 }
 const path=(await ask('Image path (optional)')).replace(/^["']|["']$/g,'')
 console.log('Updated',save(data,path?fs.readFileSync(path):undefined))

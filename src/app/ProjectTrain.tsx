@@ -3,7 +3,7 @@
 import {useEffect,useRef,useState} from 'react'
 import Link from 'next/link'
 import {ArrowLeft,ArrowRight,ArrowUpRight,Github,Pause,Play,TrainFront} from 'lucide-react'
-import {projects,profile} from '@/data/portfolio'
+import {highlights as projects,profile} from '@/data/portfolio'
 
 const number=(i:number)=>String(i+1).padStart(2,'0')
 
@@ -138,7 +138,7 @@ export default function ProjectTrain(){
      aria-label={'Select '+project.title} aria-pressed={index===i} tabIndex={index===i?0:-1}
      onClick={()=>select(i)} onFocus={e=>{if(e.currentTarget.matches(':focus-visible'))select(i)}}>
      <span className="windows" aria-hidden>{Array.from({length:8},(_,n)=><i key={n}/>)}</span>
-     <span className="coachLabel"><b>{number(i)}</b>{project.title}</span>
+     <span className="coachLabel"><b>{number(i)}</b>{project.slug==='e-yantra'?'e-Yantra Robotics':project.title}</span>
      <Chassis/>
     </button>)}
    </div>

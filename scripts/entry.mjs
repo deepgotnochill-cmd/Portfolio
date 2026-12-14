@@ -7,7 +7,7 @@ export function prepare(data){
  const list=(s,sep=',')=>s.split(sep).map(x=>x.trim()).filter(Boolean)
  const entry={title,summary,tags:list(tags||''),year:year||undefined,url:url||undefined}
  if(kind==='projects'){
- if(!slug||!['AI & ML','Full-Stack','Hardware & IoT','Games & CV','Coursework'].includes(category)||![field,problem,solution,architecture].every(x=>x?.trim())||!list(architecture,'|').length)throw Error('Complete the project fields including category and architecture.')
+ if(!slug||!['AI & ML','Full-Stack','Embedded & IoT','AI & Computer Vision','Robotics','Games & CV','Coursework'].includes(category)||![field,problem,solution,architecture].every(x=>x?.trim())||!list(architecture,'|').length)throw Error('Complete the project fields including category and architecture.')
  Object.assign(entry,{slug,field,category,problem,solution,architecture:list(architecture,'|'),live:live||undefined})
  }
  if(kind==='videos'){

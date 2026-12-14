@@ -1,6 +1,6 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
-import Monitor from '../Monitor'
+import Link from 'next/link'
 import {projects} from '@/data/portfolio'
 import {RotateCcw,Play,Pause} from 'lucide-react'
 
@@ -75,10 +75,10 @@ export function FilesArt(){
 const labels:Record<string,[string,string]>={
  revlyth:['Commit graph','Revision map'],'bahi-atlas':['Browser edition','PostgreSQL edition'],
  aquanova:['Flow sensors','Pressure sensors'],'hand-frame-ar-studio':['Hand landmarks','Letter frame'],
- weathergpt:['Forecast contours','Voice interface'],'airdraw-ai':['Gesture trace','Drawing canvas'],youtube:['Channel','Programming · Robotics']
+ 'the-mask-within':['Enemy states','Patrol route'],'e-yantra':['Pendulum','Feedback'],youtube:['Channel','Programming · Robotics']
 }
 function Diagram({id,alt}:{id:string,alt:boolean}){
- if(id==='bahi-atlas')return <div className="ledger"><i>Bahi Atlas</i>{['Transactions','Decision ledger',alt?'PostgreSQL':'Browser'].map((s,i)=><div key={s}><span>0{i+1}</span>{s}<b>₹</b></div>)}</div>
+ if(id==='bahi-atlas')return <div className="ledger"><i>BahiAtlas</i>{['Transactions','Decision ledger',alt?'PostgreSQL':'Browser'].map((s,i)=><div key={s}><span>0{i+1}</span>{s}<b>₹</b></div>)}</div>
  if(id==='youtube')return <div className="screenTitle"><img src="/deep-archive.jpg" loading="lazy" alt="The Deep Archive"/><Play fill="currentColor"/>{alt?'Code & robotics':'The Deep Archive'}<hr/></div>
  return <svg className="diagram" viewBox="0 0 400 205" stroke="currentColor" fill="none" strokeWidth="2" aria-hidden>
  {id==='revlyth'?<>
@@ -88,10 +88,15 @@ function Diagram({id,alt}:{id:string,alt:boolean}){
  </>:id==='aquanova'?<>
   {Array.from({length:37},(_,i)=><ellipse key={i} cx={48+i*8.5} cy={104+Math.sin(i*.18)*33} rx="15" ry="41" strokeWidth="1"/>)}
   {[6,18,30].map(i=><g key={i}><path d={'M'+(48+i*8.5)+' 35V'+(104+Math.sin(i*.18)*33)}/><circle cx={48+i*8.5} cy={35} r={i===(alt?30:18)?10:5} fill="var(--rust)"/></g>)}
- </>:id==='weathergpt'?Array.from({length:24},(_,i)=>alt?<path key={i} d={'M'+(40+i*14)+' '+(103-65*Math.sin(i*1.7))+'v'+(130*Math.sin(i*1.7))} strokeWidth="6"/>:<ellipse key={i} cx={200+i} cy="104" rx={23+i*5} ry={12+i*2.85} transform={'rotate('+(i*7)+' 200 104)'} strokeWidth="1"/>)
- :id==='airdraw-ai'?<>
-  <path d="M40 150C110 -60 290 24 134 140S160 12 230 119S301 39 354 70" strokeWidth={alt?8:3} strokeLinecap="round" strokeDasharray={alt?'none':'7 4'}/>
-  <circle cx="354" cy="70" r="12" fill="var(--rust)"/>
+ </>:id==='e-yantra'?<>
+  <ellipse cx="200" cy="163" rx="123" ry="27" strokeDasharray="5 5"/>
+  <path d={alt?'M200 163L116 144L130 30':'M200 163L284 144L250 32'} style={{strokeWidth:7}}/>
+  <circle cx={alt?130:250} cy={alt?30:32} r="13" fill="var(--rust)"/>
+  <circle cx="200" cy="163" r="9" fill="var(--ice)"/>
+ </>:id==='the-mask-within'?<>
+  <path d="M40 18H360V188H40ZM100 18V122H174V188M258 188V83H326M178 18V68H250"/>
+  <path strokeDasharray="6 5" d="M69 151H137V94H211V143H239"/>
+  <circle cx={alt?69:239} cy={alt?151:143} r="11" fill="var(--rust)"/>
  </>:<>
   {[0,1].map(n=><g key={n} transform={n?'translate(400 0) scale(-1 1)':''}>
    <path d="M75 184L38 113L50 86L63 101L77 68L92 99L108 33L120 107L155 133L94 177Z M75 184L92 99L63 101L38 113M92 99L120 107"/>
@@ -105,14 +110,15 @@ function Diagram({id,alt}:{id:string,alt:boolean}){
 export function Preview({id}:{id:string}){
  const [alt,toggle]=useState(false)
  const app=projects.find(item=>item.slug===id)
- return <Monitor title={app?.title||'The Deep Archive'} url={app?.live}><button className="preview" aria-label={'Switch preview · '+labels[id][Number(alt)]} aria-pressed={alt} onClick={()=>toggle(!alt)}>
+ if(app)return <Link className="monitor projectPoster" href={"/projects/"+id} aria-label={"Open "+app.title}><span className="preview"><span className="windowbar">{labels[id][0]} <b>{app.liveUrl?"Live sandbox ↗":"Architecture ↗"}</b></span><span className="viewport"><Diagram id={id} alt={false}/></span></span></Link>
+ return <div className="monitor"><button className="preview" aria-label={'Switch preview · '+labels[id][Number(alt)]} aria-pressed={alt} onClick={()=>toggle(!alt)}>
   <span className="windowbar"><span>● ● ●</span>{labels[id][Number(alt)]}<RotateCcw/></span>
   <span className="viewport" key={Number(alt)}><Diagram id={id} alt={alt}/></span>
- </button></Monitor>
+ </button></div>
 }
 export function Tape(){
  const [paused,set]=useState(false)
- const copy='REVLYTH  ✳  BAHI ATLAS  ✳  AQUANOVA  ✳  HAND FRAME AR STUDIO  ✳  WEATHERGPT  ✳  AIRDRAW AI  ✳  THE DEEP ARCHIVE  ✳  SMART INDIA HACKATHON  ✳  E-YANTRA IIT BOMBAY  ✳  '
+ const copy='REVLYTH  ✳  BAHIATLAS  ✳  AQUANOVA  ✳  HAND FRAME AR STUDIO  ✳  THE MASK WITHIN  ✳  THE DEEP ARCHIVE  ✳  SMART INDIA HACKATHON  ✳  E-YANTRA IIT BOMBAY  ✳  '
  return <div className="tape" data-paused={paused}>
   <div aria-hidden><span>{copy}</span><span>{copy}</span></div>
   <button aria-label={paused?'Play marquee':'Pause marquee'} onClick={()=>set(!paused)}>{paused?<Play/>:<Pause/>}</button>
