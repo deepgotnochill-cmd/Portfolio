@@ -14,6 +14,5 @@ return <main className="inner">
  author:{'@id':base+'/#deep'},description:x.summary,keywords:x.tags,sameAs:[x.url,x.live].filter(Boolean)
 }).replace(/</g,'\\u003c')}}/><Link href="/#work">← All projects</Link><small>{x.field} {x.year} {x.stars?' · '+x.stars+' ★':''}</small><h1>{x.title}</h1><p>{x.summary}</p>
 <div className="flex gap-3 flex-wrap my-8">{x.live&&<a className="btn white" href={x.live}>Live site ↗</a>}{x.url&&<a className="btn" href={x.url}>{x.url.startsWith('https://github.com/')?'GitHub':'Project link'} ↗</a>}</div>
-{x.live&&<Preview id={x.slug}/>}
-{x.image&&<img src={x.image} alt={x.title+' screenshot'}/>}
+{(x.live||x.image)&&<Preview id={x.slug}/>}
 <h3>Problem</h3><p>{x.problem}</p><h3>Approach</h3><p>{x.solution}</p><h3>Architecture</h3>{x.architecture.map((s,i)=><div className="row" key={i}><small>0{i+1}</small>{s}</div>)}<h3>Stack</h3><p>{x.tags.join(' · ')}</p><Link className="row mt-14" href={'/projects/'+next.slug}>Next project · {next.title} →</Link></main>}

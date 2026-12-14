@@ -2,7 +2,7 @@
 import {useEffect,useRef,useState} from 'react'
 import {ArrowUpRight,Maximize2,X} from 'lucide-react'
 
-export default function Monitor({url,title,children}:{url?:string,title:string,children:React.ReactNode}){
+export default function Monitor({url,title,children,camera=false}:{url?:string,title:string,children:React.ReactNode,camera?:boolean}){
  const box=useRef<HTMLDivElement>(null)
  const modal=useRef<HTMLDialogElement>(null)
  const [large,expand]=useState(false)
@@ -31,7 +31,7 @@ export default function Monitor({url,title,children}:{url?:string,title:string,c
    <dialog className="appWindow" ref={modal} onClose={()=>expand(false)} aria-label={title+' live app'}>
     <div><a href={url} target="_blank" rel="noopener noreferrer">{title} ↗</a>
      <button onClick={()=>modal.current?.close()} aria-label="Close app"><X/></button></div>
-    {large&&<iframe title={'Use '+title} src={url} sandbox="allow-scripts allow-same-origin allow-forms allow-popups" allow="fullscreen"/>}
+    {large&&<iframe title={'Use '+title} src={url} sandbox="allow-scripts allow-same-origin allow-forms allow-popups" allow={camera?"fullscreen; camera https://deepgotnochill-cmd.github.io":"fullscreen"}/>}
    </dialog>
   </>}
  </div>

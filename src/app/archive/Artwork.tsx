@@ -1,8 +1,8 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
-import Link from 'next/link'
-import {projects} from '@/data/portfolio'
-import {RotateCcw,Play,Pause} from 'lucide-react'
+import Monitor from '../Monitor'
+import {projects,profile} from '@/data/portfolio'
+import {Play,Pause} from 'lucide-react'
 
 export function Cursor(){
  const ref=useRef<HTMLDivElement>(null)
@@ -72,49 +72,19 @@ export function FilesArt(){
  </svg>
 }
 
-const labels:Record<string,[string,string]>={
- revlyth:['Commit graph','Revision map'],'bahi-atlas':['Browser edition','PostgreSQL edition'],
- aquanova:['Flow sensors','Pressure sensors'],'hand-frame-ar-studio':['Hand landmarks','Letter frame'],
- 'the-mask-within':['Enemy states','Patrol route'],'e-yantra':['Pendulum','Feedback'],youtube:['Channel','Programming · Robotics']
-}
-function Diagram({id,alt}:{id:string,alt:boolean}){
- if(id==='bahi-atlas')return <div className="ledger"><i>BahiAtlas</i>{['Transactions','Decision ledger',alt?'PostgreSQL':'Browser'].map((s,i)=><div key={s}><span>0{i+1}</span>{s}<b>₹</b></div>)}</div>
- if(id==='youtube')return <div className="screenTitle"><img src="/deep-archive.jpg" loading="lazy" alt="The Deep Archive"/><Play fill="currentColor"/>{alt?'Code & robotics':'The Deep Archive'}<hr/></div>
- return <svg className="diagram" viewBox="0 0 400 205" stroke="currentColor" fill="none" strokeWidth="2" aria-hidden>
- {id==='revlyth'?<>
-  <path d="M32 42H368M72 42C120 42 104 112 156 112H268Q320 112 324 42M169 112Q191 170 215 170H320"/>
-  {[[42,42],[72,42],[156,112],[230,112],[268,112],[215,170],[320,170],[324,42],[360,42]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r={i===(alt?6:3)?12:6} fill={i===(alt?6:3)?'var(--rust)':'var(--bg)'}/>)}
-  <text x="158" y="29">main</text><text x="60" y="134">branch</text><text x="218" y="194">revision</text>
- </>:id==='aquanova'?<>
-  {Array.from({length:37},(_,i)=><ellipse key={i} cx={48+i*8.5} cy={104+Math.sin(i*.18)*33} rx="15" ry="41" strokeWidth="1"/>)}
-  {[6,18,30].map(i=><g key={i}><path d={'M'+(48+i*8.5)+' 35V'+(104+Math.sin(i*.18)*33)}/><circle cx={48+i*8.5} cy={35} r={i===(alt?30:18)?10:5} fill="var(--rust)"/></g>)}
- </>:id==='e-yantra'?<>
-  <ellipse cx="200" cy="163" rx="123" ry="27" strokeDasharray="5 5"/>
-  <path d={alt?'M200 163L116 144L130 30':'M200 163L284 144L250 32'} style={{strokeWidth:7}}/>
-  <circle cx={alt?130:250} cy={alt?30:32} r="13" fill="var(--rust)"/>
-  <circle cx="200" cy="163" r="9" fill="var(--ice)"/>
- </>:id==='the-mask-within'?<>
-  <path d="M40 18H360V188H40ZM100 18V122H174V188M258 188V83H326M178 18V68H250"/>
-  <path strokeDasharray="6 5" d="M69 151H137V94H211V143H239"/>
-  <circle cx={alt?69:239} cy={alt?151:143} r="11" fill="var(--rust)"/>
- </>:<>
-  {[0,1].map(n=><g key={n} transform={n?'translate(400 0) scale(-1 1)':''}>
-   <path d="M75 184L38 113L50 86L63 101L77 68L92 99L108 33L120 107L155 133L94 177Z M75 184L92 99L63 101L38 113M92 99L120 107"/>
-   {[[75,184],[38,113],[50,86],[63,101],[77,68],[92,99],[108,33],[120,107],[155,133]].map(([x,y])=><circle key={x} cx={x} cy={y} r="4" fill="var(--ice)"/>)}
-  </g>)}
-  <rect x="108" y="33" width="184" height="100" strokeDasharray="4 4"/>
-  <text x="200" textAnchor="middle" y="92" style={{fontSize:28}}>{alt?'DEEP':'AR'}</text>
- </>}
- </svg>
-}
 export function Preview({id}:{id:string}){
- const [alt,toggle]=useState(false)
  const app=projects.find(item=>item.slug===id)
- if(app)return <Link className="monitor projectPoster" href={"/projects/"+id} aria-label={"Open "+app.title}><span className="preview"><span className="windowbar">{labels[id][0]} <b>{app.liveUrl?"Live sandbox ↗":"Architecture ↗"}</b></span><span className="viewport"><Diagram id={id} alt={false}/></span></span></Link>
- return <div className="monitor"><button className="preview" aria-label={'Switch preview · '+labels[id][Number(alt)]} aria-pressed={alt} onClick={()=>toggle(!alt)}>
-  <span className="windowbar"><span>● ● ●</span>{labels[id][Number(alt)]}<RotateCcw/></span>
-  <span className="viewport" key={Number(alt)}><Diagram id={id} alt={alt}/></span>
- </button></div>
+ if(id==='youtube')return <Monitor title="The Deep Archive">
+  <a className="screenPhoto" href={profile.youtube} target="_blank" rel="noopener noreferrer">
+   <img src="/deep-archive.jpg" loading="lazy" alt="Watch The Deep Archive on YouTube"/><Play/>
+  </a>
+ </Monitor>
+ if(!app)return null
+ return <Monitor title={app.title} url={app.liveUrl} camera={id==='hand-frame-ar-studio'}>
+  {app.image&&<a className="screenPhoto" href={app.image} target="_blank" rel="noopener noreferrer">
+   <img src={app.image} loading="lazy" decoding="async" alt={id==='e-yantra'?'e-Yantra simulation course in CoppeliaSim':'The Mask Within game artwork'}/>
+  </a>}
+ </Monitor>
 }
 export function Tape(){
  const [paused,set]=useState(false)

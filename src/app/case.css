@@ -5,9 +5,6 @@
 .aboutGrid .degrees p:last-child{margin:0;color:var(--ink)}
 .trajectory{grid-column:1/-1}
 .aboutGrid .degrees .trajectory{background:var(--surface)}
-.projectPoster,.projectPoster .preview,.projectPoster .viewport{display:block}
-.projectPoster .windowbar{justify-content:space-between}
-.projectPoster:hover{outline:1px solid var(--cyan)}
 .recordBody .action{margin-right:12px;white-space:normal}
 dialog.caseDrawer{inset:0 0 0 auto;margin:0;width:min(960px,100%);max-width:100%;height:100dvh;max-height:100dvh;border-radius:0;background:var(--bg);padding:0;overscroll-behavior:contain;overflow:auto}
 .caseDrawer[open]{animation:slideCase .34s cubic-bezier(.22,.72,.16,1)}
@@ -27,3 +24,9 @@ dialog.caseDrawer{inset:0 0 0 auto;margin:0;width:min(960px,100%);max-width:100%
 @media(max-width:980px){.aboutGrid .degrees{grid-template-columns:1fr}}
 @media(max-width:760px){.hero .copy .heroStudy{font-size:10px}.caseActions>*{font-size:12px;padding:11px}.hero .scene{width:min(52%,210px)}}
 @media(pointer:coarse),(hover:none){.arcCursor{display:none!important}}
+
+.screenPhoto{display:grid;width:100%;height:100%;background:#070c0e;place-items:center}
+.screenPhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.screenPhoto svg{position:absolute;bottom:6%;color:var(--ice)}
+.machine:has(.screenPhoto) .stand{width:106%;height:10px;margin-left:-3%;border-radius:2px 2px 14px 14px;background:linear-gradient(#96afb1,#35454b 70%,#121a1e)}
+.machine:has(.screenPhoto) .stand:after{width:17%;left:41.5%;height:5px;border-radius:0 0 6px 6px;background:#17282e;transform:none}

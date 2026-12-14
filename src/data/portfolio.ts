@@ -60,6 +60,7 @@ export const projects:Project[]=[
   {
     slug: "bahi-atlas",
     title: "BahiAtlas",
+    live: "https://deepgotnochill-cmd.github.io/BahiAtlas/",
     stars: 1,
     year: "2026",
     category: "Full-Stack",
@@ -135,6 +136,7 @@ export const projects:Project[]=[
   {
     slug: "e-yantra",
     title: "e-Yantra Robotics (eYRC 2026-27)",
+    image: "/e-yantra.png",
     year: "2026–27",
     category: "Robotics",
     field: "IIT Bombay · Robotics",
@@ -157,6 +159,7 @@ export const projects:Project[]=[
   {
     slug: "the-mask-within",
     title: "The Mask Within",
+    image: "/the-mask-within.png",
     year: "2024–2025",
     stars: 3,
     url: "https://github.com/deepgotnochill-cmd/the-mask-within",
@@ -324,7 +327,7 @@ export const entries:RecordItem[]=[
   title:c.summary==='Harvard University'?'Introduction to Programming with Python':c.title})),
  ...extracurriculars.map((a):RecordItem=>a.title==='The Deep Archive'
   ?{...a,kind:'Videos',url:profile.youtube,demo:'youtube',tags:['YouTube','Programming','Robotics','University life']}
-  :{...a,kind:'Activities'}),
+  :{...a,kind:'Activities',demo:'slug' in a && a.slug==='e-yantra'?'e-yantra':undefined}),
  ...videos.map(v=>({...v,kind:'Videos' as const,url:v.url||'https://www.youtube.com/watch?v='+v.videoId}))
 ]
 export function normalize(value:string){
