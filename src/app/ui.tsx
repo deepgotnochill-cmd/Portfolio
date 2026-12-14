@@ -86,7 +86,7 @@ export function Home(){
  <Name/>
  <p className="heroStudy">B.Sc. (Hons.) Electronics · University of Delhi<br/>B.Sc. (Hons.) Data Science & AI · IIT Guwahati</p>
  <div className="byline">Aspiring AI engineer <em>working across code and circuits.</em></div>
- <div className="introLinks"><a href="#work">Board the train <ArrowDown/></a><Link href="/archive">Archive ↗</Link></div>
+ <div className="introLinks"><a href="#work">Board the train <ArrowDown/></a><Link href="/archive">Archive <ArrowUpRight/></Link></div>
  </div>
  <div className="baseline"><a className="availability" href="#contact">{p.status}</a><Social/></div>
  </div>

@@ -228,3 +228,15 @@ output{position:fixed;bottom:30px;background:#fff;color:#111;padding:12px 25px;b
 .arcCursor.over i {
   background: #AFDDE5 !important;
 }
+/* mobile-nav-fix */
+@media (max-width: 767px) {
+  header nav.desktopNavDock {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  header nav.desktopNavDock {
+    display: flex !important;
+  }
+}
