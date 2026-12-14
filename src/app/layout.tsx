@@ -6,12 +6,16 @@ import './stage.css'
 import './editorial.css'
 import './project-train.css'
 import './case.css'
+import local from 'next/font/local'
 import type {Metadata} from 'next'
 import {existsSync} from 'node:fs'
 import {profile as p,highlights,socials,skills} from '@/data/portfolio'
 import {certificates} from '@/data/portfolio'
 import {Shell} from './ui'
 import {base} from './site'
+
+const sans=local({src:'../../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2',variable:'--sans',weight:'100 900',adjustFontFallback:false})
+const mono=local({src:'../../node_modules/next/dist/next-devtools/server/font/geist-mono-latin.woff2',variable:'--mono',adjustFontFallback:false})
 
 const siteName='Deep Datta Chaudhury Portfolio'
 const title='Deep Datta Chaudhury Portfolio | IIT Guwahati & DDUC, University of Delhi'
@@ -29,8 +33,9 @@ export const metadata:Metadata={
   title,
   description:seoDescription,
   url:base,
+  images:[{url:'/logo.jpg',alt:siteName}]
  },
- twitter:{card:'summary_large_image',title,description:seoDescription},
+ twitter:{card:'summary_large_image',title,description:seoDescription,images:['/logo.jpg']},
  robots:{index:true,follow:true,googleBot:{'max-image-preview':'large'}}
 }
 
@@ -55,6 +60,6 @@ const showcase={
   }
  }))
 }
-return <html lang="en" className={display.variable+' '+archiveFonts}><body>
+return <html lang="en" className={sans.variable+' '+mono.variable+' '+display.variable+' '+archiveFonts}><body>
 <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@graph':[person,showcase,{'@type':'WebSite','@id':base+'/#website',name:siteName,alternateName:[p.name,'deepdattachaudhury'],url:base,publisher:{'@id':base+'/#deep'}}]}).replace(/</g,'\\u003c')}}/>
 <Shell portrait={portrait}>{children}</Shell></body></html>}
