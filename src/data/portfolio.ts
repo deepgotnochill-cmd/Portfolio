@@ -11,7 +11,7 @@ export const profile = {
  name:"Deep Datta Chaudhury", github:"https://github.com/deepgotnochill-cmd",
  spotify:"https://open.spotify.com/user/bjpgwhzk99bmjs697z0xp0q6r", linkedin:"https://www.linkedin.com/in/deep-datta-chaudhury-99a7743a1", youtube:"https://www.youtube.com/channel/UCpAsa2RpG9uIiXG6BPauzsQ", instagram:"https://instagram.com/deep.logarithm", email:"dattachaudhurydeep17@gmail.com",
  duolingo:{username:"",url:"",streakDays:0,totalXp:0,learning:"Japanese"},
- age:18, location:"New Delhi, India", githubHandle:"deepgotnochill-cmd", instagramHandle:"@deep.logarithm", spotifyHandle:"Deepx69", status:"Open to AI, Systems & Research Collaborations — DM or Email", hometown:"Siliguri, West Bengal", bio:"Code. Learn. Improve. Repeat.", stats:{repos:8,stars:8,contributions:352,badge:"Quickdraw",followers:846,connections:"500+"}, goal:"GATE & M.Tech in Embedded Systems / AI", available:true,
+ age:18, location:"New Delhi, India", githubHandle:"deepgotnochill-cmd", instagramHandle:"@deep.logarithm", spotifyHandle:"Deepx69", status:"Open to AI, Systems & Research Collaborations — DM or Email", hometown:"Siliguri, West Bengal", bio:"Code. Learn. Improve. Repeat.", stats:{repos:8,stars:8,contributions:352,badge:"Quickdraw",followers:846,connections:"500+"}, goal:"Building Revlyth, Bahi Atlas & The Deep Archive", available:true,
  description:"Deep Datta Chaudhury (@deepgotnochill-cmd) builds Revlyth, Bahi Atlas and AquaNova. Explore his AI, software and robotics projects at IIT Guwahati and the University of Delhi."
 }
 export const socials=Object.entries({GitHub:profile.github,LinkedIn:profile.linkedin,YouTube:profile.youtube,Duolingo:profile.duolingo.url,Instagram:profile.instagram}).filter(([,url])=>url.startsWith("https://"))

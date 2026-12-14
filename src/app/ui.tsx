@@ -20,7 +20,7 @@ function Social(){return <div className="social">{socials.map(([name,url])=>{con
 function Degrees(){
  return <div className="degrees">{p.degrees.map(d=><article key={d.school}>
   <h4>{d.title}</h4><p>{d.school}</p><p>{d.focus}</p>
- </article>)}<article className="trajectory"><small>Engineering trajectory</small><h4>{p.goal}</h4><p>Creator of <a href={p.youtube}>The Deep Archive</a> on YouTube · Selected IT Team Member for Kalraav 2027 (DDUC)</p></article></div>
+ </article>)}<article className="trajectory"><small>Engineering trajectory</small><h4>{p.goal}</h4><p>Creator of <Link href="/projects/bahi-atlas">Bahi Atlas</Link> · Builder of <Link href="/projects/revlyth">Revlyth</Link> · <a href={p.youtube} target="_blank" rel="noopener noreferrer">The Deep Archive</a> on YouTube · Selected IT Team Member for Kalraav 2027 (DDUC)</p></article></div>
 }
 function Education(){return <><Degrees/><h4>Jermels Academy, Siliguri</h4><p>Blue House Prefect · Presented an AI-assisted game at the school exhibition.</p></>}
 export function Shell({children,portrait}:{children:React.ReactNode,portrait:boolean}){
