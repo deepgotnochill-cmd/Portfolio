@@ -1,13 +1,13 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 import Monitor from '../Monitor'
-import {projects} from '@/data/projects'
+import {projects} from '@/data/portfolio'
 import {RotateCcw,Play,Pause} from 'lucide-react'
 
 export function Cursor(){
  const ref=useRef<HTMLDivElement>(null)
  useEffect(()=>{
-  const el=ref.current!,media=matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)')
+  const el=ref.current!,media=matchMedia('(pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference)')
   let x=0,y=0,tx=0,ty=0,raf=0
   function tick(){
    x+=(tx-x)*.23;y+=(ty-y)*.23
@@ -29,10 +29,20 @@ export function Cursor(){
    el.hidden=false;el.classList.toggle('over',!!target)
    if(!raf)tick()
   }
-  window.addEventListener('pointermove',move)
-  document.documentElement.addEventListener('pointerleave',hide)
-  media.addEventListener('change',hide)
-  return ()=>{hide();window.removeEventListener('pointermove',move);document.documentElement.removeEventListener('pointerleave',hide);media.removeEventListener('change',hide)}
+  function detach(){
+   hide()
+   window.removeEventListener('pointermove',move)
+   document.documentElement.removeEventListener('pointerleave',hide)
+  }
+  function sync(){
+   detach()
+   if(!media.matches)return
+   window.addEventListener('pointermove',move,{passive:true})
+   document.documentElement.addEventListener('pointerleave',hide)
+  }
+  sync()
+  media.addEventListener('change',sync)
+  return ()=>{detach();media.removeEventListener('change',sync)}
  },[])
  return <div hidden ref={ref} className="arcCursor" aria-hidden><i/></div>
 }

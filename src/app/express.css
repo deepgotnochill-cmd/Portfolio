@@ -12,22 +12,10 @@ body:has(.arc) .track div{background:var(--ice)}
 .spotPanel,.folio{position:relative;isolation:isolate;background-color:var(--surface);box-shadow:var(--shade);border-radius:16px;min-width:0;overflow-wrap:anywhere}
 .spotPanel:before,.folio:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(600px circle at var(--spot,50% 50%),rgba(15,164,175,.14),transparent);opacity:0;transition:opacity .25s}
 .spotPanel:hover:before,.folio:hover:before{opacity:1}
-.express{position:fixed;inset:0;z-index:100;pointer-events:none;background:var(--bg);overflow:hidden;color:var(--ice);animation:exitTrain .4s 1.45s both}
-.express small{position:absolute;top:calc(50% + 22px);width:100%;justify-content:center;font-size:clamp(8px,1.1vw,14px);animation:rise .45s .65s both}
-.trainName{position:absolute;width:100%;bottom:52%;text-align:center;font:400 7.5vw/1 var(--serif);white-space:nowrap;animation:wipeName 1.1s .25s cubic-bezier(.22,1,.36,1) both}
-.engine{position:absolute;bottom:50%;left:0;width:clamp(220px,35vw,650px);height:auto;animation:trainMove 1.1s .25s cubic-bezier(.22,1,.36,1) both}
-.rail{position:absolute;top:50%;height:2px;width:100%;background:var(--cyan);transform-origin:left;animation:rail .3s both}
-@keyframes rail{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes trainMove{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
-@keyframes wipeName{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes exitTrain{to{transform:translateY(-100%);opacity:.1}}
 .hero:before{content:'';position:absolute;inset:0 calc((100% - 100vw)/2);background:linear-gradient(0deg,var(--bg),transparent 46%),linear-gradient(117deg,var(--bg) 51%,var(--surface) 51%);z-index:-2}
 .hero h1{font-size:clamp(4.2rem,12vw,9.5rem);line-height:.90;letter-spacing:-.025em}
 .nameLine{display:block;overflow:hidden;padding:.06em .12em .22em 0;margin:-.06em 0 -.22em}
 .nameLine:last-child{font-style:italic}
-.nameLine span{display:inline-block;will-change:transform;animation:character .64s cubic-bezier(.2,.8,.2,1) backwards}
-body:has(.express) .nameLine span{animation-play-state:paused;visibility:hidden}
-@keyframes character{from{transform:translateY(120%)}to{transform:translateY(0)}}
 .heading{display:block}
 .heading small{margin-bottom:18px}
 .heading h2{font-size:min(10.5vw,144px);text-transform:uppercase}
@@ -88,6 +76,6 @@ body:has(.express) .nameLine span{animation-play-state:paused;visibility:hidden}
 @media(prefers-reduced-motion:reduce){
  .splashTitle{position:static;height:auto;margin:60px 0 22px}.build{margin-top:0}.sequence{padding-bottom:0}
  .songs{overflow-x:auto;mask-image:none}.albums[aria-hidden=true]{display:none}
- .arcCursor,.tape button,.listen>button,.express{display:none}
+ .arcCursor,.tape button,.listen>button{display:none}
  .nameLine span{visibility:visible!important}
 }

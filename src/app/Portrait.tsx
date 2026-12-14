@@ -1,11 +1,12 @@
 'use client'
 import {useState} from 'react'
-import WireframeMountains from './WireframeMountains'
+import dynamic from 'next/dynamic'
+const WireframeMountains=dynamic(()=>import('./WireframeMountains'),{ssr:false})
 
 export default function Portrait(){
  const [landscape,set]=useState(false)
  return <div className="scene" data-landscape={landscape}>
-  <WireframeMountains/>
+  {landscape&&<WireframeMountains/>}
   <button type="button" aria-label={landscape?'Show illustrated avatar':'Reveal the mountain railway'} title={landscape?'Back to portrait':'See the train'} aria-pressed={landscape} className="persona" onClick={()=>set(!landscape)}>
    <svg viewBox="0 0 490 535" fill="#07191b" stroke="#07191b" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <defs>

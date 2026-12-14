@@ -1,11 +1,11 @@
 'use client'
-import {useState,useRef} from 'react'
+import React,{useState,useRef} from 'react'
 import {motion,useScroll,useTransform,useReducedMotion} from 'framer-motion'
 import Link from 'next/link'
 import {Github,ArrowUpRight,Copy,Globe,Check,Gamepad2,Activity,Film,Youtube,Languages,Trophy} from 'lucide-react'
-import {profile as p,type Project} from '@/data/profile'
+import {profile as p,interests,type Project} from '@/data/portfolio'
 export {default as Music} from './Music'
-import {certificates,topics} from '@/data/certificates'
+import {certificates,topics} from '@/data/portfolio'
 import {Preview} from './archive/Artwork'
 import {CopyID} from './archive/Archive'
 
@@ -26,7 +26,7 @@ export function Showcase({item}:{item:Project}){
     <Link href={'/projects/'+item.slug} aria-label={item.title+' case study'}><ArrowUpRight/></Link>
    </div>
    <div className="buildBody"><div><h3><Link href={'/projects/'+item.slug}>{item.title}</Link></h3><p>{item.summary} {item.solution}</p>
-    <div className="toolset">{item.tags.map(t=><span key={t}>{t}</span>)}</div></div>
+    <div className="toolset">{item.tags.map(t=><span key={t}>{t}</span>)}</div><Link className="caseStudy" href={"/projects/"+item.slug}>Read case study <ArrowUpRight/></Link></div>
     <Preview id={item.slug}/>
    </div>
   </article>
@@ -44,17 +44,10 @@ export function Vault(){
   {c.url&&<a className="action" href={c.url} {...ext}>Verify credential <ArrowUpRight/></a>}
  </article>)}</div></>
 }
-const interests=[
- ['Football','FC Barcelona · Messi',Trophy,'I play football and follow Barça and Lionel Messi.'],
- ['Fitness','Consistency',Activity,'Running and strength training are part of my routine.'],
- ['Gaming','Story & strategy',Gamepad2,'Survival horror led me to build The Mask Within in Unity.'],
- ['Anime','Kimi ni Todoke · Blue Box',Film,'Another favourite is The Fragrant Flower Blooms with Dignity.'],
- ['YouTube','@TheDeepArchive',Youtube,'Programming, robotics and university life, from filming to editing.'],
- ['Languages','BN · EN · HI · JP N5',Languages,'Native Bengali, professional English and Hindi. I’m studying Japanese for JLPT N5.']
-] as const
+const icons={Trophy,Activity,Gamepad2,Film,Youtube,Languages}
 export function Beyond(){
- return <><a className="channelBanner" href={p.youtube} {...ext}><img src="/deep-archive.jpg" loading="lazy" width="1707" height="282" alt="The Deep Archive — watch Deep’s YouTube channel"/></a><div className="interests">{interests.map(([title,tag,Icon,body])=><article className="spotPanel" key={title}>
-  <Icon/><h3>{title}</h3><small>{tag}</small><p>{body}</p>
+ return <><a className="channelBanner" href={p.youtube} {...ext}><img src="/deep-archive.jpg" loading="lazy" width="1707" height="282" alt="The Deep Archive — watch Deep’s YouTube channel"/></a><div className="interests">{interests.map(([title,tag,icon,body])=><article className="spotPanel" key={title}>
+  {React.createElement(icons[icon])}<h3>{title}</h3><small>{tag}</small><p>{body}</p>
   {title==='YouTube'&&<a id="youtube" href={p.youtube} {...ext}>Watch ↗</a>}
  </article>)}</div></>
 }

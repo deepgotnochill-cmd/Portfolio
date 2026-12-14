@@ -3,13 +3,13 @@ import './globals.css'
 import './archive/archive.css'
 import './express.css'
 import './stage.css'
+import './editorial.css'
 import local from 'next/font/local'
 import type {Metadata} from 'next'
 import {existsSync} from 'node:fs'
-import {profile as p,socials,skills} from '@/data/profile'
-import {certificates} from '@/data/certificates'
+import {profile as p,socials,skills} from '@/data/portfolio'
+import {certificates} from '@/data/portfolio'
 import {Shell} from './ui'
-import Intro from './TrainIntroPreloader'
 import {base} from './site'
 const sans=local({src:'../../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2',variable:'--sans',weight:'100 900',adjustFontFallback:false})
 const mono=local({src:'../../node_modules/next/dist/next-devtools/server/font/geist-mono-latin.woff2',variable:'--mono',adjustFontFallback:false})
@@ -25,13 +25,13 @@ export default function Layout({children}:{children:React.ReactNode}){
 const portrait=existsSync('public/deep-datta-chaudhury.jpg')
 const person={'@type':'Person','@id':base+'/#deep',name:p.name,url:base,
  alternateName:['deepdattachaudhury','deepgotnochill-cmd','deep.logarithm'],
- description:p.description,homeLocation:{'@type':'Place',name:'New Delhi, India'},
+ description:p.description,homeLocation:{'@type':'Place',name:p.location},
  alumniOf:{'@type':'School',name:'Jermels Academy',address:'Siliguri, West Bengal, India'},
- affiliation:['IIT Guwahati','Deen Dayal Upadhyaya College, University of Delhi'].map(name=>({'@type':'CollegeOrUniversity',name})),
+ affiliation:p.degrees.map(({school:name})=>({'@type':'CollegeOrUniversity',name})),
  knowsAbout:Object.values(skills),sameAs:[...socials.map(s=>s[1]),p.spotify],
  hasCredential:certificates.filter(c=>!c.tags.includes("Learning")).map(c=>({'@type':'EducationalOccupationalCredential',name:c.title,url:c.url})),
  image:portrait?base+'/deep-datta-chaudhury.jpg':undefined}
 
 return <html lang="en" className={sans.variable+' '+mono.variable+' '+display.variable+' '+archiveFonts}><body>
 <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@graph':[person,{'@type':'WebSite','@id':base+'/#website',name:p.name,alternateName:'deepdattachaudhury',url:base,publisher:{'@id':base+'/#deep'}}]}).replace(/</g,'\\u003c')}}/>
-<Intro/><Shell portrait={portrait}>{children}</Shell></body></html>}
+<Shell portrait={portrait}>{children}</Shell></body></html>}

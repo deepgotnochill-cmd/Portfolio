@@ -11,16 +11,16 @@ Open http://127.0.0.1:3000 and http://127.0.0.1:3000/studio. Keep the developmen
 
 ## Personalize
 
-- Public contact and social links are configured in `src/data/profile.ts`. GitHub counts and latest activity load in the browser and fall back to a profile link.
+- Public contact and social links are configured in `src/data/portfolio.ts`.
 - Replace `public/resume.pdf` when your résumé changes. The included one-page draft uses the supplied facts.
 - Add `public/deep-datta-chaudhury.jpg` for the résumé portrait and Person schema. Rebuild after adding it.
-- Place screenshots in `public/uploads/` and reference them as `/uploads/filename.webp` in `src/data/projects.ts`. The CLI and Studio copy images automatically.
-- Update `src/data/videos.ts`, `src/data/certificates.ts`, `src/data/extracurriculars.ts` and `src/data/beyondTheCode.ts` for other content. Videos start empty until a real URL and duration are supplied.
+- Place screenshots in `public/uploads/` and reference them as `/uploads/filename.webp` in `src/data/portfolio.ts`. The CLI and Studio copy images automatically.
+- The portfolio file also contains interests, music, coursework and video entries.
 - Review your birth date in `src/app/layout.tsx` before publishing. Structured data is public. Review the architecture write-ups and résumé for accuracy.
 
 ## Publish entries
 
-Run `npm run add` or use Studio. Choose a type, fill in the fields, use commas between tags and vertical bars between architecture stages. Videos need a YouTube watch or share URL and a duration like 4:30. Images must be JPG, PNG or WebP under 800 KB. Save once, then check the entry on the home page. The 27-item archive is curated separately in `src/data/archive.ts`. Update the music strip in `src/data/music.ts`. The contact form opens a prefilled email draft using the visitor's mail app. Entries append to their typed module. Edit the module directly to revise or remove an entry. Commit the data file and uploaded image together.
+Run `npm run add` or use Studio. Choose a type, fill in the fields, use commas between tags and vertical bars between architecture stages. Videos need a YouTube watch or share URL and a duration like 4:30. Images must be JPG, PNG or WebP under 800 KB. Save once, then check the entry on the home page. The searchable archive is derived from the typed lists in the same file. The contact form opens a prefilled email draft using the visitor's mail app. Entries append to their typed module. Edit the module directly to revise or remove an entry. Commit the data file and uploaded image together.
 
 ## Launch
 

@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import {randomUUID} from 'node:crypto'
 import {prepare,format} from './entry.mjs'
 export function save(data,buffer){
- const entry=prepare(data),file='src/data/'+data.kind+'.ts'
+ const entry=prepare(data),file='src/data/portfolio.ts'
  const src=fs.readFileSync(file,'utf8')
  if(entry.slug&&new RegExp('slug"?\\s*:\\s*"'+entry.slug+'"').test(src))throw Error('Project slug already exists.')
  if(buffer?.length){
@@ -13,6 +13,8 @@ export function save(data,buffer){
  entry.image='/uploads/'+randomUUID()+'.'+ext
  fs.writeFileSync('public'+entry.image,buffer,{flag:'wx'})
  }
- fs.appendFileSync(file,format(data.kind,entry))
+ const at=src.indexOf('export const categories=')
+ if(at<0)throw Error('Cannot locate the archive catalog.')
+ fs.writeFileSync(file,src.slice(0,at)+format(data.kind,entry)+'\n'+src.slice(at))
  return file
 }

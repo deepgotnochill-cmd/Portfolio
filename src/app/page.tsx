@@ -1,7 +1,7 @@
 import {Home} from './ui'
 import {base} from './site'
-import {projects} from '@/data/projects'
-import {profile} from '@/data/profile'
+import {projects} from '@/data/portfolio'
+import {profile} from '@/data/portfolio'
 
 export const metadata={
  alternates:{canonical:'/'},

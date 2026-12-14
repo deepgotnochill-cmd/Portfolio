@@ -1,8 +1,8 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 import {ArrowUpRight,Pause,Play,SkipBack,SkipForward,X} from 'lucide-react'
-import {music} from '@/data/music'
-import {profile} from '@/data/profile'
+import {music} from '@/data/portfolio'
+import {profile} from '@/data/portfolio'
 
 type Player={
  addListener:(event:'ready',callback:()=>void)=>void
@@ -59,6 +59,7 @@ export default function Music(){
  const track=index===null?null:music[index]
  const change=(delta:number)=>select(i=>((i??0)+delta+music.length)%music.length)
  return <div className="musicBand" id="music">
+  <small>Curated focus & late-night coding tracks</small>
   <div className="songs" data-paused={paused}>
    <div className="albumRow">
     {[0,1].map(n=><div className="albums" aria-hidden={n===1} key={n}>
@@ -76,7 +77,7 @@ export default function Music(){
     <option value="" disabled>Choose a song</option>
     {music.map(({title,id},i)=><option key={id} value={i}>{title}</option>)}
    </select></label>
-   <a href={profile.spotify} target="_blank" rel="noopener noreferrer">Deepx69 on Spotify <ArrowUpRight/></a>
+   <a href={profile.spotify} target="_blank" rel="noopener noreferrer">{profile.spotifyHandle} on Spotify <ArrowUpRight/></a>
   </div>
   {track&&<aside className="jukebox" aria-label="Spotify player">
    <div><button aria-label="Previous song" onClick={()=>change(-1)}><SkipBack/></button>

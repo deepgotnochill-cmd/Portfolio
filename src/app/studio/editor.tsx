@@ -1,6 +1,6 @@
 'use client'
 import {useState,useRef} from 'react'
-import {filters} from '@/data/profile'
+import {filters} from '@/data/portfolio'
 import {kinds} from '../../../scripts/entry.mjs'
 import {write} from './action'
 export default function Editor(){

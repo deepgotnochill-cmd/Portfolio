@@ -1,6 +1,6 @@
 import {Preview} from '../../archive/Artwork'
 import {base} from '../../site'
-import {projects} from '@/data/projects'
+import {projects} from '@/data/portfolio'
 import {notFound} from 'next/navigation'
 import Link from 'next/link'
 type Props={params:Promise<{slug:string}>}

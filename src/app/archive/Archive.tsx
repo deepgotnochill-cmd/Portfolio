@@ -3,8 +3,8 @@ import {useEffect,useRef,useState} from 'react'
 import Link from 'next/link'
 import {motion} from 'framer-motion'
 import {ArrowUpRight,ArrowUp,Copy,LayoutGrid,List,Search,X} from 'lucide-react'
-import {profile} from '@/data/profile'
-import {categories,catalog,normalize,type Kind,type RecordItem} from '@/data/archive'
+import {profile} from '@/data/portfolio'
+import {categories,catalog,normalize,type Kind,type RecordItem} from '@/data/portfolio'
 import Music from '../Music'
 import {FilesArt,Preview,Tape} from './Artwork'
 
@@ -62,7 +62,7 @@ function RecordView({item,index,compact,order}:{item:RecordItem,index:number,com
 export function ArchiveFooter(){
  function top(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
  return <footer className="arcFoot">
-  <div><small>Site</small><Link href="/">Home</Link><Link href="/archive">Archive</Link><Link href="/#work">Work</Link><Link href="/#credentials">Credentials</Link></div>
+  <div><small>Site</small><Link href="/">Home</Link><Link href="/archive">Archive</Link><Link href="/#work">Work</Link><Link href="/#about">About</Link><Link href="/#now">Now</Link><Link href="/#beyond">Interests</Link></div>
   <div><small>Elsewhere</small>{locations.map(([name,url])=><a key={url} href={url} {...external}>{name} ↗</a>)}</div>
   <div><small>Connect</small><a href={'mailto:'+profile.email}>Email</a><a href={profile.linkedin} {...external}>LinkedIn ↗</a><a href={profile.youtube} {...external}>The Deep Archive ↗</a><button onClick={top}>Back to top <ArrowUp/></button></div>
   <div className="deepWord">DEEP</div><small>© 2026 Deep Datta Chaudhury</small>
