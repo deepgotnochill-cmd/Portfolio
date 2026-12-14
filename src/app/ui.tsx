@@ -6,6 +6,7 @@ import {Cursor} from './archive/Artwork'
 import {ArchiveFooter} from './archive/Archive'
 import SmoothScrollProvider from './SmoothScrollProvider'
 import Portrait from './Portrait'
+import ProjectTrain from './ProjectTrain'
 import Link from 'next/link'
 import {MotionConfig} from 'framer-motion'
 import {ArrowUpRight,ArrowDown,Github,Linkedin,Youtube,Instagram,Languages,X,Search,Play} from 'lucide-react'
@@ -82,7 +83,7 @@ export function Home(){
  </div>
  <Name/>
  <div className="byline">Aspiring AI engineer <em>working across code and circuits.</em></div>
- <div className="introLinks"><a href="#work">Explore work <ArrowDown/></a><Link href="/archive">Archive ↗</Link></div>
+ <div className="introLinks"><a href="#work">Board the train <ArrowDown/></a><Link href="/archive">Archive ↗</Link></div>
  </div>
  <div className="baseline"><a className="availability" href="#contact">{p.status}</a><Social/></div>
  </div>
@@ -100,6 +101,7 @@ export function Home(){
  <a href={p.youtube} target="_blank" rel="noopener noreferrer">The Deep Archive · YT ↗</a></div></div>
  <Music/></section>
  <section id="work" data-stop><Heading n="02 — Work" title="Work"/>
+ <ProjectTrain/>
  <Filter items={[...filters]} value={f} change={filter}/>
  {projects.map(x=>{
  if(f!=='All'&&x.category!==f&&!(x.slug==='revlyth'&&f==='Full-Stack'))return null
