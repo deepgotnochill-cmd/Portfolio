@@ -7,7 +7,7 @@ export default function Portrait(){
  const [landscape,set]=useState(false)
  return <div className="scene" data-landscape={landscape}>
   {landscape&&<WireframeMountains/>}
-  <button type="button" aria-label={landscape?'Show illustrated avatar':'Reveal the mountain railway'} title={landscape?'Back to portrait':'See the train'} aria-pressed={landscape} className="persona" onClick={()=>set(!landscape)}>
+  <button type="button" aria-label={landscape?'Show illustrated avatar':'Reveal the mountain railway'} aria-pressed={landscape} className="persona" onClick={()=>set(!landscape)}>
    <svg viewBox="0 0 490 535" fill="#07191b" stroke="#07191b" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <defs>
      <clipPath id="bust"><path d="M0 0H490V496Q245 545 0 496Z"/></clipPath>

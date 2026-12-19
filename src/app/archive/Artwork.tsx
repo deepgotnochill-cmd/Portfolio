@@ -7,44 +7,89 @@ import {Play,Pause} from 'lucide-react'
 export function Cursor(){
  const ref=useRef<HTMLDivElement>(null)
  useEffect(()=>{
-  const el=ref.current!,media=matchMedia('(pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference)')
-  let x=0,y=0,tx=0,ty=0,raf=0
-  function tick(){
-   x+=(tx-x)*.23;y+=(ty-y)*.23
-   el.style.transform='translate3d('+x+'px,'+y+'px,0)'
-   raf=Math.abs(x-tx)+Math.abs(y-ty)>.2?requestAnimationFrame(tick):0
+  const el=ref.current!, root=document.documentElement
+  const disc=el.querySelector('i')!, hint=el.querySelector('span')!
+  const media=matchMedia('(pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference)')
+  let x=0,y=0,tx=0,ty=0,raf=0,last=0
+  let portrait:HTMLElement|null=null
+  function tick(time:number){
+   const ease=1-Math.exp(-Math.min(64,time-last)/55)
+   last=time
+   x+=(tx-x)*ease
+   y+=(ty-y)*ease
+   const dx=tx-x,dy=ty-y,distance=Math.hypot(dx,dy)
+   const stretch=Math.min(.35,distance/230)
+   disc.style.transform=`translate3d(${x}px,${y}px,0) rotate(${Math.atan2(dy,dx)}rad) scale(${1+stretch},${1-stretch*.55})`
+   raf=distance>.2?requestAnimationFrame(tick):0
   }
-  function hide(){el.hidden=true;cancelAnimationFrame(raf);raf=0}
+  function resetPortrait(){
+   portrait?.style.removeProperty('--lean')
+   portrait=null
+   hint.hidden=true
+  }
+  function hide(){
+   resetPortrait()
+   el.hidden=true
+   root.classList.remove('trackingPointer')
+   cancelAnimationFrame(raf)
+   raf=0
+  }
   function move(e:PointerEvent){
-   if(!media.matches||e.pointerType==='touch'){hide();return}
-   const panel=(e.target as Element).closest<HTMLElement>('.folio,.spotPanel')
-   if(panel){const r=panel.getBoundingClientRect();panel.style.setProperty('--spot',(e.clientX-r.left)+'px '+(e.clientY-r.top)+'px')}
-   const target=(e.target as Element).closest('button,a,input,.folio')
-   tx=e.clientX;ty=e.clientY
-   if(target){
-    const r=target.getBoundingClientRect()
-    if(r.width<220){tx+=(r.left+r.width/2-tx)*.12;ty+=(r.top+r.height/2-ty)*.12}
+   const node=e.target
+   if(e.pointerType!=='mouse'||!(node instanceof Element)||node.closest('input,textarea,select,iframe,dialog,[contenteditable=true]')){
+    hide()
+    return
    }
-   if(el.hidden){x=tx;y=ty}
-   el.hidden=false;el.classList.toggle('over',!!target)
-   if(!raf)tick()
+   tx=e.clientX
+   ty=e.clientY
+   if(el.hidden){
+    x=tx
+    y=ty
+    el.hidden=false
+    root.classList.add('trackingPointer')
+   }
+   const panel=node.closest<HTMLElement>('.folio,.spotPanel')
+   if(panel){
+    const r=panel.getBoundingClientRect()
+    panel.style.setProperty('--spot',(tx-r.left)+'px '+(ty-r.top)+'px')
+   }
+   const face=node.closest<HTMLElement>('.scene[data-landscape=false] .persona')
+   if(face!==portrait)resetPortrait()
+   portrait=face
+   if(face){
+    const r=face.getBoundingClientRect()
+    face.style.setProperty('--lean',((tx-r.left)/r.width-.5)*10+'deg')
+    hint.hidden=false
+    const left=Math.max(8,Math.min(tx+18,innerWidth-hint.offsetWidth-12))
+    hint.style.transform=`translate3d(${left}px,${Math.min(ty+20,innerHeight-44)}px,0)`
+   }
+   el.classList.toggle('soft',!!face||!!node.closest('.animate-song-marquee button'))
+   el.querySelector('b')!.style.transform=`translate3d(${tx}px,${ty}px,0)`
+   if(!raf){
+    last=performance.now()-16
+    tick(performance.now())
+   }
   }
   function detach(){
    hide()
    window.removeEventListener('pointermove',move)
-   document.documentElement.removeEventListener('pointerleave',hide)
+   window.removeEventListener('pointerover',move)
+   window.removeEventListener('blur',hide)
+   root.removeEventListener('pointerleave',hide)
   }
   function sync(){
    detach()
    if(!media.matches)return
    window.addEventListener('pointermove',move,{passive:true})
-   document.documentElement.addEventListener('pointerleave',hide)
+   window.addEventListener('pointerover',move,{passive:true})
+   window.addEventListener('blur',hide)
+   root.addEventListener('pointerleave',hide)
   }
   sync()
   media.addEventListener('change',sync)
   return ()=>{detach();media.removeEventListener('change',sync)}
  },[])
- return <div hidden ref={ref} className="arcCursor" aria-hidden><i/></div>
+ return <div hidden ref={ref} className="inkPointer" aria-hidden><i/><b/><span hidden>Click to reveal the mountain railway</span></div>
 }
 
 export function FilesArt(){

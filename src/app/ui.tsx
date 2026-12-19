@@ -71,7 +71,9 @@ function Name(){
   return ()=>observer.disconnect()
  },[])
  return <h1 ref={title} aria-label={p.name}>{['Deep Datta','Chaudhury'].map(line=>
-  <span className="nameLine" aria-hidden key={line}>{line}</span>)}</h1>
+  <span className="nameLine" aria-hidden key={line}>{Array.from(line,(letter,i)=>
+   letter===' '?' ':<span className="cipher" key={i} data-symbol={'8#G$%@7&? '[i%9]}>{letter}</span>
+  )}</span>)}</h1>
 }
 export function Home(){
  const open=useContext(Open),[f,filter]=useState('All')

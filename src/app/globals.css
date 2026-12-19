@@ -191,43 +191,29 @@ output{position:fixed;bottom:30px;background:#fff;color:#111;padding:12px 25px;b
   }
 }
 
-/* antarip-dot-circle-cursor */
-.arcCursor {
-  width: 22px !important;
-  height: 22px !important;
-  margin: -11px 0 0 -11px !important;
-  border-radius: 9999px !important;
-  background: #AFDDE5 !important;
-  border: 2px solid #003135 !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, background 0.2s ease !important;
+/* The disc blends against the page. The pinpoint stays at the true hit location. */
+.inkPointer{display:contents}
+.inkPointer[hidden]{display:none}
+.inkPointer>*{position:fixed;inset:0 auto auto 0;z-index:2147483646;pointer-events:none;will-change:transform}
+.inkPointer i,.inkPointer b{border-radius:50%;background:#fff;mix-blend-mode:difference}
+.inkPointer i{width:46px;height:46px;margin:-23px;opacity:.88;transition:opacity .16s}
+.inkPointer b{width:7px;height:7px;margin:-3.5px}
+.inkPointer.soft i{opacity:.07}
+.inkPointer span{background:var(--ice);color:#003135;border-radius:7px;padding:9px 13px;font:600 10px/1.2 var(--mono,monospace);text-transform:uppercase;letter-spacing:.05em;box-shadow:0 6px 18px #00191b55}
+.inkPointer span:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#0fa4af;margin-right:8px}
+@media (pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference){
+ html.trackingPointer,html.trackingPointer *{cursor:none!important}
+ html.trackingPointer :is(input,textarea,select,iframe,dialog,dialog *,[contenteditable=true]){cursor:auto!important}
+ .scene[data-landscape=false] .persona:hover{transform:rotate(var(--lean,0deg)) scale(1.045)}
+ .nameLine .cipher{position:relative}
+ .nameLine .cipher:hover{color:transparent}
+ .nameLine .cipher:hover:after{content:attr(data-symbol);position:absolute;inset:0;color:var(--ice);text-align:center;pointer-events:none;animation:decode .48s steps(1) infinite}
+ .musicBand .animate-song-marquee:has(button:hover){animation-play-state:paused}
+ .musicBand .animate-song-marquee button:hover{scale:1.075;outline:4px solid #f4fbfc;z-index:2}
+ .musicBand .animate-song-marquee button{transition:scale .24s ease-out}
+ .musicBand .animate-song-marquee button:hover img{filter:invert(1)}
 }
-
-.arcCursor[hidden] {
-  display: none !important;
-}
-
-.arcCursor i {
-  display: block !important;
-  width: 5px !important;
-  height: 5px !important;
-  border-radius: 9999px !important;
-  background: #003135 !important;
-}
-
-.arcCursor.over {
-  width: 34px !important;
-  height: 34px !important;
-  margin: -17px 0 0 -17px !important;
-  background: #964734 !important;
-}
-
-.arcCursor.over i {
-  background: #AFDDE5 !important;
-}
+@keyframes decode{33%{content:'%'}66%{content:'8'}}
 /* mobile-nav-fix */
 @media (max-width: 767px) {
   header nav.desktopNavDock {
