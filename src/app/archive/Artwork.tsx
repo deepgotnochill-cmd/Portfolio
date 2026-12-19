@@ -18,7 +18,7 @@ export function Cursor(){
   function move(e:PointerEvent){
    if(!media.matches||e.pointerType==='touch'){hide();return}
    const panel=(e.target as Element).closest<HTMLElement>('.folio,.spotPanel')
-   if(panel){const r=panel.getBoundingClientRect();panel.style.setProperty('--spot',(e.clientX-r.left)+'px '+(e.clientY-r.top)+'px')}
+   if(panel){const r=panel.getBoundingClientRect();panel.style.setProperty('--mx',(e.clientX-r.left)+'px');panel.style.setProperty('--my',(e.clientY-r.top)+'px')}
    const target=(e.target as Element).closest('button,a,input,.folio')
    tx=e.clientX;ty=e.clientY
    if(target){

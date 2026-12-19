@@ -10,7 +10,8 @@ import Portrait from './Portrait'
 import CaseDrawer from './CaseDrawer'
 import ProjectTrain from './ProjectTrain'
 import Link from 'next/link'
-import {MotionConfig} from 'framer-motion'
+import {CopyMark} from './Interaction'
+import {MotionConfig,motion,useScroll,useTransform,useReducedMotion} from 'framer-motion'
 import {ArrowUpRight,ArrowDown,Github,Linkedin,Youtube,Instagram,Languages,X,Search,Play} from 'lucide-react'
 import {profile as p,socials,filters,skills,featured,catalog,projects,videos,extracurriculars,type Entry,type Video} from '@/data/portfolio'
 type Mode='menu'|'resume'|Video|null
@@ -34,7 +35,7 @@ export function Shell({children,portrait}:{children:React.ReactNode,portrait:boo
  <Preloader/><CaseDrawer closeMenu={()=>open(null)}/><div id="top"/><SmoothScrollProvider/><Cursor/><Header resume={()=>open('resume')} menu={()=>open('menu')}/>
  {children}
  <ArchiveFooter/>
- {toast&&<output>{toast}</output>}
+ {toast&&<output>{toast==='Email copied'&&<CopyMark done/>}{toast}</output>}
  <dialog onKeyDown={e=>{
  if(mode!=='menu'||!['ArrowDown','ArrowUp'].includes(e.key))return
  const items=Array.from(e.currentTarget.querySelectorAll<HTMLElement>('input,.row'))
@@ -73,20 +74,29 @@ function Name(){
  return <h1 ref={title} aria-label={p.name}>{['Deep Datta','Chaudhury'].map(line=>
   <span className="nameLine" aria-hidden key={line}>{line}</span>)}</h1>
 }
+function Hero(){
+ const node=useRef<HTMLDivElement>(null)
+ const reduce=useReducedMotion()
+ const {scrollYProgress}=useScroll({target:node,offset:['start start','end start']})
+ const split=useTransform(scrollYProgress,[0,1],[0,-74])
+ const title=useTransform(scrollYProgress,[0,1],[0,45])
+ const face=useTransform(scrollYProgress,[0,1],[0,-32])
+ const mountains=useTransform(scrollYProgress,[0,1],[0,78])
+ return <div ref={node} className="hero" id="hero" data-stop>
+  <motion.div className="heroPlane" aria-hidden style={reduce?{}:{y:split}}/>
+  <Portrait face={face} mountains={mountains}/>
+  <motion.div className="copy" style={reduce?{}:{y:title}}><Name/></motion.div>
+  <div className="heroNotes">
+   <div><span>{p.telemetry}</span><span>{p.age} years old</span></div>
+   <Social/>
+  </div>
+ </div>
+}
 export function Home(){
  const open=useContext(Open),[f,filter]=useState('All')
  
  return <main>
- <div className="hero" id="hero" data-stop>
- <Portrait/>
- <div className="copy">
- <Name/>
- </div>
- <div className="heroNotes">
-   <div><span>{p.telemetry}</span><span>{p.age} years old</span></div>
-   <Social/>
- </div>
- </div>
+ <Hero/>
  <div className="introStrip">
  <div>
  <p className="heroStudy">B.Sc. (Hons.) Electronics · University of Delhi<br/>B.Sc. (Hons.) Data Science & AI · IIT Guwahati</p>

@@ -1,8 +1,9 @@
 'use client'
 import { useEffect, useState } from 'react'
+import { MagneticButton } from './Interaction'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { motion, useScroll } from 'framer-motion'
+import { motion, useReducedMotion, useScroll } from 'framer-motion'
 import { ArrowUpRight, Command } from 'lucide-react'
 
 export const nav = [
@@ -18,11 +19,23 @@ export default function Header({ resume, menu }: { resume: () => void; menu: () 
   const path = usePathname()
   const [section, setSection] = useState('about')
   const [hovered, setHovered] = useState<string | null>(null)
-  const { scrollYProgress } = useScroll()
+  const reduced = useReducedMotion()
+  const [compact, setCompact] = useState(false)
+  const { scrollY, scrollYProgress } = useScroll()
+
+  useEffect(() => {
+    if (reduced) return
+    let last = scrollY.get()
+    return scrollY.on('change', y => {
+      if (Math.abs(y - last) < 5 && y > 100) return
+      setCompact(y > 220 && y > last)
+      last = y
+    })
+  }, [scrollY, reduced])
 
   useEffect(() => {
     if (path !== '/') return
-    const ids = ['about', 'work', 'now', 'beyond', 'contact', 'archive']
+    const ids = ['about', 'work', 'now', 'beyond', 'archive', 'contact']
     const stops = ids.map((id) => document.getElementById(id))
 
     function update() {
@@ -47,14 +60,14 @@ export default function Header({ resume, menu }: { resume: () => void; menu: () 
   return (
     <>
       <motion.div aria-hidden className="scrollLine" style={{ scaleX: scrollYProgress }} />
-      <header className="masthead">
+      <header className="masthead" data-compact={compact}>
         {/* Left: Contact Me Pill */}
-        <Link
+        <MagneticButton><Link
           href="/#contact"
           className="contactPill"
         >
           <span>Contact Me</span>
-        </Link>
+        </Link></MagneticButton>
 
         {/* Center: Floating Gooey Pill Dock (Desktop Only) */}
         <nav
@@ -76,7 +89,7 @@ export default function Header({ resume, menu }: { resume: () => void; menu: () 
                 {isActive && (
                   <motion.span
                     layoutId="nav-gooey-pill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     className="navHighlight"
                   />
                 )}
