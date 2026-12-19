@@ -80,15 +80,20 @@ export function Home(){
  <div className="hero" id="hero" data-stop>
  <Portrait/>
  <div className="copy">
- <div className="signals">
-   <div>{[0,1,2,3].map(i=><span key={i} aria-hidden={i>0}>{p.telemetry}</span>)}</div>
- </div>
  <Name/>
+ </div>
+ <div className="heroNotes">
+   <div><span>{p.telemetry}</span><span>{p.age} years old</span></div>
+   <Social/>
+ </div>
+ </div>
+ <div className="introStrip">
+ <div>
  <p className="heroStudy">B.Sc. (Hons.) Electronics · University of Delhi<br/>B.Sc. (Hons.) Data Science & AI · IIT Guwahati</p>
  <div className="byline">Aspiring AI engineer <em>working across code and circuits.</em></div>
  <div className="introLinks"><a href="#work">Board the train <ArrowDown/></a><Link href="/archive">Archive <ArrowUpRight/></Link></div>
  </div>
- <div className="baseline"><a className="availability" href="#contact">{p.status}</a><Social/></div>
+ <a className="availability" href="#contact">{p.status}</a>
  </div>
  <section id="about" data-stop><Heading n="01 — About" title="About"/>
  <div className="aboutGrid"><div>

@@ -1,0 +1,119 @@
+/* Shared editorial surfaces */
+:root {
+  --dim:var(--text-secondary);
+  --metadata:var(--text-secondary);
+  --ease-out:cubic-bezier(.2,.76,.22,1);
+}
+::selection { color:var(--bg-footer); background:var(--accent) }
+body { background:var(--bg-canvas); color:var(--text-primary) }
+body p { color:var(--text-secondary) }
+p :is(b,strong,a) { color:var(--text-primary) }
+body main:not(.arc main) { width:min(1440px,92%) }
+.masthead { width:min(1500px,95%); top:20px; z-index:50; font:600 13px/1.2 var(--sans) }
+.masthead :is(.desktopNavDock,.quickActions,.contactPill) {
+  display:flex; align-items:center; padding:5px; border-radius:40px;
+  background:var(--bg-nav-glass); border:1px solid var(--border-strong);
+  backdrop-filter:blur(18px); box-shadow:0 7px 20px #09080b45;
+}
+.masthead .contactPill { padding:13px 24px; background:var(--rust); color:var(--cta-white) }
+.masthead .contactPill:hover { background:var(--accent); color:var(--bg-footer) }
+.masthead :is(nav a,.quickAction) { padding:10px 16px; color:var(--text-secondary); border-radius:40px }
+.masthead .quickAction { gap:6px; padding:9px 12px }
+.quickAction svg { width:15px; height:15px }
+.quickAction + .quickAction { border-left:1px solid var(--border-strong) }
+.masthead :is(.selected,.quickAction:hover,nav a:focus-visible) { color:var(--cta-white) }
+.masthead .navHighlight { background:var(--rust); box-shadow:inset 0 1px 0 #ffffff24,0 3px 9px #0004 }
+@media(max-width:940px) {
+  .masthead .desktopNavDock { display:none }
+  .masthead { top:14px; width:92% }
+  .masthead .contactPill { padding:12px 16px }
+}
+
+/* The title and illustration share a baseline on wide displays. */
+#hero {
+  display:grid; grid-template-columns:57% 40%; justify-content:space-between;
+  align-items:center; min-height:100svh; padding:94px 0 85px;
+}
+#hero::before {
+  background:linear-gradient(to top,var(--bg-canvas),transparent 36%),
+    linear-gradient(110deg,transparent 52%,var(--bg-elevated) 52.1%);
+}
+#hero .copy { grid-area:1/1; width:100% }
+#hero h1 {
+  font-size:min(15.1vw,27svh,236px); line-height:1.035; letter-spacing:-.035em;
+  margin:0; padding:.11em 0; color:var(--accent); animation:none;
+}
+#hero .scene {
+  grid-area:1/2; position:relative; inset:auto; transform:none;
+  width:min(100%,65svh); justify-self:end; margin:0;
+}
+#hero .persona svg { filter:grayscale(1) contrast(1.14) brightness(.86); transition:filter .6s var(--ease-out) }
+#hero .persona:is(:hover,:focus-visible) svg { filter:grayscale(.25) }
+.heroNotes {
+  position:absolute; inset:auto 0 28px; display:flex; align-items:center;
+  justify-content:space-between; gap:16px;
+  font:600 11px/1.7 var(--meta); letter-spacing:.12em; text-transform:uppercase;
+}
+.heroNotes span { display:block }
+.heroNotes span + span,.heroNotes .social { color:var(--text-secondary) }
+.heroNotes .social { gap:18px }
+.heroNotes svg { width:19px; height:19px }
+.introStrip {
+  display:flex; justify-content:space-between; align-items:center;
+  gap:36px; padding:clamp(42px,7vw,108px) 0; border-top:1px solid var(--border-hairline);
+}
+.introStrip .heroStudy { font:500 12px/1.75 var(--meta); margin:0 0 18px }
+.introStrip .byline { font-size:clamp(22px,2.5vw,40px); max-width:30ch }
+.introStrip .availability { display:flex; align-items:center; max-width:34ch; font-size:14px; gap:14px }
+.introStrip .introLinks { margin-top:26px; flex-wrap:wrap }
+.introStrip .introLinks a:first-child,body .btn.white {
+  border:0; border-radius:50px; padding:14px 22px;
+  background:var(--cta-white); color:var(--cta-white-text);
+}
+.introStrip .introLinks a:first-child:hover,body .btn.white:hover { background:var(--accent); transform:translateY(-2px) }
+section > .heading { border:0; margin-bottom:clamp(42px,7vw,112px) }
+section > .heading small { letter-spacing:.2em; color:var(--text-secondary) }
+section > .heading h2,.arc .arcHero h1,.inner h1 {
+  color:var(--text-primary); letter-spacing:-.035em; line-height:1.06;
+}
+section > .heading h2 { font-size:clamp(62px,9vw,144px) }
+body :is(.current a,.folio,.highlights .school,.spotPanel,.archiveDoor,.expressLine) {
+  background-color:var(--bg-elevated); border-color:var(--border-hairline); border-radius:14px;
+}
+body :is(.current a,.folio,.spotPanel,.archiveDoor):hover { border-color:var(--border-strong) }
+body .filters button[aria-pressed=true] { background:var(--accent-dim); color:var(--text-primary); border-color:var(--accent) }
+body .arcFoot { background:var(--bg-footer); box-shadow:0 0 0 100vmax var(--bg-footer) }
+body .deepWord { color:var(--accent) }
+@media(max-width:760px) {
+  #hero {
+    grid-template-columns:100%; grid-template-rows:auto auto auto;
+    align-content:center; gap:22px; padding:92px 0 24px;
+  }
+  #hero .scene { grid-area:2/1; justify-self:center; width:min(70vw,36svh,330px) }
+  #hero h1 { font-size:min(25vw,15svh,148px) }
+  #hero .heroNotes { position:static; display:grid; justify-items:center; justify-content:center; text-align:center; font-size:10px }
+  .introStrip { display:grid; gap:26px }
+  .introStrip .introLinks { justify-content:flex-start; gap:20px }
+  .introStrip .heroStudy { font-size:11px }
+  section > .heading h2 { font-size:min(16vw,94px) }
+}
+@keyframes riseIn {
+  from { opacity:0; translate:0 24px }
+  to { opacity:1; translate:0 0 }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #hero .nameLine,#hero .scene,#hero .heroNotes { animation:riseIn .78s var(--ease-out) backwards }
+  #hero .nameLine:last-child { animation-delay:.09s }
+  #hero .scene { animation-delay:.16s }
+  #hero .heroNotes { animation-delay:.23s }
+  body:has(.introCurtain) #hero :is(.scene,.nameLine,.heroNotes) { animation-play-state:paused }
+  @supports (animation-timeline:view()) {
+    section > .heading h2,.current article,.degrees article,.introStrip > div {
+      animation:riseIn linear both; animation-timeline:view(); animation-range:entry 0% entry 90%;
+    }
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .introCurtain,body .arcCursor { display:none !important }
+  #hero .persona:hover,.persona:hover .headArt { rotate:0deg }
+}

@@ -1,16 +1,11 @@
-:root{
-  --bg:#061316;
-  --ocean:#003135;
-  --line:rgba(175,221,229,.14);
-  --meta:var(--jet,var(--mono));
-}
+:root{--meta:var(--jet,var(--mono))}
 html,body{overflow-x:clip}
 .scrollLine{position:fixed;inset:0 0 auto;z-index:100;height:2px;background:linear-gradient(90deg,var(--cyan),var(--rust));transform-origin:left;pointer-events:none}
 .mast{top:22px;z-index:30;line-height:1.2}
 .mast :is(nav,.brand,.quick){
   display:flex;align-items:center;border-radius:50px;padding:4px;
-  background:rgba(2,73,80,.72);border:1px solid var(--line);
-  backdrop-filter:blur(14px);box-shadow:0 6px 26px #06131638
+  background:rgba(38,35,44,.72);border:1px solid var(--line);
+  backdrop-filter:blur(14px);box-shadow:0 6px 26px #1b191f38
 }
 .mast .brand{font:400 23px/1 var(--poster);letter-spacing:-.04em;padding:12px 20px}
 .brand b{color:var(--cyan)}
@@ -24,7 +19,7 @@ html,body{overflow-x:clip}
 .mast nav a[aria-current],.quick button:last-child{background:var(--rust)}
 .mast nav a[aria-current] i{color:inherit}
 .quick button:first-child{font-family:var(--meta)}
-.quick button:last-child:hover{background:#ae523c}
+.quick button:last-child:hover{background:#786789}
 .arcCursor{display:none}
 @media(pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference){
   .arcCursor:not([hidden]){display:block}
@@ -35,7 +30,7 @@ html,body{overflow-x:clip}
 .hero h1{line-height:.98;padding-block:.1em;animation:arrival .55s cubic-bezier(.18,.8,.2,1)}
 .nameLine:last-child{color:var(--ice)}
 @keyframes arrival{from{transform:translate3d(-7vw,0,0)}to{transform:translate3d(0,0,0)}}
-.signals{overflow:hidden;width:94%;margin-bottom:14px;border-block:1px solid #afdde53d;padding-block:8px;mask-image:linear-gradient(90deg,transparent,#000 3% 96%,transparent)}
+.signals{overflow:hidden;width:94%;margin-bottom:14px;border-block:1px solid #b8a3d43d;padding-block:8px;mask-image:linear-gradient(90deg,transparent,#000 3% 96%,transparent)}
 .signals div{display:flex;width:max-content;animation:telemetry 36s linear infinite}
 .signals span{display:flex;align-items:center;gap:22px;padding-right:22px;font:500 11px/1.35 var(--meta);letter-spacing:.08em;color:var(--ice)}
 .signals span:before{content:"";width:8px;height:8px;background:var(--cyan);border-radius:50%}
@@ -46,7 +41,7 @@ html,body{overflow-x:clip}
 .hero .introLinks{margin-top:22px}
 .hero .baseline{border-top:1px solid var(--line);padding:20px 0}
 .baseline a.availability{font:500 clamp(10px,1vw,13px)/1.5 var(--inter,var(--sans));letter-spacing:0;text-transform:none;gap:10px}
-.availability:before{content:"";display:block;width:8px;height:8px;flex:none;background:var(--cyan);border-radius:100%;box-shadow:0 0 0 5px #0fa4af21}
+.availability:before{content:"";display:block;width:8px;height:8px;flex:none;background:var(--cyan);border-radius:100%;box-shadow:0 0 0 5px #b8a3d421}
 .availability:hover{color:white}
 .heading small{font:500 12px var(--meta);letter-spacing:.1em}
 section>.heading{border-top:1px solid var(--line);padding-top:20px}

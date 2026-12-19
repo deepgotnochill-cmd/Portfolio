@@ -198,21 +198,21 @@ export default function Music() {
                                 }
                               : { type: 'spring', stiffness: 420, damping: 24 }
                           }
-                          className={`pointer-events-none absolute -top-4 left-1/2 -translate-x-1/2 z-20 flex h-8 w-8 items-center justify-center rounded-full shadow-lg ring-2 ring-[#003135] ${
-                            isActive ? 'bg-[#964734]' : 'bg-[#AFDDE5]'
+                          className={`pointer-events-none absolute -top-4 left-1/2 -translate-x-1/2 z-20 flex h-8 w-8 items-center justify-center rounded-full shadow-lg ring-2 ring-[#1b191f] ${
+                            isActive ? 'bg-[#695b78]' : 'bg-[#b8a3d4]'
                           }`}
                         >
-                          <span className="h-2 w-2 rounded-full bg-[#003135]" />
+                          <span className="h-2 w-2 rounded-full bg-[#1b191f]" />
                         </motion.div>
                       )}
                     </AnimatePresence>
 
                     {/* Full-Bleed HD Artwork Card */}
                     <div
-                      className={`relative h-full w-full overflow-hidden rounded-2xl bg-[#024950] transition-all duration-300 ${
+                      className={`relative h-full w-full overflow-hidden rounded-2xl bg-[#232029] transition-all duration-300 ${
                         isActive
-                          ? 'ring-2 ring-[#964734] shadow-[0_12px_32px_rgba(150,71,52,0.35)]'
-                          : 'ring-1 ring-[#0FA4AF]/15 group-hover:ring-[#0FA4AF]/55 group-hover:shadow-[0_12px_30px_rgba(0,0,0,0.45)]'
+                          ? 'ring-2 ring-[#695b78] shadow-[0_12px_32px_rgba(109,94,127,0.35)]'
+                          : 'ring-1 ring-[#b8a3d4]/15 group-hover:ring-[#b8a3d4]/55 group-hover:shadow-[0_12px_30px_rgba(0,0,0,0.45)]'
                       }`}
                     >
                       <img

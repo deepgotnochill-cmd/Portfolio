@@ -262,7 +262,7 @@ export function Contact() {
           <a
             href={directGmail}
             {...ext}
-            className="inline-flex items-center gap-2 rounded-full border border-[#0FA4AF]/35 bg-[#024950]/70 px-4 py-2.5 font-mono text-xs tracking-wider text-[#AFDDE5] transition hover:border-[#0FA4AF] hover:text-white"
+            className="inline-flex items-center gap-2 rounded-full border border-[#b8a3d4]/35 bg-[#232029]/70 px-4 py-2.5 font-mono text-xs tracking-wider text-[#b8a3d4] transition hover:border-[#b8a3d4] hover:text-white"
           >
             <Mail size={14} />
             <span>OPEN IN GMAIL ↗</span>

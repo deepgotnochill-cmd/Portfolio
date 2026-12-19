@@ -1,9 +1,9 @@
-:root{--poster:var(--anton,var(--sans));--void:#07191b}
+:root{--poster:var(--anton,var(--sans));--void:#111014}
 html{overflow-x:clip}
 body{font-family:var(--inter,var(--sans))}
 header{width:min(1460px,94%)}
 .hero{min-height:clamp(675px,100svh,1040px);padding:105px 0 114px}
-.hero:before{background:linear-gradient(0deg,var(--bg),transparent 32%),linear-gradient(110deg,var(--bg) 53%,#003e43 53%)}
+.hero:before{background:linear-gradient(0deg,var(--bg),transparent 32%),linear-gradient(110deg,var(--bg) 53%,#29262f 53%)}
 .hero h1,.heading h2,.splashTitle,.build h3,.flagship h3,.arc h1,.splash h2,.deepWord,.inner h1{
  font-family:var(--poster);font-weight:400;text-transform:uppercase;letter-spacing:-.02em
 }
@@ -19,7 +19,7 @@ header{width:min(1460px,94%)}
 .baseline small{display:block;line-height:1.8}
 .baseline .social{margin-left:auto}
 .scene{position:absolute;right:0;top:50%;width:41%;transform:translateY(-51%)}
-.persona{display:block;position:relative;width:100%;filter:drop-shadow(0 24px 28px #001c2099);transition:transform .5s}
+.persona{display:block;position:relative;width:100%;filter:drop-shadow(0 24px 28px #09080b99);transition:transform .5s}
 .persona svg{display:block;width:100%;height:auto;stroke-width:8px}
 .persona:hover{transform:rotate(2deg)}
 .headArt,.eyes{transform-box:fill-box;transform-origin:center bottom;transition:transform .4s}
@@ -38,7 +38,7 @@ header{width:min(1460px,94%)}
 .buildBody p{font-size:clamp(15px,1.36vw,19px)}
 .machine{position:relative;width:100%;min-width:0;align-self:center;max-width:760px;margin:auto}
 .bezel{padding:1.6% 1.6% 3%;border-radius:2%/3%;background:linear-gradient(165deg,#698184,#10181a 25%,#080d0e 89%,#394a4a);box-shadow:0 18px 36px #001a1b77,inset 0 1px 1px #d6eff260;position:relative}
-.bezel:after{content:'';position:absolute;bottom:1.8%;right:4%;width:4px;height:4px;border-radius:100%;background:#afdde5}
+.bezel:after{content:'';position:absolute;bottom:1.8%;right:4%;width:4px;height:4px;border-radius:100%;background:#b8a3d4}
 .monitor{position:relative;width:100%;aspect-ratio:1.6;overflow:hidden;background:#081012;container-type:inline-size}
 .monitor .preview{width:100%;height:100%;padding:0;box-shadow:none;border-radius:0;position:relative}
 .monitor .viewport{height:calc(100% - 44px);aspect-ratio:auto;display:grid}
@@ -48,7 +48,7 @@ header{width:min(1460px,94%)}
 .waiting{display:grid;place-items:center;position:absolute;inset:0;font:400 11cqw var(--poster);text-transform:uppercase}
 .stand{width:14%;height:auto;aspect-ratio:1.1;background:linear-gradient(90deg,#08181b,#466365 25%,#193134 45%,#091d20 80%);margin:auto;position:relative;box-shadow:inset 0 16px 18px #0007}
 .stand:after{content:'';position:absolute;height:23%;width:345%;left:-122%;bottom:-3px;border-radius:6px;background:linear-gradient(177deg,#4b6465,#102123 60%);transform:perspective(70px) rotateX(40deg);box-shadow:0 4px #081518,0 10px 17px #02191a99}
-.zoom{position:absolute;right:10px;bottom:10px;padding:7px 12px;border:1px solid #ffffff33;border-radius:32px;background:#07191bd9;display:flex;align-items:center;gap:6px;color:var(--ink);font-size:12px}
+.zoom{position:absolute;right:10px;bottom:10px;padding:7px 12px;border:1px solid #ffffff33;border-radius:32px;background:#111014d9;display:flex;align-items:center;gap:6px;color:var(--ink);font-size:12px}
 .zoom svg{width:13px}
 .launchSite{margin:22px auto 0;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:550;font-size:14px;width:fit-content}
 .appWindow{width:min(96vw,1480px);max-height:94svh;height:90svh;overflow:hidden}
@@ -73,7 +73,7 @@ header{width:min(1460px,94%)}
 .listen label:focus-within{outline:2px solid var(--ice)}
 .listen select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
 .listen button{padding:10px}
-.jukebox{position:fixed;bottom:16px;right:16px;width:min(420px,calc(100vw - 40px));padding:0 8px 8px;background:#07191b;border:1px solid var(--line);border-radius:18px;z-index:70;box-shadow:0 12px 50px #0006}
+.jukebox{position:fixed;bottom:16px;right:16px;width:min(420px,calc(100vw - 40px));padding:0 8px 8px;background:#111014;border:1px solid var(--line);border-radius:18px;z-index:70;box-shadow:0 12px 50px #0006}
 .jukebox>div:first-child{height:44px;padding:0;gap:4px}
 .jukebox a{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .streamSlot,.jukebox iframe{height:80px;width:100%;display:block}
