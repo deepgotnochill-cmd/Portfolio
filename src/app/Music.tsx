@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Pause, Play, SkipBack, SkipForward, X } from 'lucide-react'
 import { music, profile } from '@/data/portfolio'
 
@@ -103,7 +103,6 @@ function Stream({ id, title }: { id: string; title: string }) {
 }
 
 export default function Music() {
-  const reduced = useReducedMotion()
   const [index, select] = useState<number | null>(null)
   const [hovered, setHovered] = useState<number | null>(null)
   const [paused, freeze] = useState(false)
@@ -187,11 +186,11 @@ export default function Music() {
                             opacity: 1,
                             scale: 1,
                             y: 0,
-                            rotate: isActive && !reduced ? 360 : 0,
+                            rotate: isActive ? 360 : 0,
                           }}
                           exit={{ opacity: 0, scale: 0.5, y: 8 }}
                           transition={
-                            isActive && !reduced
+                            isActive
                               ? {
                                   rotate: { repeat: Infinity, duration: 4, ease: 'linear' },
                                   opacity: { duration: 0.18 },
@@ -210,7 +209,7 @@ export default function Music() {
 
                     {/* Full-Bleed HD Artwork Card */}
                     <div
-                      className={`relative h-full w-full overflow-hidden rounded-2xl bg-[#024950] transition-transform duration-300 ${
+                      className={`relative h-full w-full overflow-hidden rounded-2xl bg-[#024950] transition-all duration-300 ${
                         isActive
                           ? 'ring-2 ring-[#964734] shadow-[0_12px_32px_rgba(150,71,52,0.35)]'
                           : 'ring-1 ring-[#0FA4AF]/15 group-hover:ring-[#0FA4AF]/55 group-hover:shadow-[0_12px_30px_rgba(0,0,0,0.45)]'

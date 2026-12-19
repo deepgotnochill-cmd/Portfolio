@@ -6,16 +6,6 @@ export default function Monitor({url,title,children,camera=false}:{url?:string,t
  const box=useRef<HTMLDivElement>(null)
  const modal=useRef<HTMLDialogElement>(null)
  const [large,expand]=useState(false)
- const [near,setNear]=useState(false)
- useEffect(()=>{
-  if(!url)return
-  if(!('IntersectionObserver' in window)){setNear(true);return}
-  const observer=new IntersectionObserver(([entry])=>{
-   if(entry.isIntersecting){setNear(true);observer.disconnect()}
-  },{rootMargin:'300px 0px'})
-  observer.observe(box.current!)
-  return ()=>observer.disconnect()
- },[url])
  const [ready,show]=useState(false)
  useEffect(()=>{
   const screen=box.current!
@@ -30,7 +20,7 @@ export default function Monitor({url,title,children,camera=false}:{url?:string,t
    <div className="monitor" ref={box}>
     {url?<div className="preview realApp">
      {!ready&&<span className="waiting">{title}</span>}
-     {near&&<iframe style={{opacity:ready?1:0}} title={title+' live overview'} src={url} loading="lazy" tabIndex={-1} aria-hidden="true" sandbox="allow-scripts allow-same-origin" onLoad={()=>show(true)}/> }
+     <iframe title={title+' live overview'} src={url} loading="lazy" tabIndex={-1} aria-hidden="true" sandbox="allow-scripts allow-same-origin" onLoad={()=>show(true)}/>
      <button className="expandArea" type="button" aria-label={'Expand '+title+' live preview'} onClick={()=>{expand(true);modal.current?.showModal()}}><span className="zoom"><Maximize2/> Expand</span></button>
     </div>:children}
    </div>

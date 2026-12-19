@@ -1,28 +1,13 @@
 @import "tailwindcss" source("../");
 @config "../../tailwind.config.ts";
-:root {
-  --bg-canvas:#003135;
-  --bg-elevated:#024950;
-  --bg-nav-glass:rgba(2,73,80,.72);
-  --bg-footer:#002428;
-  --deep-plane:#012b2e;
-  --text-primary:#F4FBFC;
-  --text-secondary:rgba(175,221,229,.86);
-  --text-muted:rgba(175,221,229,.72);
-  --accent:#0FA4AF;
-  --accent-dim:rgba(15,164,175,.16);
-  --border-hairline:rgba(175,221,229,.14);
-  --border-strong:rgba(175,221,229,.28);
-  --cta-white:#fff;
-  --cta-white-text:#003135;
-  --bg:var(--bg-canvas);--surface:#024950;--rust:#964734;--cyan:#0FA4AF;--ice:#AFDDE5;--ink:#F4FBFC;--secondary:var(--ink);--glass:#afdde50a;--line:rgba(175,221,229,.14);--hover:rgba(15,164,175,.50);--serif:var(--instrument,var(--sans)),var(--sans);color-scheme:dark;scroll-padding-top:100px}
+:root{--bg:#003135;--surface:#024950;--rust:#964734;--cyan:#0FA4AF;--ice:#AFDDE5;--ink:#F4FBFC;--secondary:var(--ink);--glass:#afdde50a;--line:rgba(175,221,229,.14);--hover:rgba(15,164,175,.50);--serif:var(--instrument,var(--sans)),var(--sans);color-scheme:dark;scroll-padding-top:100px}
 html.lenis,html.lenis body{height:auto}
 html.lenis-stopped{overflow:clip}
 body:has(dialog[open]){overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);overflow-x:clip}
 main,footer,header{width:min(1300px,88%);margin:auto}
 header,nav,button,a.btn,.social,.actions,.baseline,footer,.heading,small,label,.row,.filters,.baseline a{display:flex;align-items:center}
-button,a{cursor:pointer;gap:9px;transition:transform .25s ease}
+button,a{cursor:pointer;gap:9px;transition:color .2s,background .25s,transform .25s,border-color .25s}
 button:hover,a:hover{color:var(--ice)}
 :focus-visible{outline:2px solid var(--ice);outline-offset:4px}
 svg{width:18px;height:18px;stroke-width:1.6;flex:none}
@@ -122,7 +107,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(9px)}
 article{padding:44px 28px 24px}
 .close{position:absolute;right:20px;top:16px}
 output{position:fixed;bottom:30px;background:#fff;color:#111;padding:12px 25px;border-radius:40px;left:50%;transform:translateX(-50%)}
-@keyframes boot{0%,100%{opacity:0}65%{opacity:1}}
+@keyframes boot{0%{letter-spacing:0;color:transparent}65%{letter-spacing:.16em;opacity:1}100%{opacity:0}}
 @media(max-width:950px){nav{gap:0}.copy p{max-width:410px}.land{width:72vw;mask-image:linear-gradient(90deg,transparent 7%,#000 62%)}.gridbox{grid-template-columns:1fr 1fr}.gridbox .card{grid-column:auto}.card{padding:23px}}
 @media(max-width:760px){
  .gridbox,.duo{grid-template-columns:1fr}section{margin:75px 0}.heading{gap:12px;margin-bottom:26px}.row{gap:12px}.row p{font-size:13px}.row b{font-size:14px}
@@ -180,7 +165,7 @@ output{position:fixed;bottom:30px;background:#fff;color:#111;padding:12px 25px;b
   border: 1px solid rgba(15, 164, 175, 0.16) !important;
   border-radius: 1.15rem !important;
   backdrop-filter: blur(12px);
-  transition:transform .25s ease;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .spotPanel:hover {
@@ -218,7 +203,7 @@ output{position:fixed;bottom:30px;background:#fff;color:#111;padding:12px 25px;b
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  transition: none !important;
+  transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, background 0.2s ease !important;
 }
 
 .arcCursor[hidden] {
@@ -227,8 +212,6 @@ output{position:fixed;bottom:30px;background:#fff;color:#111;padding:12px 25px;b
 
 .arcCursor i {
   display: block !important;
-  inset: auto !important;
-  position: static !important;
   width: 5px !important;
   height: 5px !important;
   border-radius: 9999px !important;
@@ -236,10 +219,24 @@ output{position:fixed;bottom:30px;background:#fff;color:#111;padding:12px 25px;b
 }
 
 .arcCursor.over {
-  outline: 3px solid #96473466;
+  width: 34px !important;
+  height: 34px !important;
+  margin: -17px 0 0 -17px !important;
   background: #964734 !important;
 }
 
 .arcCursor.over i {
   background: #AFDDE5 !important;
+}
+/* mobile-nav-fix */
+@media (max-width: 767px) {
+  header nav.desktopNavDock {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  header nav.desktopNavDock {
+    display: flex !important;
+  }
 }

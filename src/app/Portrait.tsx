@@ -1,30 +1,19 @@
 'use client'
 import {useState} from 'react'
-import {motion,useReducedMotion,useSpring,type MotionValue} from 'framer-motion'
 import dynamic from 'next/dynamic'
 const WireframeMountains=dynamic(()=>import('./WireframeMountains'),{ssr:false})
 
-export default function Portrait({face,mountains}:{face:MotionValue<number>,mountains:MotionValue<number>}){
- const reduce=useReducedMotion()
- const tiltX=useSpring(0,{stiffness:210,damping:24})
- const tiltY=useSpring(0,{stiffness:210,damping:24})
- function reset(){tiltX.set(0);tiltY.set(0)}
+export default function Portrait(){
  const [landscape,set]=useState(false)
  return <div className="scene" data-landscape={landscape}>
-   {landscape&&<motion.div className="railDepth" style={reduce?{}:{y:mountains}}><WireframeMountains/></motion.div>}
-  <motion.div style={reduce?{}:{y:face}} onPointerLeave={reset} onPointerCancel={reset}
-    onPointerMove={e=>{
-      if(reduce||landscape||e.pointerType!=='mouse')return
-      const r=e.currentTarget.getBoundingClientRect()
-      tiltX.set((.5-(e.clientY-r.top)/r.height)*7)
-      tiltY.set(((e.clientX-r.left)/r.width-.5)*9)
-    }}>
-  <button type="button" aria-label={landscape?'Show illustrated avatar':'Reveal the mountain railway'} title={landscape?'Back to portrait':'See the train'} aria-pressed={landscape} className="persona" onClick={()=>{reset();set(!landscape)}}>
-   <motion.svg style={reduce?{}:{transformPerspective:900,rotateX:tiltX,rotateY:tiltY}} viewBox="0 0 490 535" fill="#07191b" stroke="#07191b" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  {landscape&&<WireframeMountains/>}
+  <button type="button" aria-label={landscape?'Show illustrated avatar':'Reveal the mountain railway'} title={landscape?'Back to portrait':'See the train'} aria-pressed={landscape} className="persona" onClick={()=>set(!landscape)}>
+   <svg viewBox="0 0 490 535" fill="#07191b" stroke="#07191b" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <defs>
      <clipPath id="bust"><path d="M0 0H490V496Q245 545 0 496Z"/></clipPath>
      <linearGradient id="jacket" x1="0" y1="0" x2="1" y2=".35"><stop stopColor="#be6950"/><stop offset="1" stopColor="#964734"/></linearGradient>
-    <g id="deepPortrait" clipPath="url(#bust)">
+    </defs>
+    <g clipPath="url(#bust)">
      <path d="M23 531Q29 419 120 394Q108 338 191 344L311 345Q392 338 374 397Q461 413 470 531Z" fill="url(#jacket)"/>
      <path d="M51 449Q100 409 135 413L161 428L121 397Q78 406 51 449M324 444L367 386L375 396Q447 413 470 529H392L393 456L372 503L365 443Z" fill="#713327" stroke="none"/>
      <path d="M147 387Q239 495 346 387L303 364L297 310H193L187 368Z" fill="#f2cfad"/>
@@ -63,11 +52,7 @@ export default function Portrait({face,mountains}:{face:MotionValue<number>,moun
       </g>)}
      </g>
     </g>
-    </defs>
-    <use href="#deepPortrait" className="inkPortrait"/>
-    <use href="#deepPortrait" className="colorPortrait"/>
-   </motion.svg>
+   </svg>
   </button>
-  </motion.div>
  </div>
 }

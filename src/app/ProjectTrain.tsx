@@ -1,7 +1,6 @@
 'use client'
 
 import {useEffect,useRef,useState} from 'react'
-import {MagneticButton} from './Interaction'
 import Link from 'next/link'
 import {ArrowLeft,ArrowRight,ArrowUpRight,Github,Pause,Play,TrainFront} from 'lucide-react'
 import {highlights as projects,profile} from '@/data/portfolio'
@@ -160,8 +159,8 @@ export default function ProjectTrain(){
     <p>{item.summary}</p>
    </div>
    <div className="ticketLinks">
-    {item.url&&<MagneticButton><a href={item.url} target="_blank" rel="noopener noreferrer"><Github/> Repository <ArrowUpRight/></a></MagneticButton>}
-    {item.live&&<MagneticButton><a href={item.live} target="_blank" rel="noopener noreferrer">Live demo <ArrowUpRight/></a></MagneticButton>}
+    {item.url&&<a href={item.url} target="_blank" rel="noopener noreferrer"><Github/> Repository <ArrowUpRight/></a>}
+    {item.live&&<a href={item.live} target="_blank" rel="noopener noreferrer">Live demo <ArrowUpRight/></a>}
     <Link href={'/projects/'+item.slug}>Case study <ArrowUpRight/></Link>
    </div>
   </div>

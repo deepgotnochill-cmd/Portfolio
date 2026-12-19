@@ -61,7 +61,7 @@ header{width:min(1460px,94%)}
 .musicBand{position:relative;isolation:auto}
 .songs{transform:rotate(-1.8deg);padding:28px 0}
 .albumRow{animation-duration:125s}
-.album{padding:10px 20px 10px 10px;gap:14px;border:1px solid var(--line);text-align:left;transition:transform .25s}
+.album{padding:10px 20px 10px 10px;gap:14px;border:1px solid var(--line);text-align:left;transition:transform .25s,background .3s}
 .album img{width:64px;height:64px;border-radius:5px}
 .album span{max-width:226px}
 .album small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

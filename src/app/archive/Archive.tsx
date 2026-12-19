@@ -1,9 +1,8 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
-import {CopyMark} from '../Interaction'
 import Link from 'next/link'
 import {motion} from 'framer-motion'
-import {ArrowUpRight,ArrowUp,LayoutGrid,List,Search,X} from 'lucide-react'
+import {ArrowUpRight,ArrowUp,Copy,LayoutGrid,List,Search,X} from 'lucide-react'
 import {profile} from '@/data/portfolio'
 import {categories,catalog,normalize,type Kind,type RecordItem} from '@/data/portfolio'
 import Music from '../Music'
@@ -36,7 +35,7 @@ export function CopyID({id}:{id:string}){
   timer.current=window.setTimeout(()=>set('Copy'),2200)
  }
  return <div className="idBlock"><code>{id}</code>
-  <button type="button" onClick={copy} aria-label={'Copy '+id}><CopyMark done={state.startsWith('Copied')}/>{state}</button>
+  <button type="button" onClick={copy} aria-label={'Copy '+id}><Copy/>{state}</button>
   {state!=='Copy'&&<span className="arcToast" role="status">{state==='Copied ✓'?'Credential ID copied':state}</span>}
  </div>
 }
@@ -65,7 +64,7 @@ export function ArchiveFooter(){
  return <footer className="arcFoot">
   <div><small>Site</small><Link href="/">Home</Link><Link href="/archive">Archive</Link><Link href="/#work">Work</Link><Link href="/#about">About</Link><Link href="/#now">Now</Link><Link href="/#beyond">Interests</Link></div>
   <div><small>Elsewhere</small>{locations.map(([name,url])=><a key={url} href={url} {...external}>{name} ↗</a>)}</div>
-  <div><small>Connect</small><a href={'mailto:'+profile.email}>Email</a><a href={profile.linkedin} {...external}>LinkedIn ↗</a><a href={profile.youtube} {...external}>The Deep Archive ↗</a><motion.button className="returnTop" whileTap={{scale:.94}} onClick={top}>Back to top <ArrowUp/></motion.button></div>
+  <div><small>Connect</small><a href={'mailto:'+profile.email}>Email</a><a href={profile.linkedin} {...external}>LinkedIn ↗</a><a href={profile.youtube} {...external}>The Deep Archive ↗</a><button onClick={top}>Back to top <ArrowUp/></button></div>
   <div className="deepWord">DEEP</div><small>© 2026 Deep Datta Chaudhury</small>
  </footer>
 }

@@ -1,12 +1,13 @@
 'use client'
 import React, { useState, useRef } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
-import { CopyMark, MagneticButton } from './Interaction'
 import Link from 'next/link'
 import {
   Github,
   ArrowUpRight,
+  Copy,
   Globe,
+  Check,
   Gamepad2,
   Activity,
   Film,
@@ -31,34 +32,30 @@ function gmailComposeUrl(to: string, subject: string, body: string) {
 export function Showcase({ item }: { item: Project }) {
   const node = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: node, offset: ['start start', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, .6], [0, -64])
-  const scale = useTransform(scrollYProgress, [0, 0.64], [1, 0.9])
+  const scale = useTransform(scrollYProgress, [0, 0.64], [1, 0.76])
   const opacity = useTransform(scrollYProgress, [0, 0.45], [1, 0])
   const reduce = useReducedMotion()
 
   return (
     <div ref={node} className="sequence">
-      <motion.div className="splashTitle" aria-hidden style={reduce ? {} : { scale, opacity, y }}>
-        <motion.span initial={false} viewport={{once:true,amount:.45}}
-          whileInView={!reduce && item.slug==='e-yantra' ? {rotate:[0,-1.4,.75,-.3,0],x:[0,3,-2,1,0]} : undefined}
-          transition={{duration:.42}}>
+      <motion.div className="splashTitle" aria-hidden style={reduce ? {} : { scale, opacity }}>
         {item.slug === 'hand-frame-ar-studio'
           ? 'Hand Frame AR'
           : item.slug === 'e-yantra'
           ? 'e-Yantra'
-          : item.title}</motion.span>
+          : item.title}
       </motion.div>
       <article className="build spotPanel">
         <div className="buildBar">
           {item.url && (
-            <MagneticButton><a href={item.url} aria-label={item.title + ' GitHub'} {...ext}>
+            <a href={item.url} aria-label={item.title + ' GitHub'} {...ext}>
               <Github />
-            </a></MagneticButton>
+            </a>
           )}
           {item.live && (
-            <MagneticButton><a href={item.live} aria-label={item.title + ' live demo'} {...ext}>
+            <a href={item.live} aria-label={item.title + ' live demo'} {...ext}>
               <Globe />
-            </a></MagneticButton>
+            </a>
           )}
           <small>{item.year}</small>
           <small>{item.field}</small>
@@ -72,12 +69,11 @@ export function Showcase({ item }: { item: Project }) {
               <Link href={'/projects/' + item.slug}>{item.title}</Link>
             </h3>
             <p>{item.summary}</p>
-            <motion.div className="toolset" initial="hidden" whileInView="shown"
-              viewport={{ once:true }} variants={{ shown:{ transition:{ staggerChildren:.03 } } }}>
-              {item.tags.map(t => <motion.span key={t} variants={{
-                hidden:{opacity:0,y:8}, shown:{opacity:1,y:0,transition:{duration:.32}}
-              }}>{t}</motion.span>)}
-            </motion.div>
+            <div className="toolset">
+              {item.tags.map((t) => (
+                <span key={t}>{t}</span>
+              ))}
+            </div>
             <Link className="caseStudy" href={'/projects/' + item.slug}>
               Read case study <ArrowUpRight />
             </Link>
@@ -231,7 +227,7 @@ export function Contact() {
               {label} ↗<small>{value.replace('https://', '')}</small>
             </a>
             <button aria-label={'Copy ' + label} onClick={() => copy(label, value)}>
-              <CopyMark done={status === label + ' copied'} />
+              {status === label + ' copied' ? <Check /> : <Copy />}
             </button>
           </div>
         ))}
@@ -242,9 +238,7 @@ export function Contact() {
         <small>What’s on your mind?</small>
         <div className="filters">
           {['Project', 'Research', 'Hackathon', 'Other'].map((t) => (
-            <button className="topicPill" type="button" aria-pressed={topic === t} key={t} onClick={() => set(t)}>
-              {topic===t && <motion.span aria-hidden className="topicInk" layoutId="contact-topic"
-                transition={{type:'spring',stiffness:380,damping:32}}/>}
+            <button type="button" aria-pressed={topic === t} key={t} onClick={() => set(t)}>
               {t}
             </button>
           ))}
@@ -262,13 +256,13 @@ export function Contact() {
           <textarea name="message" required rows={4} maxLength={1200} />
         </label>
         <div className="flex flex-wrap items-center gap-3">
-          <MagneticButton><button className="btn white" disabled={sending}>
+          <button className="btn white" disabled={sending}>
             {sending ? 'SENDING...' : 'SEND MESSAGE →'}
-          </button></MagneticButton>
+          </button>
           <a
             href={directGmail}
             {...ext}
-            className="inline-flex items-center gap-2 rounded-full border border-[#0FA4AF]/35 bg-[#024950]/70 px-4 py-2.5 font-mono text-xs tracking-wider text-[#AFDDE5] transition-transform hover:border-[#0FA4AF] hover:text-white"
+            className="inline-flex items-center gap-2 rounded-full border border-[#0FA4AF]/35 bg-[#024950]/70 px-4 py-2.5 font-mono text-xs tracking-wider text-[#AFDDE5] transition hover:border-[#0FA4AF] hover:text-white"
           >
             <Mail size={14} />
             <span>OPEN IN GMAIL ↗</span>

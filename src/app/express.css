@@ -7,10 +7,10 @@ nav,.key{background:rgba(2,73,80,.82);backdrop-filter:blur(20px) saturate(1.6);b
 body:has(.arc) .track div{background:var(--ice)}
 .arcCursor{position:fixed;top:0;left:0;z-index:90;pointer-events:none;will-change:transform}
 .arcCursor:before,.arcCursor i{content:'';display:block;position:absolute;left:-320px;top:-320px;width:640px;height:640px;background:radial-gradient(circle,rgba(15,164,175,.08),transparent 72%)}
-.arcCursor i{left:-10px;top:-10px;width:20px;height:20px;border-radius:100%;border:1px solid var(--ice);transition:transform .25s}
+.arcCursor i{left:-10px;top:-10px;width:20px;height:20px;border-radius:100%;border:1px solid var(--ice);transition:transform .25s,background .25s}
 .arcCursor.over i{transform:scale(2);background:#96473444}
 .spotPanel,.folio{position:relative;isolation:isolate;background-color:var(--surface);box-shadow:var(--shade);border-radius:16px;min-width:0;overflow-wrap:anywhere}
-.spotPanel:before,.folio:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(175,221,229,.09),transparent);opacity:0;transition:opacity .25s}
+.spotPanel:before,.folio:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(600px circle at var(--spot,50% 50%),rgba(15,164,175,.14),transparent);opacity:0;transition:opacity .25s}
 .spotPanel:hover:before,.folio:hover:before{opacity:1}
 .hero:before{content:'';position:absolute;inset:0 calc((100% - 100vw)/2);background:linear-gradient(0deg,var(--bg),transparent 46%),linear-gradient(117deg,var(--bg) 51%,var(--surface) 51%);z-index:-2}
 .hero h1{font-size:clamp(4.2rem,12vw,9.5rem);line-height:.90;letter-spacing:-.025em}
@@ -44,7 +44,7 @@ body:has(.arc) .track div{background:var(--ice)}
 .buildBar a,.contactRow button{display:grid;place-items:center;background:var(--bg);width:44px;height:44px;border-radius:50%;flex:none}
 .buildBar a:hover,.contactRow button:hover{background:var(--rust)}
 .buildBar small:first-of-type{margin-left:auto;background:var(--bg);padding:7px 12px;border-radius:20px}
-.buildBar > a:last-child{background:var(--rust)}
+.buildBar a:last-child{background:var(--rust)}
 .build h3{margin:0}
 .build p{margin:18px 0 22px}
 .credential,.interests article,.inquiry form{padding:clamp(22px,2.6vw,42px)}
