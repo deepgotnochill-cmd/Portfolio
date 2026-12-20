@@ -19,23 +19,42 @@
   pointer-events: none;
 }
 
+/* Razor-brief burning cyan seam flash inside the split gap */
+.dci-seam-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    -9.1deg,
+    transparent 45%,
+    rgba(15, 164, 175, 0.32) 49%,
+    rgba(165, 243, 252, 0.85) 50%,
+    rgba(15, 164, 175, 0.32) 51%,
+    transparent 55%
+  );
+  opacity: 0;
+  will-change: opacity;
+  animation: dciSeamFlash 0.56s ease-out 1.88s forwards;
+}
+
 .dci-half {
   position: absolute;
   inset: 0;
-  background: #02090b;
+  background: #010608;
   backface-visibility: hidden;
   transform: translate3d(0, 0, 0);
   will-change: transform;
 }
 
+/* Slice -> 180ms lethal hit-stop slip -> full curtain rip */
 .dci-top {
   clip-path: polygon(0% 0%, 100% 0%, 100% 42%, 0% 58%);
-  animation: dciSplitTop 1.04s cubic-bezier(0.76, 0, 0.24, 1) 2.2s forwards;
+  animation: dciSplitTop 1.42s cubic-bezier(0.76, 0, 0.24, 1) 1.92s forwards;
 }
 
 .dci-bottom {
   clip-path: polygon(0% 58%, 100% 42%, 100% 100%, 0% 100%);
-  animation: dciSplitBottom 1.04s cubic-bezier(0.76, 0, 0.24, 1) 2.2s forwards;
+  animation: dciSplitBottom 1.42s cubic-bezier(0.76, 0, 0.24, 1) 1.92s forwards;
 }
 
 .dci-stage {
@@ -57,7 +76,7 @@
   height: 100%;
 }
 
-/* Zero-blur GPU dark-to-cyan radial bloom */
+/* Zero-blur GPU dark-to-cyan aura */
 .dci-aura {
   position: absolute;
   width: min(98vmin, 960px);
@@ -66,22 +85,47 @@
   pointer-events: none;
   background: radial-gradient(
     circle,
-    rgba(34, 211, 238, 0.26) 0%,
+    rgba(34, 211, 238, 0.28) 0%,
     rgba(15, 164, 175, 0.22) 28%,
-    rgba(2, 73, 80, 0.22) 52%,
+    rgba(2, 73, 80, 0.2) 52%,
     transparent 74%
   );
   opacity: 0;
   transform: scale(0.4) translate3d(0, 0, 0);
   will-change: transform, opacity;
-  animation: dciAuraIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.06s forwards;
+  animation: dciAuraIn 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.06s forwards;
 }
 
-/* Uncroppable vmin-locked lotus mandala wrapper */
+/* Vertical rising soul-extraction flames (Solo Leveling vibe, pure GPU) */
+.dci-wisps {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dci-wisp {
+  position: absolute;
+  bottom: -140px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to top,
+    transparent 0%,
+    rgba(15, 164, 175, 0.55) 45%,
+    rgba(165, 243, 252, 0.9) 78%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scaleY(0.8);
+  will-change: transform, opacity;
+  animation: dciWispRise var(--t) cubic-bezier(0.22, 1, 0.36, 1) var(--d) infinite;
+}
+
+/* Uncroppable vmin-locked 8-petal Monarch sigil */
 .dci-bloom-wrap {
   position: absolute;
-  width: min(74vmin, 560px);
-  height: min(74vmin, 560px);
+  width: min(74vmin, 540px);
+  height: min(74vmin, 540px);
   display: grid;
   place-items: center;
   pointer-events: none;
@@ -94,7 +138,7 @@
   opacity: 0;
   transform: scale(0.56) translate3d(0, 0, 0);
   will-change: transform, opacity;
-  animation: dciBloomIn 1.55s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+  animation: dciBloomIn 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
 }
 
 .dci-ring-ticks {
@@ -106,7 +150,7 @@
 
 .dci-ring-outer {
   fill: none;
-  stroke: rgba(34, 211, 238, 0.26);
+  stroke: rgba(34, 211, 238, 0.28);
   stroke-width: 0.7;
   stroke-dasharray: 12 8;
 }
@@ -119,12 +163,12 @@
 
 .dci-ring-core {
   fill: none;
-  stroke: rgba(34, 211, 238, 0.42);
+  stroke: rgba(34, 211, 238, 0.45);
   stroke-width: 0.85;
 }
 
 .dci-diamond {
-  fill: rgba(212, 248, 255, 0.72);
+  fill: rgba(212, 248, 255, 0.78);
 }
 
 .dci-lotus-outer {
@@ -147,8 +191,8 @@
 }
 
 .dci-petal-inner {
-  fill: rgba(34, 211, 238, 0.075);
-  stroke: rgba(124, 233, 244, 0.42);
+  fill: rgba(34, 211, 238, 0.08);
+  stroke: rgba(124, 233, 244, 0.45);
   stroke-width: 0.75;
   stroke-linejoin: round;
 }
@@ -162,7 +206,7 @@
   fill: #e8fcff;
 }
 
-/* Monumental, ultra-clean DEEP wordmark */
+/* Monumental DEEP wordmark */
 .dci-wordmark {
   position: relative;
   z-index: 2;
@@ -183,7 +227,7 @@
   opacity: 0;
   transform: translate3d(0, 0.24em, 0) scale(1.04);
   will-change: transform, opacity;
-  animation: dciLetterIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(0.16s + var(--i) * 0.08s) forwards;
+  animation: dciLetterIn 0.88s cubic-bezier(0.16, 1, 0.3, 1) calc(0.14s + var(--i) * 0.08s) forwards;
 }
 
 .dci-meta {
@@ -196,7 +240,7 @@
   opacity: 0;
   transform: translate3d(0, 10px, 0);
   will-change: transform, opacity;
-  animation: dciMetaIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.82s forwards;
+  animation: dciMetaIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.78s forwards;
 }
 
 .dci-caption {
@@ -213,7 +257,7 @@
   background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.9), transparent);
 }
 
-/* Pure GPU multi-stroke sword slash (zero blur cost) */
+/* Tapered katana/dagger crescent blade (pure clip-path sweep, zero blur lag) */
 .dci-slash-svg {
   position: absolute;
   inset: 0;
@@ -222,42 +266,32 @@
   pointer-events: none;
   z-index: 5;
   overflow: visible;
-  will-change: opacity;
-  animation: dciSlashFade 0.48s ease-out 2.3s forwards;
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+  will-change: clip-path, opacity;
+  animation:
+    dciBladeSweep 0.34s cubic-bezier(0.7, 0, 0.18, 1) 1.66s forwards,
+    dciBladeFade 0.38s ease-out 2.02s forwards;
 }
 
-.dci-slash-svg line {
-  fill: none;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
+.dci-blade-shadow {
+  fill: rgba(15, 164, 175, 0.34);
 }
 
-.dci-slash-halo {
-  stroke: rgba(15, 164, 175, 0.28);
-  stroke-width: 14px;
-  animation: dciSlashDraw 0.48s cubic-bezier(0.65, 0, 0.2, 1) 1.74s forwards;
+.dci-blade-cyan {
+  fill: rgba(34, 211, 238, 0.85);
 }
 
-.dci-slash-glow {
-  stroke: rgba(34, 211, 238, 0.78);
-  stroke-width: 4.8px;
-  animation: dciSlashDraw 0.46s cubic-bezier(0.65, 0, 0.2, 1) 1.72s forwards;
-}
-
-.dci-slash-core {
-  stroke: #f4feff;
-  stroke-width: 2px;
-  animation: dciSlashDraw 0.44s cubic-bezier(0.65, 0, 0.2, 1) 1.7s forwards;
+.dci-blade-core {
+  fill: #f6feff;
 }
 
 .dci-spark {
   position: absolute;
   left: 0;
   top: 58%;
-  width: clamp(22px, 4.5vw, 38px);
-  height: clamp(22px, 4.5vw, 38px);
+  width: clamp(24px, 5vw, 44px);
+  height: clamp(24px, 5vw, 44px);
   border-radius: 999px;
   background: radial-gradient(circle, #ffffff 0%, #7ce9f4 35%, rgba(15, 164, 175, 0.45) 65%, transparent 100%);
   transform: translate(-50%, -50%) scale(0);
@@ -265,23 +299,34 @@
   pointer-events: none;
   z-index: 6;
   will-change: transform, opacity;
-  animation: dciSpark 0.48s cubic-bezier(0.16, 1, 0.3, 1) 1.48s forwards;
+  animation: dciSpark 0.42s cubic-bezier(0.16, 1, 0.3, 1) 1.48s forwards;
 }
 
-/* Crisp center impact cross-flare as blade slices through DEEP */
 .dci-flare {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(56vmin, 380px);
+  width: min(62vmin, 420px);
   height: 2px;
-  background: linear-gradient(90deg, transparent, #a5f3fc 42%, #ffffff 50%, #a5f3fc 58%, transparent);
+  background: linear-gradient(90deg, transparent, #67e8f9 38%, #ffffff 50%, #67e8f9 62%, transparent);
   transform: translate(-50%, -50%) scaleX(0);
   opacity: 0;
   pointer-events: none;
   z-index: 6;
   will-change: transform, opacity;
-  animation: dciFlare 0.5s cubic-bezier(0.16, 1, 0.3, 1) 1.92s forwards;
+  animation: dciFlare 0.44s cubic-bezier(0.16, 1, 0.3, 1) 1.84s forwards;
+}
+
+.dci-ember {
+  position: absolute;
+  border-radius: 999px;
+  background: #a5f3fc;
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(0.4);
+  pointer-events: none;
+  z-index: 6;
+  will-change: transform, opacity;
+  animation: dciEmber 0.62s cubic-bezier(0.16, 1, 0.3, 1) var(--ed) forwards;
 }
 
 .dci-skip {
@@ -296,13 +341,28 @@
   color: rgba(175, 221, 229, 0.42);
   pointer-events: none;
   opacity: 0;
-  animation: dciSkipIn 0.45s ease 0.85s forwards, dciSkipOut 0.28s ease 2.15s forwards;
+  animation: dciSkipIn 0.45s ease 0.85s forwards, dciSkipOut 0.26s ease 1.98s forwards;
 }
 
+/* Keyframes */
 @keyframes dciAuraIn {
   to {
     opacity: 1;
     transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dciWispRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scaleY(0.75);
+  }
+  25% {
+    opacity: var(--o);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -118vh, 0) scaleY(1.2);
   }
 }
 
@@ -345,6 +405,35 @@
   }
 }
 
+@keyframes dciBladeSweep {
+  0% {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+@keyframes dciBladeFade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes dciSeamFlash {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 @keyframes dciSpark {
   0% {
     opacity: 0;
@@ -365,37 +454,55 @@
     opacity: 0;
     transform: translate(-50%, -50%) scaleX(0);
   }
-  38% {
-    opacity: 0.92;
+  36% {
+    opacity: 0.95;
     transform: translate(-50%, -50%) scaleX(1);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scaleX(1.35);
+    transform: translate(-50%, -50%) scaleX(1.4);
   }
 }
 
-@keyframes dciSlashDraw {
-  to {
-    stroke-dashoffset: 0;
+@keyframes dciEmber {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
-}
-
-@keyframes dciSlashFade {
-  to {
+  100% {
     opacity: 0;
+    transform: translate3d(var(--dx), var(--dy), 0) scale(0.15);
   }
 }
 
+/* Lethal anime slice: slip offset -> brief freeze hold -> full diagonal tear */
 @keyframes dciSplitTop {
-  to {
-    transform: translate3d(-1.5%, -106%, 0);
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  12% {
+    transform: translate3d(14px, -7px, 0);
+  }
+  26% {
+    transform: translate3d(14px, -7px, 0);
+  }
+  100% {
+    transform: translate3d(4%, -106%, 0);
   }
 }
 
 @keyframes dciSplitBottom {
-  to {
-    transform: translate3d(1.5%, 106%, 0);
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  12% {
+    transform: translate3d(-14px, 7px, 0);
+  }
+  26% {
+    transform: translate3d(-14px, 7px, 0);
+  }
+  100% {
+    transform: translate3d(-4%, 106%, 0);
   }
 }
 
@@ -412,18 +519,20 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .dci-seam-bg,
   .dci-top,
   .dci-bottom,
   .dci-aura,
+  .dci-wisp,
   .dci-bloom,
   .dci-lotus-outer,
   .dci-lotus-inner,
   .dci-letter,
   .dci-meta,
   .dci-slash-svg,
-  .dci-slash-svg line,
   .dci-spark,
   .dci-flare,
+  .dci-ember,
   .dci-skip {
     animation: none !important;
     transition: none !important;
@@ -435,9 +544,12 @@
     opacity: 1;
     transform: none;
   }
+  .dci-seam-bg,
+  .dci-wisps,
   .dci-slash-svg,
   .dci-spark,
   .dci-flare,
+  .dci-ember,
   .dci-skip {
     display: none;
   }
