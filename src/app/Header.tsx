@@ -8,28 +8,28 @@ import { ArrowUpRight, Command } from 'lucide-react'
 export const nav = [
   ['About', '/#about'],
   ['Work', '/#work'],
+  ['Journey', '/#journey'],
   ['Now', '/#now'],
   ['Beyond', '/#beyond'],
   ['Contact', '/#contact'],
-  ['Archive', '/archive'],
 ] as const
 
 export default function Header({ resume, menu }: { resume: () => void; menu: () => void }) {
   const path = usePathname()
-  const [section, setSection] = useState('about')
+  const [section, setSection] = useState('')
   const [hovered, setHovered] = useState<string | null>(null)
   const { scrollYProgress } = useScroll()
 
   useEffect(() => {
     if (path !== '/') return
-    const ids = ['about', 'work', 'now', 'beyond', 'contact', 'archive']
+    const ids = ['about', 'work', 'journey', 'now', 'beyond', 'contact']
     const stops = ids.map((id) => document.getElementById(id))
 
     function update() {
       const current = stops
         .filter((el) => el && el.getBoundingClientRect().top < innerHeight * 0.42)
         .pop()
-      setSection(current?.id || 'about')
+      setSection(current?.id || '')
     }
 
     update()
@@ -41,7 +41,7 @@ export default function Header({ resume, menu }: { resume: () => void; menu: () 
     }
   }, [path])
 
-  const active = path === '/' ? section : path === '/archive' ? 'archive' : 'work'
+  const active = path === '/' ? section : 'work'
   const currentPill = hovered ?? active
 
   return (
@@ -60,7 +60,7 @@ export default function Header({ resume, menu }: { resume: () => void; menu: () 
         <nav
           aria-label="Portfolio"
           onMouseLeave={() => setHovered(null)}
-          className="desktopNavDock pointer-events-auto hidden md:flex items-center gap-1 rounded-full border border-[#0FA4AF]/20 bg-[#024950]/75 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+          className="desktopNavDock pointer-events-auto hidden lg:flex items-center gap-1 rounded-full border border-[#0FA4AF]/20 bg-[#024950]/75 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl"
         >
           {nav.map(([label, href]) => {
             const key = label.toLowerCase()

@@ -1,9 +1,9 @@
 export const profile = {
  degrees:[
    {title:'B.Sc. (Hons.) in Electronics',focus:'Semiconductor physics, embedded systems and hardware-software co-design.',school:'Deen Dayal Upadhyaya College, University of Delhi'},
-   {title:'B.Sc. (Hons.) in Data Science & AI',focus:'Machine learning, statistical modeling and Python/C++ systems.',school:'IIT Guwahati'}
+   {title:'B.S. in Data Science & AI',focus:'Machine learning, statistical modeling and Python/C++ systems.',school:'IIT Guwahati'}
  ],
- telemetry:'NEW DELHI ↔ IIT GUWAHATI · B.SC. ELECTRONICS & DS/AI',
+ telemetry:'SILIGURI → NEW DELHI · ELECTRONICS & AI',
  focus:[
    {title:'Reading code',body:'I’m building Revlyth so I can trace an AI explanation back to the exact lines of code behind it.',slug:'revlyth'},
    {title:'Reading signals',body:'With Team Aqua, I’m exploring how changes in flow and pressure can help locate a leak along a water pipeline.',slug:'aquanova'}
@@ -11,7 +11,7 @@ export const profile = {
  name:"Deep Datta Chaudhury", github:"https://github.com/deepgotnochill-cmd",
  spotify:"https://open.spotify.com/user/bjpgwhzk99bmjs697z0xp0q6r", linkedin:"https://www.linkedin.com/in/deep-datta-chaudhury-99a7743a1", youtube:"https://www.youtube.com/channel/UCpAsa2RpG9uIiXG6BPauzsQ", instagram:"https://instagram.com/deep.logarithm", email:"dattachaudhurydeep17@gmail.com",
  duolingo:{username:"",url:"",streakDays:0,totalXp:0,learning:"Japanese"},
- age:18, location:"New Delhi, India", githubHandle:"deepgotnochill-cmd", instagramHandle:"@deep.logarithm", spotifyHandle:"Deepx69", status:"Open to AI, Systems & Research Collaborations — DM or Email", hometown:"Siliguri, West Bengal", bio:"Code. Learn. Improve. Repeat.", stats:{repos:8,stars:8,contributions:352,badge:"Quickdraw",followers:846,connections:"500+"}, goal:"Building Revlyth, Bahi Atlas & The Deep Archive", available:true,
+ age:18, location:"New Delhi, India", githubHandle:"deepgotnochill-cmd", instagramHandle:"@deep.logarithm", spotifyHandle:"Deepx69", status:"Open to AI, Systems & Research Collaborations — DM or Email", hometown:"Siliguri, West Bengal", bio:"Code. Learn. Improve. Repeat.", stats:{repos:8,stars:8,contributions:352,badge:"Quickdraw",followers:846,connections:"500+"}, goal:"Building Revlyth, Bahi Atlas & my YouTube channel", available:true,
  description:"Deep Datta Chaudhury (@deepgotnochill-cmd) builds Revlyth, Bahi Atlas and AquaNova. Explore his AI, software and robotics projects at IIT Guwahati and the University of Delhi."
 }
 export const socials=Object.entries({GitHub:profile.github,LinkedIn:profile.linkedin,YouTube:profile.youtube,Duolingo:profile.duolingo.url,Instagram:profile.instagram}).filter(([,url])=>url.startsWith("https://"))
@@ -243,16 +243,16 @@ export const projects:Project[]=[
 
 export const topics=['AI & GenAI','Cloud & Low-Code','Core CS & Finance'] as const
 type Topic=typeof topics[number]
-export type Credential=Entry & {topic?:Topic,credential?:string,archive?:boolean}
+export type Credential=Entry & {topic?:Topic,credential?:string}
 const [ai,cloud,core]=topics
 const academy='https://academy.openai.com/public/certificate/'
 export const certificates:Credential[]=[
- {title:'AI for All: From Basics to GenAI Practice',summary:'NVIDIA',year:'Dec 2026',topic:ai,tags:['Generative AI','Artificial Intelligence (AI)'],archive:false},
- {title:'Academy Accreditation - Generative AI Fundamentals',summary:'Databricks',year:'Dec 2026',topic:ai,credential:'203093650',tags:['Generative AI'],archive:false},
+ {title:'AI for All: From Basics to GenAI Practice',summary:'NVIDIA',year:'Dec 2026',topic:ai,tags:['Generative AI','Artificial Intelligence (AI)']},
+ {title:'Academy Accreditation - Generative AI Fundamentals',summary:'Databricks',year:'Dec 2026',topic:ai,credential:'203093650',tags:['Generative AI']},
  {title:"CS50's Introduction to Programming with Python",summary:'Harvard University',year:'Nov 2026',topic:core,credential:'0eaf891c-6f32-4ce5-8cfa-d349eb9acd11',tags:['Python','OOP','APIs']},
- {title:'Embedded 101 Workshop',summary:'Robotics Club, DDUC',year:'Sep 2026',topic:core,tags:['Embedded Systems'],archive:false},
- {title:'AI for Modern Data Analytics: From Generative AI to Agentic AI',summary:'Deen Dayal Upadhyaya College, University of Delhi',topic:ai,tags:['Generative AI','AI','Data Analytics'],archive:false},
- {title:'IIT Guwahati BSc (Hons.) DS & AI Orientation Course',summary:'IIT Guwahati (Coursera)',year:'Sep 2026',topic:core,credential:'CTY1FZZOYGZ4',tags:['DS & AI'],archive:false},
+ {title:'Embedded 101 Workshop',summary:'Robotics Club, DDUC',year:'Sep 2026',topic:core,tags:['Embedded Systems']},
+ {title:'AI for Modern Data Analytics: From Generative AI to Agentic AI',summary:'Deen Dayal Upadhyaya College, University of Delhi',topic:ai,tags:['Generative AI','AI','Data Analytics']},
+ {title:'IIT Guwahati BSc (Hons.) DS & AI Orientation Course',summary:'IIT Guwahati (Coursera)',year:'Sep 2026',topic:core,credential:'CTY1FZZOYGZ4',tags:['DS & AI']},
  {title:'Computer Engineering and Technology',summary:'Nestlé',year:'Jul 2026',topic:core,credential:'certificate_2396261784867770.pdf',tags:['Emerging Technologies','Computer Engineering']},
  {title:'NESTGEN 2026 Finance & Entrepreneurship',summary:'Nestlé',year:'Jul 2026',topic:core,credential:'certificate_24009751784867776.pdf',tags:['Finance','Business Analysis','Auditing']},
  {title:'App Building with AppSheet',summary:'Google',year:'Jul 2026',topic:cloud,credential:'25537754',tags:['AppSheet No-Code App Development']},
@@ -276,8 +276,8 @@ export const videos:Video[]=[]
 export const extracurriculars:Entry[]=[
 {title:"Smart India Hackathon",summary:"Team leader, Team Aqua",year:"2026",tags:["IoT"]},
 {...projects.find(p=>p.slug==='e-yantra')!},
-{title:"Kalraav",summary:"Selected IT team member, DDUC, University of Delhi",year:"2027",tags:["Web"]},
-{title:"The Deep Archive",summary:"Creator · Programming, robotics and university life on YouTube",tags:["Video"]}
+{title:"Kalrav",summary:"Selected IT team member, DDUC, University of Delhi",year:"2027",tags:["Web"]},
+{title:"YouTube",summary:"Creator · Programming, robotics and university life on YouTube",tags:["Video"]}
 ]
 
 
@@ -307,38 +307,8 @@ export const music = [
 
 
 for(const p of projects) Object.assign(p,{id:p.slug,repoUrl:p.url,liveUrl:p.live})
-export const categories=['Projects','Certificates','Activities','Videos'] as const
-export type Kind=typeof categories[number]
-export type RecordItem=Entry & {
- kind:Kind
- repoUrl?:string
- liveUrl?:string
- slug?:string
- field?:string
- credential?:string
- demo?:string
-}
 export const featured=['revlyth','bahi-atlas','aquanova','hand-frame-ar-studio','e-yantra','the-mask-within']
 export const highlights=featured.map(slug=>projects.find(p=>p.slug===slug)!)
-export const entries:RecordItem[]=[
- ...projects.filter(p=>p.slug!=='e-yantra').map(p=>({...p,kind:'Projects' as const,demo:featured.includes(p.slug)?p.slug:undefined})),
- ...[...certificates.filter(c=>c.archive!==false),...coursework].map(c=>({...c,kind:'Certificates' as const,
-  summary:c.summary==='OpenAI'?'OpenAI Academy':c.summary==='Harvard University'?'Harvard CS50P':c.summary,
-  title:c.summary==='Harvard University'?'Introduction to Programming with Python':c.title})),
- ...extracurriculars.map((a):RecordItem=>a.title==='The Deep Archive'
-  ?{...a,kind:'Videos',url:profile.youtube,demo:'youtube',tags:['YouTube','Programming','Robotics','University life']}
-  :{...a,kind:'Activities',demo:'slug' in a && a.slug==='e-yantra'?'e-yantra':undefined}),
- ...videos.map(v=>({...v,kind:'Videos' as const,url:v.url||'https://www.youtube.com/watch?v='+v.videoId}))
-]
-export function normalize(value:string){
- return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[–—]/g,'-')
-}
-export const catalog=entries.map((item,index)=>({
- item,index,
- search:normalize([item.title,item.kind,item.summary,item.year,item.field,"subtitle" in item?item.subtitle:"",item.credential,...item.tags,
- 'category' in item?item.category:''].join(' '))
-}))
-
 export const interests=[
  ['Football','FC Barcelona · Messi','Trophy','I play football and follow Barça and Lionel Messi.'],
  ['Fitness','Consistency','Activity','Running and strength training are part of my routine.'],

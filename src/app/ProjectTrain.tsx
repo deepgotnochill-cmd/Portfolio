@@ -1,6 +1,7 @@
 'use client'
 
-import {useEffect,useRef,useState} from 'react'
+import {Preferences} from './Signal'
+import {useContext,useEffect,useRef,useState} from 'react'
 import Link from 'next/link'
 import {ArrowLeft,ArrowRight,ArrowUpRight,Github,Pause,Play,TrainFront} from 'lucide-react'
 import {highlights as projects,profile} from '@/data/portfolio'
@@ -73,6 +74,7 @@ function Engine(){
 }
 
 export default function ProjectTrain(){
+ const quiet=useContext(Preferences)
  const root=useRef<HTMLDivElement>(null)
  const start=useRef<number|null>(null)
  const swiped=useRef(false)
@@ -86,7 +88,7 @@ export default function ProjectTrain(){
  const count=projects.length
  useEffect(()=>{
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
-  const sync=()=>play(!motion.matches)
+  const sync=()=>play(!quiet&&!motion.matches)
   sync()
   motion.addEventListener('change',sync)
   const observer=new IntersectionObserver(([entry])=>{
@@ -95,7 +97,7 @@ export default function ProjectTrain(){
   },{threshold:[0,.25]})
   observer.observe(root.current!)
   return ()=>{observer.disconnect();motion.removeEventListener('change',sync)}
- },[])
+ },[quiet])
  useEffect(()=>{
   if(!visible||!running||hover)return
   const timer=setInterval(()=>setIndex(i=>(i+1)%count),5200)

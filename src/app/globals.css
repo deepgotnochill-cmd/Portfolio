@@ -214,14 +214,14 @@ output{position:fixed;bottom:30px;background:#fff;color:#111;padding:12px 25px;b
  .musicBand .animate-song-marquee button:hover img{filter:invert(1)}
 }
 @keyframes decode{33%{content:'%'}66%{content:'8'}}
-/* mobile-nav-fix */
-@media (max-width: 767px) {
+/* Keep the command menu accessible when the full dock cannot fit. */
+@media (max-width: 1023px) {
   header nav.desktopNavDock {
     display: none !important;
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   header nav.desktopNavDock {
     display: flex !important;
   }

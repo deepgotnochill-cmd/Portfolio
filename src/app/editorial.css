@@ -63,17 +63,12 @@ section>.heading{border-top:1px solid var(--line);padding-top:20px}
 .sequence .build{margin-top:-4vh}
 .current{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .current a{border-radius:22px;padding:clamp(22px,3.6vw,54px);transition:background .25s}
-.current a:hover,.archiveDoor:hover{background:var(--surface)}
+.current a:hover{background:var(--surface)}
 .current small{justify-content:space-between}
 .current h3{font:italic clamp(34px,4vw,58px)/1 var(--serif)}
 .current p{max-width:46ch}
 .goal{display:flex;align-items:center;gap:4vw;border-bottom:1px solid var(--line);padding:36px 0;margin-bottom:70px;font-size:clamp(20px,2.5vw,36px)}
 .goal small{flex:none}
-.archiveDoor{display:grid;grid-template-columns:1fr auto;align-items:center;gap:30px;padding:5vw;background:var(--ocean);border-block:1px solid var(--line);transition:background .22s}
-.archiveDoor .heading{margin:0}
-.archiveDoor>svg{width:clamp(44px,10vw,140px);height:auto;stroke-width:1.15;transition:transform .3s}
-.archiveDoor:hover>svg{transform:translate3d(6%,-6%,0)}
-.archiveDoor>small{grid-column:1/-1}
 @media(max-width:1000px){
   .mast nav a,.quick button{padding:0 10px;gap:4px;font-size:12px}
   .mast .brand{padding-inline:14px}
@@ -110,8 +105,6 @@ section>.heading{border-top:1px solid var(--line);padding-top:20px}
   .goal{display:grid;gap:12px;margin-bottom:42px}
   .sequence .splashTitle{position:static;height:auto;margin:50px 0 18px;font-size:11vw}
   .sequence .build{margin-top:0}
-  .archiveDoor{gap:15px;padding:6vw}
-  .archiveDoor .heading h2{font-size:11vw}
   .arc .arcHero{padding-top:26px}
   main.inner{padding-top:140px}
 }

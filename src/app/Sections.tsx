@@ -18,8 +18,9 @@ import {
 } from 'lucide-react'
 import { profile as p, interests, type Project, certificates, topics } from '@/data/portfolio'
 export { default as Music } from './Music'
-import { Preview } from './archive/Artwork'
-import { CopyID } from './archive/Archive'
+import { Ledger } from './Signal'
+import { Preview } from './Artwork'
+import { CopyID } from './Footer'
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' }
 
@@ -74,6 +75,7 @@ export function Showcase({ item }: { item: Project }) {
                 <span key={t}>{t}</span>
               ))}
             </div>
+            {item.slug==='bahi-atlas'&&<Ledger/>}
             <Link className="caseStudy" href={'/projects/' + item.slug}>
               Read case study <ArrowUpRight />
             </Link>
@@ -166,7 +168,7 @@ export function Contact() {
 
   const directGmail = gmailComposeUrl(p.email, 'Hey Deep — reaching out from your portfolio', '')
   const links: [string, string, string][] = [
-    ['Gmail me', p.email, directGmail],
+    ['Email', p.email, directGmail],
     ['GitHub', p.github, p.github],
     ['LinkedIn', p.linkedin, p.linkedin],
   ]

@@ -11,7 +11,6 @@ electronics, software engineering and creative technology.
 
 [![Portfolio](https://img.shields.io/badge/EXPLORE_PORTFOLIO-024950?style=for-the-badge&logo=vercel&logoColor=white)](https://deepdattachaudhury.vercel.app/)
 [![Projects](https://img.shields.io/badge/ENGINEERING_PROJECTS-171717?style=for-the-badge&logo=github&logoColor=white)](https://deepdattachaudhury.vercel.app/#work)
-[![Archive](https://img.shields.io/badge/PERSONAL_ARCHIVE-B75D45?style=for-the-badge)](https://deepdattachaudhury.vercel.app/archive)
 
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs)
 ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react)
@@ -20,7 +19,7 @@ electronics, software engineering and creative technology.
 ![Framer Motion](https://img.shields.io/badge/Framer_Motion-171717?style=flat-square&logo=framer)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel)
 
-*An evolving digital archive of everything I build, learn, experiment with and become.*
+*A personal collection of everything I build, learn, experiment with and become.*
 
 </div>
 
@@ -57,7 +56,7 @@ The railway symbolizes progress, curiosity and continuous learning.
 - On-demand interactive prototype embeds.
 - Desktop and mobile prototype previews.
 - Global command palette using `Ctrl + K` or `⌘ + K`.
-- Searchable personal and engineering archive.
+- Project showcase and compact index with category filters.
 - Camera-enabled computer vision demonstrations.
 - Keyboard, touch and reduced-motion support.
 - Local content management studio.
@@ -163,10 +162,10 @@ flowchart TD
     A[Portfolio] --> B[Next.js App Router]
     B --> C[Typed Portfolio Data]
     B --> D[Interactive Railway]
-    B --> E[Personal Archive]
+    B --> E[Journey]
     B --> F[SEO and Metadata]
     C --> G[Engineering Projects]
-    C --> H[Archive Records]
+    C --> H[Project Index]
     C --> I[Search Index]
     D --> J[Project Case Studies]
     J --> K[Live Prototype Embeds]
@@ -180,7 +179,7 @@ flowchart TD
 
 | Module | Responsibility |
 | :--- | :--- |
-| `src/data/portfolio.ts` | Centralized project data, archive records and search fields |
+| `src/data/portfolio.ts` | Centralized project data, credentials and interests |
 | `src/app/ProjectTrain.tsx` | Railway navigation, swipe interactions and motion |
 | `src/app/CaseDrawer.tsx` | Case studies, sandboxed iframes and prototype viewport controls |
 | `src/app/layout.tsx` | Application layout, typography and structured metadata |
@@ -260,7 +259,7 @@ Remove-Item Env:OFFLINE_FONTS
 
 ## 08 / Content Management
 
-The portfolio includes a local development studio for managing project information, academic details, archive records and personal milestones.
+The portfolio includes a local development studio for managing project information, academic details, and personal milestones.
 
 The studio modifies local source files and is intended exclusively for development use.
 
@@ -356,7 +355,6 @@ The portfolio brings these interests together into one evolving digital identity
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-024950?style=for-the-badge&logo=vercel&logoColor=white)](https://deepdattachaudhury.vercel.app/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/deepgotnochill-cmd)
-[![Archive](https://img.shields.io/badge/Archive-B75D45?style=for-the-badge)](https://deepdattachaudhury.vercel.app/archive)
 
 Open to learning, technical collaborations, research opportunities and internships.
 
