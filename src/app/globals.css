@@ -1,10 +1,20 @@
 @import "tailwindcss" source("../");
 @config "../../tailwind.config.ts";
 :root{--bg:#003135;--surface:#024950;--rust:#964734;--cyan:#0FA4AF;--ice:#AFDDE5;--ink:#F4FBFC;--secondary:var(--ink);--glass:#afdde50a;--line:rgba(175,221,229,.14);--hover:rgba(15,164,175,.50);--serif:var(--instrument,var(--sans)),var(--sans);color-scheme:dark;scroll-padding-top:100px}
+html,body{overflow-x:clip}
+html[data-intro]{overflow-y:hidden}
+.deep-intro,.deep-cut{position:fixed;inset:0;z-index:9999;pointer-events:auto}
+.deep-intro{touch-action:none;isolation:isolate}
+.deep-cut{display:grid;place-items:center;background:radial-gradient(ellipse,#024950,#003135 72%);color:#AFDDE5;font:400 clamp(5rem,20vw,15rem)/1 var(--anton),sans-serif}
+.deep-cut>div:first-child{display:flex;letter-spacing:-.035em;text-shadow:1px 2px #0FA4AF}
+.deep-cut>div:last-child{position:absolute;letter-spacing:.18em;font-family:var(--jet),var(--mono),monospace;top:calc(50% + clamp(3.25rem,13vw,9.75rem));font-size:10px}
+.deep-line{position:absolute;z-index:10000;top:64%;left:0;width:hypot(100vw,28dvh);transform-origin:0 0;transform:rotate(atan2(-28dvh,100vw));opacity:0}
+.deep-line>div{height:2px;background:#AFDDE5;transform-origin:left;box-shadow:0 2px #964734,0 0 8px 2px #0FA4AF,0 0 25px #0FA4AF}
+@media(prefers-reduced-motion:no-preference){.deep-line{opacity:1}.deep-line>div{opacity:0}}
 html.lenis,html.lenis body{height:auto}
 html.lenis-stopped{overflow:clip}
 body:has(dialog[open]){overflow:hidden}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans)}
 main,footer,header{width:min(1300px,88%);margin:auto}
 header,nav,button,a.btn,.social,.actions,.baseline,footer,.heading,small,label,.row,.filters,.baseline a{display:flex;align-items:center}
 button,a{cursor:pointer;gap:9px;transition:color .2s,background .25s,transform .25s,border-color .25s}

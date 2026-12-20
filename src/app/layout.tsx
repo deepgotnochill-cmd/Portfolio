@@ -1,4 +1,5 @@
 import {display,siteFonts} from '@display'
+import IntroSplash from '../components/IntroSplash'
 import './globals.css'
 import './shared.css'
 import './express.css'
@@ -63,4 +64,4 @@ const showcase={
 }
 return <html lang="en" className={sans.variable+' '+mono.variable+' '+display.variable+' '+siteFonts}><body>
 <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@graph':[person,showcase,{'@type':'WebSite','@id':base+'/#website',name:siteName,alternateName:[p.name,'deepdattachaudhury'],url:base,publisher:{'@id':base+'/#deep'}}]}).replace(/</g,'\\u003c')}}/>
-<Shell portrait={portrait}>{children}</Shell></body></html>}
+<IntroSplash/><Shell portrait={portrait}>{children}</Shell></body></html>}

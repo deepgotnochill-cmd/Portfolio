@@ -101,6 +101,9 @@ export default function WireframeMountains(){
  const ref=useRef<HTMLCanvasElement>(null),reduce=useReducedMotion()
  useEffect(()=>{
   const canvas=ref.current!,c=canvas.getContext('2d')!
+  const dpr=Math.min(window.devicePixelRatio || 1, 2)
+  canvas.width=Math.round(1000*dpr);canvas.height=Math.round(680*dpr)
+  c.scale(canvas.width/2000,canvas.height/1360)
   const layers=[layer(sky),...[0,1,2].map(k=>layer(ctx=>ridge(ctx,k))),layer(viaduct),layer(forest)]
   const express=layer(train)
   let mx=0,my=0,x=0,y=0,raf=0,visible=false
@@ -116,12 +119,17 @@ export default function WireframeMountains(){
    }
    if(Math.abs(mx-x)+Math.abs(my-y)>.005)request()
   }
-  function request(){if(!raf&&visible&&!reduce)raf=requestAnimationFrame(frame)}
+  function request(){if(!raf&&visible&&!document.hidden&&!reduce)raf=requestAnimationFrame(frame)}
   function move(e:PointerEvent){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;request()}
-  const obs=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;request()})
+  function sync(){
+   if(!visible||document.hidden){cancelAnimationFrame(raf);raf=0}
+   else request()
+  }
+  document.addEventListener('visibilitychange',sync)
+  const obs=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()})
   obs.observe(canvas);frame()
   if(!reduce){window.addEventListener('pointermove',move);window.addEventListener('scroll',request,{passive:true})}
-  return ()=>{obs.disconnect();cancelAnimationFrame(raf);window.removeEventListener('pointermove',move);window.removeEventListener('scroll',request)}
+  return ()=>{document.removeEventListener('visibilitychange',sync);obs.disconnect();cancelAnimationFrame(raf);window.removeEventListener('pointermove',move);window.removeEventListener('scroll',request)}
  },[reduce])
  return <canvas ref={ref} width="2000" height="1360" className="land" aria-hidden/>
 }
