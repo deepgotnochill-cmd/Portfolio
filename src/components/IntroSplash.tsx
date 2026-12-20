@@ -11,21 +11,23 @@ const PETALS = [0, 30, 60, 90, 120, 150]
 function Wordmark() {
   return (
     <div className="dci-center">
+      <div className="dci-aura" aria-hidden="true" />
+
       <svg
         className="dci-bloom"
-        viewBox="-120 -120 240 240"
+        viewBox="-140 -140 280 280"
         aria-hidden="true"
       >
-        <circle className="dci-ring dci-ring-outer" r="96" />
-        <circle className="dci-ring dci-ring-inner" r="68" />
+        <circle className="dci-ring dci-ring-outer" r="118" />
+        <circle className="dci-ring dci-ring-inner" r="84" />
         <g className="dci-petals">
           {PETALS.map((deg) => (
             <ellipse
               key={deg}
               cx="0"
               cy="0"
-              rx="22"
-              ry="78"
+              rx="26"
+              ry="96"
               transform={`rotate(${deg})`}
               className="dci-petal"
             />
@@ -75,14 +77,12 @@ export default function IntroSplash() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     const doneTimer = window.setTimeout(
-      () => {
-        setVisible(false)
-      },
-      reduced ? 420 : 3250
+      () => setVisible(false),
+      reduced ? 400 : 3200
     )
 
     if (reduced) {
-      window.setTimeout(() => setPhase('exit'), 60)
+      window.setTimeout(() => setPhase('exit'), 50)
     }
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -103,7 +103,7 @@ export default function IntroSplash() {
 
   useEffect(() => {
     if (phase !== 'exit') return
-    const t = window.setTimeout(() => setVisible(false), 380)
+    const t = window.setTimeout(() => setVisible(false), 360)
     return () => window.clearTimeout(t)
   }, [phase])
 
@@ -116,56 +116,31 @@ export default function IntroSplash() {
       role="presentation"
       aria-hidden="true"
     >
-      {/* Top Curtain */}
       <div className="dci-half dci-top">
         <div className="dci-stage">
           <Wordmark />
         </div>
       </div>
 
-      {/* Bottom Curtain */}
       <div className="dci-half dci-bottom">
         <div className="dci-stage">
           <Wordmark />
         </div>
       </div>
 
-      {/* Mathematically locked diagonal sword slash (desktop & mobile) */}
+      {/* Zero-blur multi-layer GPU sword slash aligned identically on every screen */}
       <svg
         className="dci-slash-svg"
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
         aria-hidden="true"
       >
-        <line
-          className="dci-slash-ember"
-          x1="0"
-          y1="58"
-          x2="100"
-          y2="42"
-          pathLength="100"
-        />
-        <line
-          className="dci-slash-glow"
-          x1="0"
-          y1="58"
-          x2="100"
-          y2="42"
-          pathLength="100"
-        />
-        <line
-          className="dci-slash-core"
-          x1="0"
-          y1="58"
-          x2="100"
-          y2="42"
-          pathLength="100"
-        />
+        <line className="dci-slash-halo" x1="0" y1="58" x2="100" y2="42" pathLength="100" />
+        <line className="dci-slash-glow" x1="0" y1="58" x2="100" y2="42" pathLength="100" />
+        <line className="dci-slash-core" x1="0" y1="58" x2="100" y2="42" pathLength="100" />
       </svg>
 
-      {/* Subtle spark ignition pulse on left seam */}
       <div className="dci-spark" />
-
       <span className="dci-skip">TAP TO SKIP</span>
     </div>
   )

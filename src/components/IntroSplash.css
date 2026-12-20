@@ -5,11 +5,13 @@
   width: 100vw;
   height: 100dvh;
   overflow: hidden;
+  contain: strict;
+  background: transparent;
   pointer-events: auto;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dci-root.dci-exiting {
@@ -17,34 +19,33 @@
   pointer-events: none;
 }
 
-/* Split curtains sharing identical polygon coordinates with the SVG blade */
+/* Starts pure obsidian-dark, then opens into deep abyssal cyan */
 .dci-half {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(15, 164, 175, 0.16) 0%, rgba(2, 73, 80, 0.58) 38%, #003135 76%),
-    #003135;
+  background: #02090b;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
   will-change: transform;
 }
 
 .dci-top {
   clip-path: polygon(0% 0%, 100% 0%, 100% 42%, 0% 58%);
-  animation: dciSplitTop 0.96s cubic-bezier(0.76, 0, 0.24, 1) 2.2s forwards;
+  animation: dciSplitTop 1.02s cubic-bezier(0.76, 0, 0.24, 1) 2.12s forwards;
 }
 
 .dci-bottom {
   clip-path: polygon(0% 58%, 100% 42%, 100% 100%, 0% 100%);
-  animation: dciSplitBottom 0.96s cubic-bezier(0.76, 0, 0.24, 1) 2.2s forwards;
+  animation: dciSplitBottom 1.02s cubic-bezier(0.76, 0, 0.24, 1) 2.12s forwards;
 }
 
-/* Stage inside each half ensures pixel-identical alignment on mobile & desktop */
 .dci-stage {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 0 6vw;
-  animation: dciRecoil 0.24s ease-out 2.08s both;
+  padding: 0 3vw;
+  transform: translate3d(0, 0, 0);
 }
 
 .dci-center {
@@ -53,101 +54,120 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  width: 100%;
 }
 
-/* Editorial flower-like geometric bloom behind DEEP */
+/* Pure GPU radial dark-to-cyan bloom (zero blur filter cost) */
+.dci-aura {
+  position: absolute;
+  width: clamp(420px, 95vw, 1300px);
+  height: clamp(420px, 95vw, 1300px);
+  border-radius: 999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(15, 164, 175, 0.34) 0%,
+    rgba(2, 73, 80, 0.32) 32%,
+    rgba(0, 49, 53, 0.16) 56%,
+    transparent 74%
+  );
+  opacity: 0;
+  transform: scale(0.35) translate3d(0, 0, 0);
+  will-change: transform, opacity;
+  animation: dciAuraIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+}
+
+/* Monumental clean floral aperture */
 .dci-bloom {
   position: absolute;
-  width: clamp(230px, 48vw, 520px);
-  height: clamp(230px, 48vw, 520px);
+  width: clamp(320px, 68vw, 760px);
+  height: clamp(320px, 68vw, 760px);
   pointer-events: none;
   opacity: 0;
-  transform: scale(0.45) rotate(-18deg);
-  animation: dciBloom 2.1s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+  transform: scale(0.5) rotate(-18deg) translate3d(0, 0, 0);
+  will-change: transform, opacity;
+  animation: dciBloom 2.1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
 }
 
 .dci-ring {
   fill: none;
-  stroke-linecap: round;
 }
 
 .dci-ring-outer {
-  stroke: rgba(175, 221, 229, 0.22);
+  stroke: rgba(175, 221, 229, 0.18);
   stroke-width: 0.7;
-  stroke-dasharray: 8 10;
+  stroke-dasharray: 7 11;
 }
 
 .dci-ring-inner {
-  stroke: rgba(15, 164, 175, 0.36);
+  stroke: rgba(15, 164, 175, 0.34);
   stroke-width: 0.9;
 }
 
 .dci-petals {
   transform-origin: center;
+  will-change: transform;
   animation: dciPetalTurn 3.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .dci-petal {
   fill: rgba(15, 164, 175, 0.05);
-  stroke: rgba(175, 221, 229, 0.24);
+  stroke: rgba(175, 221, 229, 0.22);
   stroke-width: 0.75;
 }
 
-/* Oversized Marvel-grade wordmark */
+/* MASSIVE, ultra-crisp DEEP wordmark */
 .dci-wordmark {
   position: relative;
   z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.06em, 1vw, 0.14em);
+  gap: clamp(0.03em, 0.7vw, 0.1em);
   font-family: var(--font-anton), var(--font-display), "Anton", Impact, sans-serif;
-  font-size: clamp(4.2rem, 19vw, 13.5rem);
+  font-size: clamp(5.6rem, 29vw, 22rem);
   font-weight: 400;
-  line-height: 0.9;
-  letter-spacing: 0.08em;
-  color: #afdde5;
-  text-shadow:
-    0 12px 44px rgba(0, 0, 0, 0.55),
-    0 0 28px rgba(15, 164, 175, 0.28);
+  line-height: 0.84;
+  letter-spacing: 0.04em;
+  color: #e4faff;
 }
 
 .dci-letter {
   display: inline-block;
   opacity: 0;
-  transform: translate3d(0, 0.34em, 0) scale(1.06);
-  animation: dciLetterIn 0.86s cubic-bezier(0.16, 1, 0.3, 1) calc(0.12s + var(--i) * 0.09s) forwards;
+  transform: translate3d(0, 0.26em, 0) scale(1.04);
   will-change: transform, opacity;
+  animation: dciLetterIn 0.88s cubic-bezier(0.16, 1, 0.3, 1) calc(0.14s + var(--i) * 0.08s) forwards;
 }
 
-/* Caption underneath */
 .dci-meta {
   position: relative;
   z-index: 2;
-  margin-top: clamp(0.85rem, 2.5vw, 1.45rem);
+  margin-top: clamp(0.9rem, 2.2vw, 1.8rem);
   display: flex;
   align-items: center;
-  gap: clamp(0.5rem, 1.8vw, 1rem);
+  gap: clamp(0.55rem, 2vw, 1.2rem);
   opacity: 0;
-  transform: translate3d(0, 10px, 0);
-  animation: dciMetaIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.78s forwards;
+  transform: translate3d(0, 12px, 0);
+  will-change: transform, opacity;
+  animation: dciMetaIn 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.76s forwards;
 }
 
 .dci-caption {
   font-family: var(--font-jetbrains-mono), var(--font-mono), "JetBrains Mono", monospace;
-  font-size: clamp(0.56rem, 1.6vw, 0.72rem);
-  letter-spacing: clamp(0.22em, 0.8vw, 0.36em);
-  color: rgba(175, 221, 229, 0.82);
+  font-size: clamp(0.6rem, 1.65vw, 0.82rem);
+  letter-spacing: clamp(0.24em, 0.85vw, 0.42em);
+  color: rgba(175, 221, 229, 0.9);
   white-space: nowrap;
 }
 
 .dci-rule {
-  width: clamp(18px, 6vw, 54px);
+  width: clamp(20px, 7vw, 72px);
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(150, 71, 52, 0.9), transparent);
+  background: linear-gradient(90deg, transparent, rgba(15, 164, 175, 0.95), transparent);
 }
 
-/* Sword slash beam locked mathematically to (0,58) -> (100,42) */
+/* Zero-filter GPU sword slash — razor smooth on phones and laptops */
 .dci-slash-svg {
   position: absolute;
   inset: 0;
@@ -156,7 +176,8 @@
   pointer-events: none;
   z-index: 5;
   overflow: visible;
-  animation: dciSlashFade 0.55s ease-out 2.38s forwards;
+  will-change: opacity;
+  animation: dciSlashFade 0.48s ease-out 2.22s forwards;
 }
 
 .dci-slash-svg line {
@@ -167,42 +188,38 @@
   stroke-dashoffset: 100;
 }
 
-.dci-slash-ember {
-  stroke: rgba(150, 71, 52, 0.88);
-  stroke-width: 10px;
-  filter: blur(4px);
-  opacity: 0.75;
-  animation: dciSlashDraw 0.5s cubic-bezier(0.7, 0, 0.2, 1) 1.72s forwards;
+.dci-slash-halo {
+  stroke: rgba(15, 164, 175, 0.28);
+  stroke-width: 14px;
+  animation: dciSlashDraw 0.46s cubic-bezier(0.65, 0, 0.2, 1) 1.68s forwards;
 }
 
 .dci-slash-glow {
-  stroke: #0fa4af;
-  stroke-width: 5.5px;
-  filter: blur(2.5px);
-  animation: dciSlashDraw 0.46s cubic-bezier(0.7, 0, 0.2, 1) 1.68s forwards;
+  stroke: rgba(34, 211, 238, 0.75);
+  stroke-width: 5px;
+  animation: dciSlashDraw 0.44s cubic-bezier(0.65, 0, 0.2, 1) 1.66s forwards;
 }
 
 .dci-slash-core {
-  stroke: #f2fcff;
-  stroke-width: 2.1px;
-  filter: drop-shadow(0 0 8px #afdde5);
-  animation: dciSlashDraw 0.44s cubic-bezier(0.7, 0, 0.2, 1) 1.66s forwards;
+  stroke: #f4feff;
+  stroke-width: 2px;
+  animation: dciSlashDraw 0.42s cubic-bezier(0.65, 0, 0.2, 1) 1.64s forwards;
 }
 
-/* Ignition glint at left seam before slash */
 .dci-spark {
   position: absolute;
   left: 0;
   top: 58%;
-  width: clamp(18px, 4vw, 32px);
-  height: clamp(18px, 4vw, 32px);
+  width: clamp(22px, 4.5vw, 38px);
+  height: clamp(22px, 4.5vw, 38px);
   border-radius: 999px;
-  background: radial-gradient(circle, #ffffff 0%, #afdde5 32%, rgba(15, 164, 175, 0.6) 62%, transparent 100%);
+  background: radial-gradient(circle, #ffffff 0%, #7ce9f4 35%, rgba(15, 164, 175, 0.45) 65%, transparent 100%);
   transform: translate(-50%, -50%) scale(0);
   opacity: 0;
   pointer-events: none;
   z-index: 6;
-  animation: dciSpark 0.55s cubic-bezier(0.16, 1, 0.3, 1) 1.42s forwards;
+  will-change: transform, opacity;
+  animation: dciSpark 0.48s cubic-bezier(0.16, 1, 0.3, 1) 1.44s forwards;
 }
 
 .dci-skip {
@@ -217,10 +234,16 @@
   color: rgba(175, 221, 229, 0.42);
   pointer-events: none;
   opacity: 0;
-  animation: dciSkipIn 0.5s ease 0.9s forwards, dciSkipOut 0.3s ease 2.18s forwards;
+  animation: dciSkipIn 0.45s ease 0.85s forwards, dciSkipOut 0.28s ease 2.1s forwards;
 }
 
-/* Keyframes */
+@keyframes dciAuraIn {
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
 @keyframes dciLetterIn {
   to {
     opacity: 1;
@@ -238,15 +261,15 @@
 @keyframes dciBloom {
   0% {
     opacity: 0;
-    transform: scale(0.42) rotate(-22deg);
+    transform: scale(0.5) rotate(-18deg) translate3d(0, 0, 0);
   }
-  55% {
-    opacity: 0.92;
-    transform: scale(1) rotate(0deg);
+  58% {
+    opacity: 0.9;
+    transform: scale(1) rotate(0deg) translate3d(0, 0, 0);
   }
   100% {
     opacity: 0.55;
-    transform: scale(1.12) rotate(12deg);
+    transform: scale(1.1) rotate(10deg) translate3d(0, 0, 0);
   }
 }
 
@@ -255,7 +278,7 @@
     transform: rotate(0deg);
   }
   to {
-    transform: rotate(34deg);
+    transform: rotate(28deg);
   }
 }
 
@@ -266,11 +289,11 @@
   }
   45% {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1.35);
+    transform: translate(-50%, -50%) scale(1.3);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.3);
+    transform: translate(-50%, -50%) scale(0.35);
   }
 }
 
@@ -286,27 +309,15 @@
   }
 }
 
-@keyframes dciRecoil {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  35% {
-    transform: translate3d(0, -1.5px, 0) scale(1.006);
-  }
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
 @keyframes dciSplitTop {
   to {
-    transform: translate3d(-2%, -106%, 0);
+    transform: translate3d(-1.5%, -106%, 0);
   }
 }
 
 @keyframes dciSplitBottom {
   to {
-    transform: translate3d(2%, 106%, 0);
+    transform: translate3d(1.5%, 106%, 0);
   }
 }
 
@@ -322,11 +333,10 @@
   }
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .dci-top,
   .dci-bottom,
-  .dci-stage,
+  .dci-aura,
   .dci-bloom,
   .dci-petals,
   .dci-letter,
@@ -338,6 +348,7 @@
     animation: none !important;
     transition: none !important;
   }
+  .dci-aura,
   .dci-letter,
   .dci-meta {
     opacity: 1;
