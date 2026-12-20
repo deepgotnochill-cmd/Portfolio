@@ -1,72 +1,172 @@
 'use client'
-import {useLayoutEffect,useRef,useState} from 'react'
+
+import { useCallback, useEffect, useState } from 'react'
+import './IntroSplash.css'
 
 let hasPlayedIntro = false
-const cuts = ['0 0,100% 0,100% 36%,0 64%','0 64%,100% 36%,100% 100%,0 100%']
 
-export default function IntroSplash(){
- const [active,setActive]=useState(true)
- const root=useRef<HTMLDivElement>(null)
- const claimed=useRef(false)
- useLayoutEffect(()=>{
-  if(!active)return
-  if(hasPlayedIntro&&!claimed.current){setActive(false);return}
-  claimed.current=hasPlayedIntro=true
-  const el=root.current!,html=document.documentElement
-  html.dataset.intro='true'
-  const sync=()=>window.dispatchEvent(new Event('intro-scroll'))
-  sync()
-  function unlock(){
-   if(!html.dataset.intro)return
-   delete html.dataset.intro
-   sync()
-  }
-  function finish(){unlock();setActive(false)}
-  function key(e:KeyboardEvent){
-   if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();finish()}
-  }
-  window.addEventListener('keydown',key,true)
-  const fallback=setTimeout(finish,2200)
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-  const release=setTimeout(unlock,reduced?230:1390)
-  const animations:Animation[]=[]
-  function play(node:Element,frames:Keyframe[],duration:number,delay=0,easing='linear'){
-   const a=node.animate(frames,{duration,delay,easing,fill:'both'})
-   animations.push(a)
-   return a
-  }
-  if(reduced){
-   play(el,[{opacity:1},{opacity:0}],250).onfinish=finish
-  }else{
-   el.querySelectorAll('.deep-cut').forEach((half,i)=>{
-    const word=half.firstElementChild!
-    play(word,[{opacity:0,transform:'scale(1.08)'},{opacity:1,transform:'scale(1)'}],420,0,'ease-out')
-    Array.from(word.children).forEach((letter,j)=>{
-     play(letter,[{transform:'translateX('+((j-1.5)*.06)+'em)'},{transform:'none'}],420,0,'ease-out')
-    })
-    play(word,[{transform:'none'},{transform:'translate3d(2px,-1px,0)'},{transform:'none'}],90,670).effect?.updateTiming({fill:'forwards'})
-    play(half.lastElementChild!,[{opacity:0},{opacity:1,offset:.45},{opacity:1,offset:.74},{opacity:0}],560)
-    const dir=i?1:-1
-    const exit=play(half,[{transform:'none'},{transform:'translate3d('+dir*18+'vw,'+dir*72+'vh,0)'}],660,760,'cubic-bezier(.77,0,.175,1)')
-    if(i)exit.onfinish=finish
-   })
-   const beam=el.lastElementChild!.firstElementChild!
-   play(beam,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],340,420,'cubic-bezier(.65,0,.16,1)')
-   play(beam,[{opacity:0},{opacity:.85,offset:.1},{opacity:1,offset:.58},{opacity:0}],540,420)
-  }
-  return ()=>{
-   clearTimeout(fallback);clearTimeout(release)
-   window.removeEventListener('keydown',key,true)
-   animations.forEach(a=>a.cancel())
-   unlock()
-  }
- },[active])
- if(!active)return null
- return <div ref={root} className="deep-intro" aria-hidden="true" onClick={()=>setActive(false)}>
-  {cuts.map(cut=><div key={cut} className="deep-cut" style={{clipPath:'polygon('+cut+')'}}>
-   <div>{Array.from('DEEP',(letter,i)=><span key={i}>{letter}</span>)}</div>
-   <div>PORTFOLIO // 2026</div>
-  </div>)}
-  <div className="deep-line"><div/></div>
- </div>
+const LETTERS = ['D', 'E', 'E', 'P']
+const PETALS = [0, 30, 60, 90, 120, 150]
+
+function Wordmark() {
+  return (
+    <div className="dci-center">
+      <svg
+        className="dci-bloom"
+        viewBox="-120 -120 240 240"
+        aria-hidden="true"
+      >
+        <circle className="dci-ring dci-ring-outer" r="96" />
+        <circle className="dci-ring dci-ring-inner" r="68" />
+        <g className="dci-petals">
+          {PETALS.map((deg) => (
+            <ellipse
+              key={deg}
+              cx="0"
+              cy="0"
+              rx="22"
+              ry="78"
+              transform={`rotate(${deg})`}
+              className="dci-petal"
+            />
+          ))}
+        </g>
+      </svg>
+
+      <div className="dci-wordmark" aria-label="DEEP">
+        {LETTERS.map((char, idx) => (
+          <span
+            key={idx}
+            className="dci-letter"
+            style={{ ['--i' as string]: idx }}
+          >
+            {char}
+          </span>
+        ))}
+      </div>
+
+      <div className="dci-meta">
+        <span className="dci-rule" />
+        <span className="dci-caption">DEEP DATTA CHAUDHURY</span>
+        <span className="dci-rule" />
+      </div>
+    </div>
+  )
+}
+
+export default function IntroSplash() {
+  const [visible, setVisible] = useState(() => !hasPlayedIntro)
+  const [phase, setPhase] = useState<'play' | 'exit'>('play')
+
+  const dismiss = useCallback(() => {
+    setPhase((prev) => (prev === 'exit' ? prev : 'exit'))
+  }, [])
+
+  useEffect(() => {
+    if (!visible) return
+    hasPlayedIntro = true
+
+    const prevHtmlOverflow = document.documentElement.style.overflow
+    const prevBodyOverflow = document.body.style.overflow
+    document.documentElement.style.overflow = 'hidden'
+    document.body.style.overflow = 'hidden'
+    document.documentElement.dataset.introActive = 'true'
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    const doneTimer = window.setTimeout(
+      () => {
+        setVisible(false)
+      },
+      reduced ? 420 : 3250
+    )
+
+    if (reduced) {
+      window.setTimeout(() => setPhase('exit'), 60)
+    }
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+        dismiss()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+
+    return () => {
+      window.clearTimeout(doneTimer)
+      window.removeEventListener('keydown', onKeyDown)
+      document.documentElement.style.overflow = prevHtmlOverflow
+      document.body.style.overflow = prevBodyOverflow
+      delete document.documentElement.dataset.introActive
+    }
+  }, [visible, dismiss])
+
+  useEffect(() => {
+    if (phase !== 'exit') return
+    const t = window.setTimeout(() => setVisible(false), 380)
+    return () => window.clearTimeout(t)
+  }, [phase])
+
+  if (!visible) return null
+
+  return (
+    <div
+      className={`dci-root ${phase === 'exit' ? 'dci-exiting' : ''}`}
+      onClick={dismiss}
+      role="presentation"
+      aria-hidden="true"
+    >
+      {/* Top Curtain */}
+      <div className="dci-half dci-top">
+        <div className="dci-stage">
+          <Wordmark />
+        </div>
+      </div>
+
+      {/* Bottom Curtain */}
+      <div className="dci-half dci-bottom">
+        <div className="dci-stage">
+          <Wordmark />
+        </div>
+      </div>
+
+      {/* Mathematically locked diagonal sword slash (desktop & mobile) */}
+      <svg
+        className="dci-slash-svg"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <line
+          className="dci-slash-ember"
+          x1="0"
+          y1="58"
+          x2="100"
+          y2="42"
+          pathLength="100"
+        />
+        <line
+          className="dci-slash-glow"
+          x1="0"
+          y1="58"
+          x2="100"
+          y2="42"
+          pathLength="100"
+        />
+        <line
+          className="dci-slash-core"
+          x1="0"
+          y1="58"
+          x2="100"
+          y2="42"
+          pathLength="100"
+        />
+      </svg>
+
+      {/* Subtle spark ignition pulse on left seam */}
+      <div className="dci-spark" />
+
+      <span className="dci-skip">TAP TO SKIP</span>
+    </div>
+  )
 }

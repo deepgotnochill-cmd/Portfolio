@@ -1,0 +1,351 @@
+.dci-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dci-root.dci-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Split curtains sharing identical polygon coordinates with the SVG blade */
+.dci-half {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(15, 164, 175, 0.16) 0%, rgba(2, 73, 80, 0.58) 38%, #003135 76%),
+    #003135;
+  will-change: transform;
+}
+
+.dci-top {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 42%, 0% 58%);
+  animation: dciSplitTop 0.96s cubic-bezier(0.76, 0, 0.24, 1) 2.2s forwards;
+}
+
+.dci-bottom {
+  clip-path: polygon(0% 58%, 100% 42%, 100% 100%, 0% 100%);
+  animation: dciSplitBottom 0.96s cubic-bezier(0.76, 0, 0.24, 1) 2.2s forwards;
+}
+
+/* Stage inside each half ensures pixel-identical alignment on mobile & desktop */
+.dci-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 6vw;
+  animation: dciRecoil 0.24s ease-out 2.08s both;
+}
+
+.dci-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Editorial flower-like geometric bloom behind DEEP */
+.dci-bloom {
+  position: absolute;
+  width: clamp(230px, 48vw, 520px);
+  height: clamp(230px, 48vw, 520px);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.45) rotate(-18deg);
+  animation: dciBloom 2.1s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+}
+
+.dci-ring {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.dci-ring-outer {
+  stroke: rgba(175, 221, 229, 0.22);
+  stroke-width: 0.7;
+  stroke-dasharray: 8 10;
+}
+
+.dci-ring-inner {
+  stroke: rgba(15, 164, 175, 0.36);
+  stroke-width: 0.9;
+}
+
+.dci-petals {
+  transform-origin: center;
+  animation: dciPetalTurn 3.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dci-petal {
+  fill: rgba(15, 164, 175, 0.05);
+  stroke: rgba(175, 221, 229, 0.24);
+  stroke-width: 0.75;
+}
+
+/* Oversized Marvel-grade wordmark */
+.dci-wordmark {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.06em, 1vw, 0.14em);
+  font-family: var(--font-anton), var(--font-display), "Anton", Impact, sans-serif;
+  font-size: clamp(4.2rem, 19vw, 13.5rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.08em;
+  color: #afdde5;
+  text-shadow:
+    0 12px 44px rgba(0, 0, 0, 0.55),
+    0 0 28px rgba(15, 164, 175, 0.28);
+}
+
+.dci-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 0.34em, 0) scale(1.06);
+  animation: dciLetterIn 0.86s cubic-bezier(0.16, 1, 0.3, 1) calc(0.12s + var(--i) * 0.09s) forwards;
+  will-change: transform, opacity;
+}
+
+/* Caption underneath */
+.dci-meta {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(0.85rem, 2.5vw, 1.45rem);
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1.8vw, 1rem);
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  animation: dciMetaIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.78s forwards;
+}
+
+.dci-caption {
+  font-family: var(--font-jetbrains-mono), var(--font-mono), "JetBrains Mono", monospace;
+  font-size: clamp(0.56rem, 1.6vw, 0.72rem);
+  letter-spacing: clamp(0.22em, 0.8vw, 0.36em);
+  color: rgba(175, 221, 229, 0.82);
+  white-space: nowrap;
+}
+
+.dci-rule {
+  width: clamp(18px, 6vw, 54px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(150, 71, 52, 0.9), transparent);
+}
+
+/* Sword slash beam locked mathematically to (0,58) -> (100,42) */
+.dci-slash-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+  animation: dciSlashFade 0.55s ease-out 2.38s forwards;
+}
+
+.dci-slash-svg line {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.dci-slash-ember {
+  stroke: rgba(150, 71, 52, 0.88);
+  stroke-width: 10px;
+  filter: blur(4px);
+  opacity: 0.75;
+  animation: dciSlashDraw 0.5s cubic-bezier(0.7, 0, 0.2, 1) 1.72s forwards;
+}
+
+.dci-slash-glow {
+  stroke: #0fa4af;
+  stroke-width: 5.5px;
+  filter: blur(2.5px);
+  animation: dciSlashDraw 0.46s cubic-bezier(0.7, 0, 0.2, 1) 1.68s forwards;
+}
+
+.dci-slash-core {
+  stroke: #f2fcff;
+  stroke-width: 2.1px;
+  filter: drop-shadow(0 0 8px #afdde5);
+  animation: dciSlashDraw 0.44s cubic-bezier(0.7, 0, 0.2, 1) 1.66s forwards;
+}
+
+/* Ignition glint at left seam before slash */
+.dci-spark {
+  position: absolute;
+  left: 0;
+  top: 58%;
+  width: clamp(18px, 4vw, 32px);
+  height: clamp(18px, 4vw, 32px);
+  border-radius: 999px;
+  background: radial-gradient(circle, #ffffff 0%, #afdde5 32%, rgba(15, 164, 175, 0.6) 62%, transparent 100%);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+  animation: dciSpark 0.55s cubic-bezier(0.16, 1, 0.3, 1) 1.42s forwards;
+}
+
+.dci-skip {
+  position: fixed;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 7;
+  font-family: var(--font-jetbrains-mono), var(--font-mono), "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.28em;
+  color: rgba(175, 221, 229, 0.42);
+  pointer-events: none;
+  opacity: 0;
+  animation: dciSkipIn 0.5s ease 0.9s forwards, dciSkipOut 0.3s ease 2.18s forwards;
+}
+
+/* Keyframes */
+@keyframes dciLetterIn {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes dciMetaIn {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dciBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.42) rotate(-22deg);
+  }
+  55% {
+    opacity: 0.92;
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0.55;
+    transform: scale(1.12) rotate(12deg);
+  }
+}
+
+@keyframes dciPetalTurn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(34deg);
+  }
+}
+
+@keyframes dciSpark {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+}
+
+@keyframes dciSlashDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dciSlashFade {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes dciRecoil {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  35% {
+    transform: translate3d(0, -1.5px, 0) scale(1.006);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes dciSplitTop {
+  to {
+    transform: translate3d(-2%, -106%, 0);
+  }
+}
+
+@keyframes dciSplitBottom {
+  to {
+    transform: translate3d(2%, 106%, 0);
+  }
+}
+
+@keyframes dciSkipIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dciSkipOut {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .dci-top,
+  .dci-bottom,
+  .dci-stage,
+  .dci-bloom,
+  .dci-petals,
+  .dci-letter,
+  .dci-meta,
+  .dci-slash-svg,
+  .dci-slash-svg line,
+  .dci-spark,
+  .dci-skip {
+    animation: none !important;
+    transition: none !important;
+  }
+  .dci-letter,
+  .dci-meta {
+    opacity: 1;
+    transform: none;
+  }
+  .dci-slash-svg,
+  .dci-spark,
+  .dci-skip {
+    display: none;
+  }
+}
