@@ -6,34 +6,67 @@ import './IntroSplash.css'
 let hasPlayedIntro = false
 
 const LETTERS = ['D', 'E', 'E', 'P']
-const PETALS = [0, 30, 60, 90, 120, 150]
+const OUTER_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315]
+const INNER_ANGLES = [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5]
+const CARDINALS = [0, 90, 180, 270]
 
 function Wordmark() {
   return (
     <div className="dci-center">
       <div className="dci-aura" aria-hidden="true" />
 
-      <svg
-        className="dci-bloom"
-        viewBox="-140 -140 280 280"
-        aria-hidden="true"
-      >
-        <circle className="dci-ring dci-ring-outer" r="118" />
-        <circle className="dci-ring dci-ring-inner" r="84" />
-        <g className="dci-petals">
-          {PETALS.map((deg) => (
-            <ellipse
+      <div className="dci-bloom-wrap" aria-hidden="true">
+        <svg
+          className="dci-bloom"
+          viewBox="-160 -160 320 320"
+          preserveAspectRatio="xMidYMid meet"
+        >
+          {/* Outer precision compass dial */}
+          <circle className="dci-ring-ticks" r="134" />
+          <circle className="dci-ring-outer" r="120" />
+          <circle className="dci-ring-mid" r="90" />
+          <circle className="dci-ring-core" r="44" />
+
+          {/* Cardinal diamond accents */}
+          {CARDINALS.map((deg) => (
+            <polygon
               key={deg}
-              cx="0"
-              cy="0"
-              rx="26"
-              ry="96"
+              points="0,-139 3.5,-134 0,-129 -3.5,-134"
               transform={`rotate(${deg})`}
-              className="dci-petal"
+              className="dci-diamond"
             />
           ))}
-        </g>
-      </svg>
+
+          {/* Outer sculpted 8-petal lotus layer */}
+          <g className="dci-lotus-outer">
+            {OUTER_ANGLES.map((deg) => (
+              <path
+                key={deg}
+                d="M 0 -108 C 24 -76 24 -32 0 0 C -24 -32 -24 -76 0 -108 Z"
+                transform={`rotate(${deg})`}
+                className="dci-petal-outer"
+              />
+            ))}
+          </g>
+
+          {/* Counter-rotating delicate inner lotus layer */}
+          <g className="dci-lotus-inner">
+            {INNER_ANGLES.map((deg) => (
+              <path
+                key={deg}
+                d="M 0 -76 C 14 -54 14 -24 0 0 C -14 -24 -14 -54 0 -76 Z"
+                transform={`rotate(${deg})`}
+                className="dci-petal-inner"
+              />
+            ))}
+          </g>
+
+          {/* Subtle center reticle */}
+          <line x1="-18" y1="0" x2="18" y2="0" className="dci-axis" />
+          <line x1="0" y1="-18" x2="0" y2="18" className="dci-axis" />
+          <circle r="3" className="dci-seed" />
+        </svg>
+      </div>
 
       <div className="dci-wordmark" aria-label="DEEP">
         {LETTERS.map((char, idx) => (
@@ -78,7 +111,7 @@ export default function IntroSplash() {
 
     const doneTimer = window.setTimeout(
       () => setVisible(false),
-      reduced ? 400 : 3200
+      reduced ? 400 : 3300
     )
 
     if (reduced) {
@@ -140,7 +173,10 @@ export default function IntroSplash() {
         <line className="dci-slash-core" x1="0" y1="58" x2="100" y2="42" pathLength="100" />
       </svg>
 
+      {/* Left ignition spark + center impact cross-flare */}
       <div className="dci-spark" />
+      <div className="dci-flare" />
+
       <span className="dci-skip">TAP TO SKIP</span>
     </div>
   )
