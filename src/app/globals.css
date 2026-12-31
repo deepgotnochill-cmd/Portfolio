@@ -552,3 +552,191 @@ body {
     will-change: auto;
   }
 }
+/* peak-matte-steel-v4 */
+:root {
+  --bg: #080a0e;
+  --surface: #10141c;
+  --accent: #6b8cae;
+  --ice: #c8d6e5;
+  --ink: #eef2f6;
+  --muted: #8494a7;
+
+  --matte-canvas: #080a0e;
+  --matte-surface: #10141c;
+  --matte-surface-hover: #151b26;
+  --matte-border: rgba(200, 214, 229, 0.10);
+  --matte-border-hover: rgba(107, 140, 174, 0.38);
+  --matte-accent: #6b8cae;
+  --matte-accent-deep: #4b6584;
+}
+
+html,
+body {
+  background-color: var(--matte-canvas) !important;
+  color: var(--ink) !important;
+  overflow-x: clip;
+  scroll-padding-top: 88px;
+}
+
+::selection {
+  background-color: var(--matte-accent);
+  color: #080a0e;
+}
+
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--matte-accent);
+  outline-offset: 2px;
+}
+
+/* Title hover: brushed matte silver sheen + subtle steel-blue studio glow */
+h1,
+h2 {
+  color: var(--ink);
+  transition: text-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+h1:hover,
+h2:hover {
+  color: #ffffff;
+  text-shadow:
+    0 0 28px rgba(107, 140, 174, 0.28),
+    0 0 64px rgba(107, 140, 174, 0.14);
+}
+
+/* Floating glass pills — matte charcoal instead of teal/cyan */
+.glass-pill,
+.desktopNavDock {
+  background-color: rgba(16, 20, 28, 0.78) !important;
+  border-color: var(--matte-border) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  backdrop-filter: blur(18px) saturate(120%);
+}
+
+/* Cursor-tracking matte steel spotlight on cards & contact form */
+.spotPanel,
+#contact form,
+.inquiry form {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--matte-surface) !important;
+  border: 1px solid var(--matte-border) !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.34);
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotPanel::after,
+#contact form::after,
+.inquiry form::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(107, 140, 174, 0.15),
+    rgba(200, 214, 229, 0.04) 40%,
+    transparent 70%
+  );
+}
+
+.spotPanel:hover::after,
+#contact form:hover::after,
+.inquiry form:hover::after {
+  opacity: 1;
+}
+
+.spotPanel:hover {
+  transform: translateY(-3px);
+  background-color: var(--matte-surface-hover) !important;
+  border-color: var(--matte-border-hover) !important;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+}
+
+/* Contact section — matte obsidian anodized layout inspired by antarip.in */
+#contact form,
+.inquiry form {
+  border-radius: 20px;
+  padding: clamp(22px, 2.8vw, 38px);
+}
+
+#contact input,
+#contact textarea,
+.inquiry input,
+.inquiry textarea {
+  background: rgba(8, 10, 14, 0.78);
+  border: 1px solid rgba(200, 214, 229, 0.12);
+  border-radius: 12px;
+  color: var(--ink);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+#contact input::placeholder,
+#contact textarea::placeholder,
+.inquiry input::placeholder,
+.inquiry textarea::placeholder {
+  color: #5f6d7e;
+}
+
+#contact input:focus,
+#contact textarea:focus,
+.inquiry input:focus,
+.inquiry textarea:focus {
+  outline: none;
+  background: rgba(8, 10, 14, 0.96);
+  border-color: var(--matte-accent);
+  box-shadow: 0 0 0 3px rgba(107, 140, 174, 0.16);
+}
+
+#contact a.spotPanel,
+#contact .spotPanel {
+  border-radius: 14px;
+}
+
+#contact button[type='submit'],
+.inquiry button[type='submit'] {
+  border-radius: 12px;
+  background: var(--matte-accent);
+  color: #080a0e;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(200, 214, 229, 0.22);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.28s ease,
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#contact button[type='submit']:hover,
+.inquiry button[type='submit']:hover {
+  transform: translateY(-2px);
+  background: #7d9dbe;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* Mobile safety */
+@media (max-width: 899px) {
+  .desktopNavDock {
+    display: none !important;
+  }
+
+  #contact input,
+  #contact textarea,
+  .inquiry input,
+  .inquiry textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  h1, h2, .spotPanel, .spotPanel::after, #contact form::after, #contact button[type='submit'] {
+    transition: none !important;
+    transform: none !important;
+  }
+}

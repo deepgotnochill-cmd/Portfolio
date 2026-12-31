@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 
-const SESSION_KEY = 'ddc_intro_seen_v2'
+const SESSION_KEY = 'ddc_intro_seen_v4'
 
 export default function Preloader() {
   const [visible, setVisible] = useState(false)
@@ -29,9 +29,9 @@ export default function Preloader() {
       try {
         sessionStorage.setItem(SESSION_KEY, '1')
       } catch {
-        // ignore storage errors in private mode
+        // ignore storage restrictions
       }
-    }, 950)
+    }, 1050)
 
     return () => window.clearTimeout(timer)
   }, [])
@@ -42,49 +42,69 @@ export default function Preloader() {
     <AnimatePresence onExitComplete={() => setDone(true)}>
       {visible && (
         <motion.div
-          key="ddc-curtain"
+          key="ddc-matte-steel-curtain"
           aria-hidden="true"
           initial={{ clipPath: 'inset(0% 0% 0% 0%)' }}
           exit={{ clipPath: 'inset(0% 0% 100% 0%)' }}
-          transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 0.78, ease: [0.76, 0, 0.24, 1] }}
           style={{
             position: 'fixed',
             inset: 0,
             zIndex: 9999,
-            backgroundColor: '#003135',
+            backgroundColor: '#080a0e',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
+            overflow: 'hidden',
             pointerEvents: 'none',
             willChange: 'clip-path',
           }}
         >
-          <div style={{ overflow: 'hidden', padding: '0 8px' }}>
+          {/* Ambient matte steel-blue studio bloom */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.78 }}
+            animate={{ opacity: 1, scale: 1.06 }}
+            exit={{ opacity: 0, scale: 1.22 }}
+            transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              position: 'absolute',
+              width: 'min(64vw, 520px)',
+              height: 'min(64vw, 520px)',
+              borderRadius: '999px',
+              background:
+                'radial-gradient(circle, rgba(107,140,174,0.20) 0%, rgba(107,140,174,0.06) 42%, rgba(8,10,14,0) 72%)',
+              filter: 'blur(42px)',
+              pointerEvents: 'none',
+            }}
+          />
+
+          <div style={{ overflow: 'hidden', padding: '0 12px', position: 'relative' }}>
             <motion.div
-              initial={{ y: '105%', opacity: 0.4 }}
+              initial={{ y: '108%', opacity: 0.25 }}
               animate={{ y: '0%', opacity: 1 }}
-              exit={{ y: '-22%', opacity: 0 }}
-              transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ y: '-24%', opacity: 0 }}
+              transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 display: 'flex',
                 alignItems: 'baseline',
-                gap: '0.18em',
-                color: '#AFDDE5',
+                gap: '0.16em',
+                color: '#eef2f6',
                 fontWeight: 800,
-                fontSize: 'clamp(2.6rem, 9vw, 5.2rem)',
-                letterSpacing: '-0.045em',
+                fontSize: 'clamp(2.8rem, 9.5vw, 5.6rem)',
+                letterSpacing: '-0.05em',
                 lineHeight: 1,
+                textShadow: '0 0 36px rgba(107, 140, 174, 0.22)',
                 willChange: 'transform, opacity',
               }}
             >
               <span>DEEP</span>
               <span
                 style={{
-                  width: '0.2em',
-                  height: '0.2em',
+                  width: '0.17em',
+                  height: '0.17em',
                   borderRadius: '999px',
-                  backgroundColor: '#964734',
+                  background: '#6b8cae',
                   display: 'inline-block',
                   transform: 'translateY(-0.08em)',
                 }}
@@ -92,12 +112,14 @@ export default function Preloader() {
             </motion.div>
           </div>
 
+          {/* Hairline brushed-steel progress sweep */}
           <div
             style={{
-              marginTop: '20px',
-              width: 'clamp(120px, 28vw, 210px)',
+              position: 'relative',
+              marginTop: '22px',
+              width: 'clamp(140px, 30vw, 230px)',
               height: '2px',
-              backgroundColor: 'rgba(175, 221, 229, 0.16)',
+              backgroundColor: 'rgba(200, 214, 229, 0.12)',
               borderRadius: '999px',
               overflow: 'hidden',
             }}
@@ -105,27 +127,28 @@ export default function Preloader() {
             <motion.div
               initial={{ scaleX: 0, transformOrigin: '0% 50%' }}
               animate={{ scaleX: 1 }}
-              transition={{ duration: 0.82, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.88, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 width: '100%',
                 height: '100%',
-                backgroundColor: '#0FA4AF',
+                background: 'linear-gradient(90deg, #4b6584, #6b8cae, #c8d6e5)',
                 willChange: 'transform',
               }}
             />
           </div>
 
           <motion.span
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 0.72, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.45, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             style={{
+              position: 'relative',
               marginTop: '14px',
               fontSize: '0.72rem',
-              letterSpacing: '0.22em',
+              letterSpacing: '0.24em',
               textTransform: 'uppercase',
-              color: '#AFDDE5',
+              color: '#8494a7',
             }}
           >
             Electronics · Data Science &amp; AI
