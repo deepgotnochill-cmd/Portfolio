@@ -35,7 +35,7 @@ export function Shell({children,portrait}:{children:React.ReactNode,portrait:boo
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.querySelector<HTMLDialogElement>('.caseDrawer[open]')?.close();open(v=>v==='menu'?null:'menu')}}window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[])
  useEffect(()=>{if(mode){ref.current?.showModal();ref.current?.querySelector('input')?.focus()}else{ref.current?.close();query('')}},[mode])
  async function copy(){try{await navigator.clipboard.writeText(p.email);tell('Email copied')}catch{tell(p.email)}setTimeout(()=>tell(''),3500)}
- const commands=[['Return to top','/#top'],[quiet?'Restore motion':'Reduce motion','motion'],['Credentials','/#credentials'],['Arsenal','/#arsenal'],['Spotify',p.spotify],...nav,['View résumé','resume'],...(email?[['Copy email','copy']]:[]),...socials.map(([name,url])=>[name,url]),...projects.map(x=>[x.title,'/projects/'+x.slug])].filter(([s])=>matches(s,q))
+ const commands=[['Return to top','/#top'],[quiet?'Restore motion':'Reduce motion','motion'],['Arsenal','/#arsenal'],['Spotify',p.spotify],...nav,['View résumé','resume'],...(email?[['Copy email','copy']]:[]),...socials.map(([name,url])=>[name,url]),...projects.map(x=>[x.title,'/projects/'+x.slug])].filter(([s])=>matches(s,q))
  return <MotionConfig reducedMotion={quiet?"always":"user"}><Open.Provider value={open}>
  <a className="skip" href="#content">Skip to content</a><CaseDrawer closeMenu={()=>open(null)}/><div id="top"/>{!quiet&&<><SmoothScrollProvider/><Cursor/></>}<Header resume={()=>open('resume')} menu={()=>open('menu')}/>
  <Preferences.Provider value={quiet}>{children}</Preferences.Provider>
@@ -133,7 +133,7 @@ export function Home(){
       <h3>{title}</h3><p>{body}</p>
     </Link>)}</div>
    <div className="goal"><small>Next goal</small><em>{p.goal}</em></div>
-   <div id="credentials"><h3>Credentials & coursework</h3><Vault/></div>
+   
  <h3>Leadership & activities</h3>{extracurriculars.map(x=><Row entry={x} key={x.title}/>)}</section>
  <section id="beyond" data-stop><Heading n="Off the clock" title="Beyond code"/><Beyond/>{videos.map(v=><Row key={v.videoId} entry={v}/>)}</section>
  <section id="contact" data-stop><Heading n="Contact" title="Let's talk"/><p className="invitation">Working on AI, electronics or software? I’d love to hear from students, researchers and developers about what you’re building.</p><Contact/></section>

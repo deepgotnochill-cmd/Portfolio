@@ -87,44 +87,7 @@ export function Showcase({ item }: { item: Project }) {
   )
 }
 
-export function Vault() {
-  const [filter, set] = useState('All')
-  const shown = certificates.filter((c) => filter === 'All' || c.topic === filter)
-  return (
-    <>
-      <div className="filters">
-        {['All', ...topics].map((t) => (
-          <button key={t} aria-pressed={filter === t} onClick={() => set(t)}>
-            {t}
-          </button>
-        ))}
-        <small aria-live="polite">{shown.length} certificates</small>
-      </div>
-      <div className="vault">
-        {shown.map((c) => (
-          <article key={c.title} className="spotPanel credential">
-            <div className="issuer">
-              <b>{c.summary}</b>
-              <small>{c.year}</small>
-            </div>
-            <h3>{c.title}</h3>
-            <div className="toolset">
-              {c.tags.map((t) => (
-                <span key={t}>{t}</span>
-              ))}
-            </div>
-            {c.credential && <CopyID id={c.credential} />}
-            {c.url && (
-              <a className="action" href={c.url} {...ext}>
-                Verify credential <ArrowUpRight />
-              </a>
-            )}
-          </article>
-        ))}
-      </div>
-    </>
-  )
-}
+export function Vault() { return null }
 
 const icons = { Trophy, Activity, Gamepad2, Film, Youtube, Languages }
 

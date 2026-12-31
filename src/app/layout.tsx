@@ -12,7 +12,6 @@ import local from 'next/font/local'
 import type {Metadata} from 'next'
 import {existsSync} from 'node:fs'
 import {profile as p,highlights,socials,skills} from '@/data/portfolio'
-import {certificates} from '@/data/portfolio'
 import {Shell} from './ui'
 import {base} from './site'
 
@@ -49,7 +48,6 @@ const person={'@type':'Person','@id':base+'/#deep',name:p.name,url:base,
  alumniOf:{'@type':'School',name:'Jermels Academy',address:'Siliguri, West Bengal, India'},
  affiliation:p.degrees.map(({school:name})=>({'@type':'CollegeOrUniversity',name})),
  knowsAbout:Object.values(skills),sameAs:[...socials.map(s=>s[1]),p.spotify],
- hasCredential:certificates.filter(c=>!c.tags.includes("Learning")).map(c=>({'@type':'EducationalOccupationalCredential',name:c.title,url:c.url})),
  image:portrait?base+'/deep-datta-chaudhury.jpg':base+'/logo.jpg'}
 
 const showcase={
