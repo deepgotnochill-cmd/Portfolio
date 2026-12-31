@@ -4,33 +4,21 @@ import Lenis from 'lenis'
 
 export default function SmoothScrollProvider({ children }: { children?: ReactNode }) {
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let lenis: Lenis | null = null
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) return
 
-    const init = () => {
-      if (lenis) {
-        lenis.destroy()
-        lenis = null
-      }
-      if (mq.matches) return
-
-      lenis = new Lenis({
-        lerp: 0.085,
-        autoRaf: true,
-        anchors: { offset: -88 },
-        prevent: (node: HTMLElement) =>
-          !!node.closest('dialog[open], [data-lenis-prevent], .caseDrawer, .jukebox'),
-      })
-    }
-
-    init()
-    mq.addEventListener('change', init)
+    const lenis = new Lenis({
+      lerp: 0.085,
+      autoRaf: true,
+      anchors: { offset: -88 },
+      prevent: (node: HTMLElement) =>
+        Boolean(node.closest('dialog[open], [data-lenis-prevent], .caseDrawer, .jukebox')),
+    })
 
     return () => {
-      mq.removeEventListener('change', init)
-      lenis?.destroy()
+      lenis.destroy()
     }
   }, [])
 
-  return <>{children ?? null}</>
+  return children ? <>{children}</> : null
 }

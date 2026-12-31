@@ -393,3 +393,70 @@ button.white:active,
 a.white:active {
   transform: translate3d(0, 0, 0) scale(0.97);
 }
+/* antarip-single-pass-polish */
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  scroll-padding-top: 88px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-pill,
+.desktopNavDock {
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid #0FA4AF;
+  outline-offset: 2px;
+}
+
+.spotPanel {
+  border-color: rgba(175, 221, 229, 0.14);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.spotPanel:hover {
+  transform: translateY(-2px);
+  border-color: rgba(175, 221, 229, 0.28);
+}
+
+/* Mobile header collision guard (360px - 899px) */
+@media (max-width: 899px) {
+  .desktopNavDock {
+    display: none !important;
+  }
+
+  header a,
+  header button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .spotPanel,
+  .spotPanel:hover {
+    transform: none !important;
+    will-change: auto;
+  }
+}
