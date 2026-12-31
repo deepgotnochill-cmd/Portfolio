@@ -1,0 +1,33 @@
+.topology{position:absolute;right:0;top:50%;translate:0 -50%;width:min(36%,450px);background:#F4FBFC;border-radius:50% 50% 12px 12px;padding:14px;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.topology svg,.lab svg{width:100%;height:auto}
+.topology .flow,.lab .flow{stroke-dasharray:10 5}
+.lab{border:1px solid var(--line);border-radius:12px;padding:clamp(1rem,3vw,2rem);margin-block:2rem;min-width:0}
+.labTabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem}
+.lab button{border:1px solid var(--line);border-radius:99px;padding:8px 16px;background:none;color:inherit}
+.lab button[aria-pressed=true]{background:#964734;color:#F4FBFC}
+.lab pre{margin:0 0 .75rem;white-space:pre-wrap}
+.lab code{display:block;padding:8px 12px}
+.lab code[data-changed=true]{background:#964734;color:#F4FBFC}
+.lab [data-leak=true]{border-left:3px solid #964734;padding-left:12px}
+.capabilities{list-style:none;padding:0;margin:3rem 0}
+.capabilities li{position:relative;border-top:1px solid var(--line)}
+.capabilities button{width:100%;padding:18px 0;background:none;border:0;color:inherit;font:400 clamp(1.4rem,3vw,2.2rem) var(--serif);text-align:left}
+.capabilities p{display:none;margin:0 0 1rem}
+.capabilities [aria-expanded=true]+p{display:block}
+@media(hover:hover) and (pointer:fine) and (min-width:900px){
+ .capabilities p{display:block;position:absolute;z-index:2;right:0;top:50%;width:42%;margin:0;padding:1rem 1.25rem;background:var(--surface);border-left:2px solid #0FA4AF;opacity:0;pointer-events:none;translate:0 -50%;transform:translateX(16px);transition:opacity .25s,transform .25s}
+ .capabilities li:hover p,.capabilities li:focus-within p,.capabilities [aria-expanded=true]+p{opacity:1;transform:none}
+ .capabilities li:has(:hover,:focus-visible){z-index:1}
+}
+@media(max-width:899px){.topology{position:static;translate:none;width:min(100%,340px);margin:1.5rem auto}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.quiet) .flow{animation:flow 1.6s linear infinite}
+ html:not(.quiet) .orbit{transform-origin:200px 200px;animation:spin 90s linear infinite}
+ html:not(.quiet) .labStage{animation:enter .35s ease-out}
+}
+@keyframes flow{to{stroke-dashoffset:-30}}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}}
+html.js-scroll:not(.quiet) body::after{transform:scaleX(var(--p,0))}
+html.js-scroll:not(.quiet) .heading::after{transform:scaleX(0);transition:transform .7s cubic-bezier(.22,1,.36,1)}
+html.js-scroll:not(.quiet) .heading.in::after{transform:none}

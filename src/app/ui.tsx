@@ -7,7 +7,7 @@ import {Music,Showcase,Contact,Vault,Beyond} from './Sections'
 import {Cursor} from './Artwork'
 import {Footer} from './Footer'
 import SmoothScrollProvider from './SmoothScrollProvider'
-import Portrait from './Portrait'
+import {Topology,Lab,Capabilities,Polish} from './Signature'
 import CaseDrawer from './CaseDrawer'
 import ProjectTrain from './ProjectTrain'
 import Link from 'next/link'
@@ -21,7 +21,7 @@ function Social(){return <div className="social">{socials.map(([name,url])=>{con
 function Degrees(){
  return <div className="degrees">{p.degrees.map(d=><article key={d.school}>
   <h4>{d.title}</h4><p>{d.school}</p><p>{d.focus}</p>
- </article>)}<article className="trajectory"><small>Engineering trajectory</small><h4>{p.goal}</h4><p>Creator of <Link href="/projects/bahi-atlas">Bahi Atlas</Link> · Builder of <Link href="/projects/revlyth">Revlyth</Link> · <a href={p.youtube} target="_blank" rel="noopener noreferrer">My YouTube channel</a> · Selected IT Team Member for Kalrav 2027 (DDUC)</p></article></div>
+ </article>)}<article className="trajectory"><small>Engineering trajectory</small><h4>{p.goal}</h4><p>Creator of <Link href="/projects/bahi-atlas">BahiAtlas</Link> · Builder of <Link href="/projects/revlyth">Revlyth</Link> · <a href={p.youtube} target="_blank" rel="noopener noreferrer">The Deep Archive</a> · Selected IT Team Member for Kalrav 2027 (DDUC)</p></article></div>
 }
 function Education(){return <><Degrees/><h4>Jermels Academy, Siliguri</h4><p>Blue House Prefect · Presented an AI-assisted game at the school exhibition.</p></>}
 export function Shell({children,portrait}:{children:React.ReactNode,portrait:boolean}){
@@ -86,9 +86,9 @@ export function Home(){
  const [index,setIndex]=useState(false)
  useEffect(()=>{try{setIndex(localStorage.getItem('workView')==='Index')}catch{}},[])
  
- return <main id="content"><Signal/>
+ return <main id="content"><Signal/><Polish/>
  <div className="hero" id="hero" data-stop>
- <Portrait/>
+ <Topology/>
  <div className="copy">
  <div className="signals">
    <div>{[0,1,2,3].map(i=><span key={i} aria-hidden={i>0}>{p.telemetry}</span>)}</div>
@@ -112,9 +112,11 @@ export function Home(){
  <p>Filmmaking workshops and poster making gave me another way to tell stories. At our school exhibition, I presented an AI-assisted game.</p></div>
  <Link href="/projects/revlyth">Revlyth · AI repo intel ↗</Link><Link href="/projects/bahi-atlas">Bahi Atlas · Ledger ↗</Link>
  <a href={p.youtube} target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div></div>
+ <Capabilities/>
  <Music/></section>
  <section id="work" data-stop><Heading n="02 — Work" title="Selected work"/>
  <div className="switchView" role="group" aria-label="Project view">{['Showcase','Index'].map(v=><button key={v} aria-pressed={index===(v==='Index')} onClick={()=>{setIndex(v==='Index');try{localStorage.setItem('workView',v)}catch{}}}>{v}</button>)}</div>
+ <Lab/>
  {!index&&<ProjectTrain/>}
  <Filter items={[...filters]} value={f} change={filter}/>
  <div className="results" key={f+String(index)}>

@@ -37,21 +37,21 @@ export const projects:Project[]=[
     year: "2026",
     category: "AI & ML",
     field: "AI & Developer Tools",
-    summary: "An AI-powered GitHub repository intelligence platform. Explore commit history and interactive file maps, then follow each source citation to the exact revision it references.",
+    summary: "An AI-powered GitHub repository intelligence platform. Explore commit history and interactive file maps, then follow each source citation to the exact revision it references. Pitched live at Pitchverse 2026 (Team NYIVERSE, IIT Guwahati).",
     problem: "A list of commits tells you which files changed. It takes more digging to see what those changes mean for a project.",
     solution: "Revlyth, formerly DevLens AI, pairs AI explanations with repository structure, maintenance signals and branch or commit comparisons in a monochrome workspace.",
     architecture: [
-      "GitHub repository and comparison data",
+      "GitHub REST API repository and comparison data",
+      "Gemini explanations served through Cloudflare Workers",
       "FastAPI analysis and retrieval with PostgreSQL and pgvector",
       "Next.js interface for exploring findings and changes"
     ],
     tags: [
-      "Next.js 16",
-      "React 19",
+      "Next.js",
       "TypeScript",
-      "FastAPI",
-      "PostgreSQL",
-      "pgvector"
+      "GitHub REST API",
+      "Cloudflare Workers",
+      "Gemini"
     ],
     url: "https://github.com/deepgotnochill-cmd/Revlyth",
     live: "https://deepgotnochill-cmd.github.io/Revlyth/",
