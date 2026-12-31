@@ -1,5 +1,5 @@
 /* Alternating paper and ink chapters */
-#about,#now,#contact{--bg:#F4FBFC;--surface:#EAF3F4;--ink:#003135;--secondary:#024950;--ice:#024950;--line:rgba(0,49,53,.13);--glass:#0031350a;background:var(--bg);color:var(--ink);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);padding-block:clamp(4rem,9vw,8rem)}
+#about,#now,#contact{--bg:#09111F;--surface:#0C1628;--ink:#EEF3FA;--secondary:#9BB0CB;--ice:#9BB0CB;--line:rgba(168,200,240,.12);background:var(--bg);color:var(--ink);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);padding-block:clamp(4rem,9vw,8rem)}
 :is(#about,#now,#contact) :is(h2,h3,h4,p,b,small,em,a:not(.btn)){color:inherit}
 #journey,#work,#beyond{padding-block:clamp(4rem,9vw,8rem)}
 
@@ -10,10 +10,10 @@ main section p{max-width:65ch;text-wrap:pretty}
 .heading{position:relative;padding-bottom:1.5rem}
 .heading::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line);transform-origin:left}
 small,time{font-variant-numeric:tabular-nums}
-:focus-visible{outline-color:#0FA4AF}
+:focus-visible{outline-color:#8CC0EC}
 
 /* Scroll motion: CSS only, off for reduced motion */
-body::after{content:"";position:fixed;inset:0 0 auto;height:2px;z-index:50;background:linear-gradient(90deg,#0FA4AF,#964734);transform:scaleX(0);transform-origin:left;pointer-events:none}
+body::after{content:"";position:fixed;inset:0 0 auto;height:2px;z-index:50;background:linear-gradient(90deg,#8CC0EC,#3A6D9C);transform:scaleX(0);transform-origin:left;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
  html:not(.quiet) body::after{animation:progress linear both;animation-timeline:scroll(root)}
  html:not(.quiet) .heading::after{animation:progress linear both;animation-timeline:view();animation-range:entry 0% cover 30%}

@@ -16,8 +16,8 @@ function Valley(){
    </linearGradient>
    <path id="pine" d="M0 0l-7 18h4l-9 16h6l-11 18h15v9h4v-9h15L6 34h6L3 18h4Z"/>
    <g id="mast">
-    <path d="M0 0v233M6 0v233M-38 18H55M6 50l43-32M0 50l-32-32" stroke="#102f34" strokeWidth="3"/>
-    <path d="M-26 18v12M43 18v12" stroke="#102f34" strokeWidth="6"/>
+    <path d="M0 0v233M6 0v233M-38 18H55M6 50l43-32M0 50l-32-32" stroke="#101E36" strokeWidth="3"/>
+    <path d="M-26 18v12M43 18v12" stroke="#101E36" strokeWidth="6"/>
    </g>
   </defs>
   <path fill="url(#dusk)" d="M0 0h1440v410H0z"/>
@@ -29,13 +29,13 @@ function Valley(){
   <path fill="#849c98" d="M0 175L230 88l110 79 180-71 81 43 58-21 119 62 96-28 105-62 110 65 193-91 158 81v265H0Z"/>
   <path fill="#527d7e" d="M0 80l233 92 73-41 98 12 166 67 104-53 53 31 90 8 172-69 55 23 142-85 254 108v240H0Z"/>
   <path fill="#245960" d="M0 160L145 75l73 39 50-4 221 103 91-23 146 53 166-58 44 6 142-81 48 15 134-48 180 31v306H0Z"/>
-  <g fill="#123f44">{Array.from({length:100},(_,i)=>{
+  <g fill="#101E36">{Array.from({length:100},(_,i)=>{
    const h=25+(i*47%64)
    return <use key={i} href="#pine" transform={'translate('+i*15+' '+(261-h-Math.abs(48-i)*1.6)+') scale('+h/50+')'}/>
   })}</g>
-  <path fill="#123f44" d="M0 189L720 263l720-74v230H0Z"/>
+  <path fill="#101E36" d="M0 189L720 263l720-74v230H0Z"/>
   <path d="M633 81q7-2 12 4 2-7 10-9m-62 21q5-1 9 3 2-5 8-6m71 5q6 0 10 4 4-6 9-6" fill="none" stroke="#143b40" strokeLinecap="round"/>
-  <g fill="none" stroke="#102f34">
+  <g fill="none" stroke="#101E36">
    {[110,510,910,1310].map(x=><g key={x} transform={'translate('+x+' 124)'}>
     <use href="#mast"/><path d="M-26 30q200 53 400 0M43 30q200 30 400 0"/>
    </g>)}

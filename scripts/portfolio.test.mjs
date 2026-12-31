@@ -28,5 +28,5 @@ test('home controls, accessible name and original palette',()=>{
  for(const id of ['work','about','journey','now','contact','beyond'])assert.ok(html.includes('id="'+id+'"'))
  for(const label of ['Project view','Showcase','Index','Deep Datta Chaudhury','metro ride'])assert.ok(html.includes(label))
  const css=readFileSync('src/app/globals.css','utf8')
- for(const token of ['bg:#003135','surface:#024950','rust:#964734','cyan:#0FA4AF','ice:#AFDDE5','ink:#F4FBFC'])assert.ok(css.includes('--'+token))
+ for(const token of ['bg:#060B14','surface:#0C1628','accent:#4D84B5','accent-hi:#8CC0EC','muted:#9BB0CB','ink:#EEF3FA'])assert.ok(css.includes('--'+token))
 })

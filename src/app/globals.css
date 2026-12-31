@@ -1,15 +1,15 @@
 @import "tailwindcss" source("../");
 @config "../../tailwind.config.ts";
-:root{--bg:#003135;--surface:#024950;--rust:#964734;--cyan:#0FA4AF;--ice:#AFDDE5;--ink:#F4FBFC;--secondary:var(--ink);--glass:#AFDDE50a;--line:rgba(175,221,229,.14);--hover:rgba(15,164,175,.50);--serif:var(--instrument,var(--sans)),var(--sans);color-scheme:dark;scroll-padding-top:100px}
+:root{--surface-2:#101E36;--accent:#4D84B5;--accent-hi:#8CC0EC;--muted:#9BB0CB;--meta:#778DA9;--line-hi:rgba(140,192,236,.34);--sheen:linear-gradient(145deg,rgba(168,205,255,.13),rgba(168,205,255,.03) 38%,transparent 72%);--edge-gloss:inset 0 1px 0 rgba(215,232,255,.15),inset 0 -1px 0 rgba(2,6,14,.65);--card-shadow:0 24px 60px -24px rgba(0,0,0,.72),0 8px 20px -12px rgba(4,12,28,.6);--bg:#060B14;--surface:#0C1628;--rust:#3A6D9C;--cyan:#8CC0EC;--ice:#9BB0CB;--ink:#EEF3FA;--secondary:var(--ink);--glass:#9BB0CB0a;--line:rgba(168,200,240,.14);--hover:rgba(140,192,236,.50);--serif:var(--instrument,var(--sans)),var(--sans);color-scheme:dark;scroll-padding-top:100px}
 html,body{overflow-x:clip}
 html[data-intro]{overflow-y:hidden}
 .deep-intro,.deep-cut{position:fixed;inset:0;z-index:9999;pointer-events:auto}
 .deep-intro{touch-action:none;isolation:isolate}
-.deep-cut{display:grid;place-items:center;background:radial-gradient(ellipse,#024950,#003135 72%);color:#AFDDE5;font:400 clamp(5rem,20vw,15rem)/1 var(--anton),sans-serif}
-.deep-cut>div:first-child{display:flex;letter-spacing:-.035em;text-shadow:1px 2px #964734}
+.deep-cut{display:grid;place-items:center;background:radial-gradient(ellipse,#0C1628,#060B14 72%);color:#9BB0CB;font:400 clamp(5rem,20vw,15rem)/1 var(--anton),sans-serif}
+.deep-cut>div:first-child{display:flex;letter-spacing:-.035em;text-shadow:1px 2px #3A6D9C}
 .deep-cut>div:last-child{position:absolute;letter-spacing:.18em;font-family:var(--jet),var(--mono),monospace;top:calc(50% + clamp(3.25rem,13vw,9.75rem));font-size:10px}
 .deep-line{position:absolute;z-index:10000;top:64%;left:0;width:hypot(100vw,28dvh);transform-origin:0 0;transform:rotate(atan2(-28dvh,100vw));opacity:0}
-.deep-line>div{height:2px;background:#AFDDE5;transform-origin:left;box-shadow:0 2px #964734,0 0 8px 2px #964734,0 0 25px #964734}
+.deep-line>div{height:2px;background:#9BB0CB;transform-origin:left;box-shadow:0 2px #3A6D9C,0 0 8px 2px #3A6D9C,0 0 25px #3A6D9C}
 @media(prefers-reduced-motion:no-preference){.deep-line{opacity:1}.deep-line>div{opacity:0}}
 html.lenis,html.lenis body{height:auto}
 html.lenis-stopped{overflow:clip}
@@ -23,7 +23,7 @@ button:hover,a:hover{color:var(--ice)}
 svg{width:18px;height:18px;stroke-width:1.6;flex:none}
 header{position:fixed;left:50%;top:28px;transform:translateX(-50%);justify-content:space-between;z-index:10;pointer-events:none}
 header>*{pointer-events:auto}
-nav,.key,.case{background:rgba(2,73,80,.85);backdrop-filter:blur(20px);border-radius:40px;border:1px solid var(--line)}
+nav,.key,.case{background:rgba(12,22,40,.85);backdrop-filter:blur(20px);border-radius:40px;border:1px solid var(--line)}
 nav{padding:5px;position:absolute;left:50%;transform:translateX(-50%);gap:1px;font-size:14px}
 nav a{position:relative;padding:9px 20px;isolation:isolate}
 nav a span{position:absolute;inset:0;background:var(--rust);border-radius:35px;z-index:-1}
@@ -62,7 +62,7 @@ small,.baseline a,.intro,.tags,.ticker{font:400 11px/1.6 var(--mono);font-varian
 .banner{font-size:clamp(3rem,11vw,170px);overflow:hidden;text-transform:uppercase;padding:18px 0}
 .banner div{transform-origin:left}
 .flag{margin:60px 0}
-.flag .card{background:linear-gradient(118deg,var(--surface) 54%,#02495066 54%)}
+.flag .card{background:linear-gradient(118deg,var(--surface) 54%,#0C162866 54%)}
 .flag .card a{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5%}
 .tags{display:flex;gap:6px;flex-wrap:wrap;font-size:10px}
 .tags span{padding:5px 9px;border:1px solid var(--hover);border-radius:6px}
@@ -171,15 +171,15 @@ output{position:fixed;bottom:30px;background:#fff;color:#111;padding:12px 25px;b
 
 /* antarip-ui-polish */
 .spotPanel {
-  background: rgba(2, 73, 80, 0.34) !important;
-  border: 1px solid rgba(15, 164, 175, 0.16) !important;
+  background: rgba(12,22,40, 0.34) !important;
+  border: 1px solid rgba(140,192,236, 0.16) !important;
   border-radius: 1.15rem !important;
   backdrop-filter: blur(12px);
   transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .spotPanel:hover {
-  border-color: rgba(15, 164, 175, 0.45) !important;
+  border-color: rgba(140,192,236, 0.45) !important;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
 
@@ -209,8 +209,8 @@ output{position:fixed;bottom:30px;background:#fff;color:#111;padding:12px 25px;b
 .inkPointer i{width:46px;height:46px;margin:-23px;opacity:.88;transition:opacity .16s}
 .inkPointer b{width:7px;height:7px;margin:-3.5px}
 .inkPointer.soft i{opacity:.07}
-.inkPointer span{background:var(--ice);color:#003135;border-radius:7px;padding:9px 13px;font:600 10px/1.2 var(--mono,monospace);text-transform:uppercase;letter-spacing:.05em;box-shadow:0 6px 18px #00191b55}
-.inkPointer span:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#964734;margin-right:8px}
+.inkPointer span{background:var(--ice);color:#060B14;border-radius:7px;padding:9px 13px;font:600 10px/1.2 var(--mono,monospace);text-transform:uppercase;letter-spacing:.05em;box-shadow:0 6px 18px #00191b55}
+.inkPointer span:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#3A6D9C;margin-right:8px}
 @media (pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference){
  html.trackingPointer,html.trackingPointer *{cursor:none!important}
  html.trackingPointer :is(input,textarea,select,iframe,dialog,dialog *,[contenteditable=true]){cursor:auto!important}
@@ -219,7 +219,7 @@ output{position:fixed;bottom:30px;background:#fff;color:#111;padding:12px 25px;b
  .nameLine .cipher:hover{color:transparent}
  .nameLine .cipher:hover:after{content:attr(data-symbol);position:absolute;inset:0;color:var(--ice);text-align:center;pointer-events:none;animation:decode .48s steps(1) infinite}
  .musicBand .animate-song-marquee:has(button:hover){animation-play-state:paused}
- .musicBand .animate-song-marquee button:hover{scale:1.075;outline:4px solid #F4FBFC;z-index:2}
+ .musicBand .animate-song-marquee button:hover{scale:1.075;outline:4px solid #EEF3FA;z-index:2}
  .musicBand .animate-song-marquee button{transition:scale .24s ease-out}
  .musicBand .animate-song-marquee button:hover img{filter:invert(1)}
 }
@@ -248,8 +248,8 @@ body {
 }
 
 ::selection {
-  background-color: #964734;
-  color: #F4FBFC;
+  background-color: #3A6D9C;
+  color: #EEF3FA;
 }
 
 html.lenis,
@@ -270,15 +270,15 @@ html.lenis body {
 }
 
 .glass-pill {
-  background: rgba(2, 73, 80, 0.56);
+  background: rgba(12,22,40, 0.56);
   -webkit-backdrop-filter: blur(14px) saturate(135%);
   backdrop-filter: blur(14px) saturate(135%);
-  border: 1px solid rgba(175, 221, 229, 0.16);
+  border: 1px solid rgba(168,200,240, 0.16);
   transform: translateZ(0);
 }
 
 :is(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid #964734;
+  outline: 2px solid #3A6D9C;
   outline-offset: 2px;
 }
 
@@ -299,15 +299,15 @@ html.lenis body {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #003135;
+  background: #060B14;
 }
 ::-webkit-scrollbar-thumb {
-  background: #024950;
+  background: #0C1628;
   border-radius: 9999px;
-  border: 2px solid #003135;
+  border: 2px solid #060B14;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #964734;
+  background: #3A6D9C;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -357,13 +357,13 @@ html.lenis body {
 
 /* Accessible cyan-teal focus ring */
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid #964734;
+  outline: 2px solid #3A6D9C;
   outline-offset: 2px;
 }
 
 /* Damped editorial lift on interactive cards */
 .spotPanel {
-  border-color: rgba(175, 221, 229, 0.14);
+  border-color: rgba(168,200,240, 0.14);
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
               background-color 0.38s cubic-bezier(0.22, 1, 0.36, 1);
@@ -372,7 +372,7 @@ html.lenis body {
 
 .spotPanel:hover {
   transform: translateY(-3px);
-  border-color: rgba(175, 221, 229, 0.3);
+  border-color: rgba(168,200,240, 0.3);
 }
 
 /* Smooth GPU-only anchor/card settle */
@@ -539,7 +539,7 @@ h2:hover {
 .inquiry button[type='submit'] {
   border-radius: 12px;
   background: var(--matte-accent);
-  color: #003135;
+  color: #060B14;
   font-weight: 700;
   letter-spacing: 0.04em;
   border: 1px solid rgba(200, 214, 229, 0.22);
@@ -578,14 +578,14 @@ h2:hover {
 }
 /* antarip-unified-matte-system */
 :root {
-  --bg: #003135;
-  --surface: #024950;
-  --surface-hover: #024950;
-  --accent: #964734;
+  --bg: #060B14;
+  --surface: #0C1628;
+  --surface-hover: #0C1628;
+  --accent: #3A6D9C;
   --accent-hover: #7f97b9;
-  --ice: #AFDDE5;
-  --ink: #F4FBFC;
-  --muted: #AFDDE5;
+  --ice: #9BB0CB;
+  --ink: #EEF3FA;
+  --muted: #9BB0CB;
   --label: #6e6e7a;
   --hairline: rgba(255, 255, 255, 0.07);
   --hairline-hover: rgba(110, 133, 166, 0.36);
@@ -603,7 +603,7 @@ body {
 
 ::selection {
   background-color: var(--accent);
-  color: #003135;
+  color: #060B14;
 }
 
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
@@ -722,7 +722,7 @@ h2:hover {
 #contact textarea,
 .inquiry input,
 .inquiry textarea {
-  background-color: #003135 !important;
+  background-color: #060B14 !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-radius: 12px;
   color: var(--ink) !important;
@@ -754,7 +754,7 @@ h2:hover {
 .inquiry button[type='submit'] {
   border-radius: 12px;
   background-color: var(--accent) !important;
-  color: #F4FBFC !important;
+  color: #EEF3FA !important;
   font-weight: 600;
   letter-spacing: 0.05em;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;

@@ -2,7 +2,7 @@
 import {useEffect,useRef} from 'react'
 import {useReducedMotion} from 'framer-motion'
 
-const ice='#AFDDE5',cyan='#964734',dark='#003135',mid='#024950',rust='#964734'
+const ice='#9BB0CB',cyan='#3A6D9C',dark='#060B14',mid='#0C1628',rust='#3A6D9C'
 const {sin,cos,exp,PI}=Math
 type C=CanvasRenderingContext2D
 function layer(paint:(c:C)=>void){
@@ -25,7 +25,7 @@ function sky(c:C){
  c.globalAlpha=1
  c.translate(709,235)
  for(const r of [132,141,196]){
-  c.strokeStyle='rgba(175,221,229,.3)';c.lineWidth=.8;c.beginPath();c.arc(0,0,r,0,2*PI);c.stroke()
+  c.strokeStyle='rgba(168,200,240,.3)';c.lineWidth=.8;c.beginPath();c.arc(0,0,r,0,2*PI);c.stroke()
  }
  for(let i=0;i<120;i++){
   line(c,0,-196,0,i%5?-199:-204,cyan,.75);c.rotate(PI/60)

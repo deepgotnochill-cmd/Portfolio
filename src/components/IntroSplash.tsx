@@ -139,6 +139,7 @@ export default function IntroSplash() {
   useEffect(() => {
     if (!visible) return
     hasPlayedIntro = true
+    try { if (sessionStorage.getItem('intro')) { setVisible(false); return }; sessionStorage.setItem('intro', '1') } catch {}
 
     const prevHtmlOverflow = document.documentElement.style.overflow
     const prevBodyOverflow = document.body.style.overflow
@@ -150,12 +151,10 @@ export default function IntroSplash() {
 
     const doneTimer = window.setTimeout(
       () => setVisible(false),
-      reduced ? 400 : 3400
+      reduced ? 200 : 650
     )
 
-    if (reduced) {
-      window.setTimeout(() => setPhase('exit'), 50)
-    }
+    const exitTimer = window.setTimeout(() => setPhase('exit'), reduced ? 0 : 280)
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
@@ -166,6 +165,7 @@ export default function IntroSplash() {
 
     return () => {
       window.clearTimeout(doneTimer)
+      window.clearTimeout(exitTimer)
       window.removeEventListener('keydown', onKeyDown)
       document.documentElement.style.overflow = prevHtmlOverflow
       document.body.style.overflow = prevBodyOverflow

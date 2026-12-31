@@ -7,7 +7,8 @@ import {Music,Showcase,Contact,Vault,Beyond} from './Sections'
 import {Cursor} from './Artwork'
 import {Footer} from './Footer'
 import SmoothScrollProvider from './SmoothScrollProvider'
-import {Topology,Lab,Capabilities,Polish} from './Signature'
+import Portrait from './Portrait'
+import {Lab,Capabilities,Polish} from './Signature'
 import CaseDrawer from './CaseDrawer'
 import ProjectTrain from './ProjectTrain'
 import Link from 'next/link'
@@ -88,7 +89,7 @@ export function Home(){
  
  return <main id="content"><Signal/><Polish/>
  <div className="hero" id="hero" data-stop>
- <Topology/>
+ <Portrait/>
  <div className="copy">
  <div className="signals">
    <div>{[0,1,2,3].map(i=><span key={i} aria-hidden={i>0}>{p.telemetry}</span>)}</div>
