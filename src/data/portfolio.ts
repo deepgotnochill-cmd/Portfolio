@@ -1,7 +1,7 @@
 export const profile = {
  degrees:[
-   {title:'B.Sc. (Hons.) in Electronics',focus:'Semiconductor physics, embedded systems and hardware-software co-design.',school:'Deen Dayal Upadhyaya College, University of Delhi'},
-   {title:'B.S. in Data Science & AI',focus:'Machine learning, statistical modeling and Python/C++ systems.',school:'IIT Guwahati'}
+   {title:'B.Sc. (Hons.) in Electronics',focus:'Semiconductor physics and hardware-software co-design.',school:'Deen Dayal Upadhyaya College, University of Delhi'},
+   {title:'B.Sc. (Hons.) in Data Science & AI',focus:'Machine learning, statistical modeling and Python/C++ systems.',school:'IIT Guwahati'}
  ],
  telemetry:'SILIGURI → NEW DELHI · ELECTRONICS & AI',
  focus:[
@@ -24,7 +24,7 @@ export const skills={
  "Design & tools":"Figma-style UI, Canva, SVG, Unity, Git, GitHub, PowerShell, GitHub Pages, Cloudflare Workers"
 }
 export type Entry={title:string,summary:string,tags:string[],url?:string,image?:string,year?:string}
-export const filters=['AI & ML','Full-Stack','Embedded & IoT','AI & Computer Vision','Robotics','Games & CV','Coursework'] as const
+export const filters=['AI & ML','Full-Stack','IoT & Hardware','AI & Computer Vision','Robotics','Games & CV','Coursework'] as const
 export type Project=Entry & {id?:string,subtitle?:string,repoUrl?:string,liveUrl?:string,slug:string,category:typeof filters[number],field:string,problem:string,solution:string,architecture:string[],live?:string,stars?:number}
 export type Video=Entry & {videoId:string,duration:string}
 
@@ -89,8 +89,8 @@ export const projects:Project[]=[
     title: "AquaNova",
     url: "https://github.com/deepgotnochill-cmd/32BASED-Water-Leak-Detection-System",
     year: "2026",
-    category: "Embedded & IoT",
-    field: "Embedded & IoT",
+    category: "IoT & Hardware",
+    field: "IoT & Hardware",
     summary: "Smart ESP32-based water pipeline leak detection and localization system featuring real-time flow/pressure anomaly logic and an interactive 3D pipeline simulation dashboard.",
     problem: "A change in water flow at one point gives little information about where a leak might be.",
     solution: "Compare readings across ESP32 nodes to narrow the search to a section of pipe and highlight it on a 3D simulation dashboard.",
@@ -241,13 +241,7 @@ export const projects:Project[]=[
 ]
 
 
-export const topics=['AI & GenAI','Cloud & Low-Code','Core CS & Finance'] as const
-type Topic=typeof topics[number]
-export type Credential=Entry & {topic?:Topic,credential?:string}
-const [ai,cloud,core]=topics
-const academy='https://academy.openai.com/public/certificate/'
-export const certificates:Credential[]=[]
-export const coursework:Credential[]=[
+export const coursework:Entry[]=[
  {title:'Leadership Development',summary:'Oxford Saïd · Audit track',tags:['Leadership']},
  {title:'C++ DSA',summary:'PW · Coursework',tags:['C++','DSA']}
 ]

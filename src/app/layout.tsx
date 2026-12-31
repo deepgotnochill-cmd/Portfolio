@@ -8,6 +8,7 @@ import './editorial.css'
 import './project-train.css'
 import './case.css'
 import './signal.css'
+import './chapters.css'
 import local from 'next/font/local'
 import type {Metadata} from 'next'
 import {existsSync} from 'node:fs'
@@ -20,7 +21,7 @@ const mono=local({src:'../../node_modules/next/dist/next-devtools/server/font/ge
 
 const siteName='Deep Datta Chaudhury Portfolio'
 const title='Deep Datta Chaudhury Portfolio | IIT Guwahati & DDUC, University of Delhi'
-const seoDescription='Portfolio of Deep Datta Chaudhury — B.S. Data Science & AI at IIT Guwahati (IITG) and B.Sc. (Hons.) Electronics at Deen Dayal Upadhyaya College (DDUC), University of Delhi. AI, Full-Stack & Robotics projects.'
+const seoDescription='Portfolio of Deep Datta Chaudhury — B.Sc. (Hons.) Data Science & AI at IIT Guwahati (IITG) and B.Sc. (Hons.) Electronics at Deen Dayal Upadhyaya College (DDUC), University of Delhi. AI, Full-Stack & Robotics projects.'
 
 export const metadata:Metadata={
  metadataBase:new URL(base),

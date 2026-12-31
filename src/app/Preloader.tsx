@@ -51,7 +51,7 @@ export default function Preloader() {
             position: 'fixed',
             inset: 0,
             zIndex: 9999,
-            backgroundColor: '#0e0e11',
+            backgroundColor: '#003135',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -89,7 +89,7 @@ export default function Preloader() {
                 display: 'flex',
                 alignItems: 'baseline',
                 gap: '0.14em',
-                color: '#f2f2f5',
+                color: '#F4FBFC',
                 fontWeight: 800,
                 fontSize: 'clamp(2.8rem, 9.5vw, 5.4rem)',
                 letterSpacing: '-0.045em',
@@ -103,7 +103,7 @@ export default function Preloader() {
                   width: '0.16em',
                   height: '0.16em',
                   borderRadius: '999px',
-                  backgroundColor: '#6e85a6',
+                  backgroundColor: '#964734',
                   display: 'inline-block',
                   transform: 'translateY(-0.08em)',
                 }}
@@ -129,7 +129,7 @@ export default function Preloader() {
               style={{
                 width: '100%',
                 height: '100%',
-                background: 'linear-gradient(90deg, #4b5d78, #6e85a6, #d5dfe9)',
+                background: 'linear-gradient(90deg, #4b5d78, #964734, #AFDDE5)',
                 willChange: 'transform',
               }}
             />
@@ -146,7 +146,7 @@ export default function Preloader() {
               fontSize: '0.7rem',
               letterSpacing: '0.24em',
               textTransform: 'uppercase',
-              color: '#9b9ba8',
+              color: '#AFDDE5',
             }}
           >
             Electronics · Data Science &amp; AI

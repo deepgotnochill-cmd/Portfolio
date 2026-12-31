@@ -1,15 +1,15 @@
 @import "tailwindcss" source("../");
 @config "../../tailwind.config.ts";
-:root{--bg:#0e0e11;--surface:#151519;--rust:#6e85a6;--cyan:#6e85a6;--ice:#d5dfe9;--ink:#f2f2f5;--secondary:var(--ink);--glass:#d5dfe90a;--line:rgba(175,221,229,.14);--hover:rgba(15,164,175,.50);--serif:var(--instrument,var(--sans)),var(--sans);color-scheme:dark;scroll-padding-top:100px}
+:root{--bg:#003135;--surface:#024950;--rust:#964734;--cyan:#0FA4AF;--ice:#AFDDE5;--ink:#F4FBFC;--secondary:var(--ink);--glass:#AFDDE50a;--line:rgba(175,221,229,.14);--hover:rgba(15,164,175,.50);--serif:var(--instrument,var(--sans)),var(--sans);color-scheme:dark;scroll-padding-top:100px}
 html,body{overflow-x:clip}
 html[data-intro]{overflow-y:hidden}
 .deep-intro,.deep-cut{position:fixed;inset:0;z-index:9999;pointer-events:auto}
 .deep-intro{touch-action:none;isolation:isolate}
-.deep-cut{display:grid;place-items:center;background:radial-gradient(ellipse,#151519,#0e0e11 72%);color:#d5dfe9;font:400 clamp(5rem,20vw,15rem)/1 var(--anton),sans-serif}
-.deep-cut>div:first-child{display:flex;letter-spacing:-.035em;text-shadow:1px 2px #6e85a6}
+.deep-cut{display:grid;place-items:center;background:radial-gradient(ellipse,#024950,#003135 72%);color:#AFDDE5;font:400 clamp(5rem,20vw,15rem)/1 var(--anton),sans-serif}
+.deep-cut>div:first-child{display:flex;letter-spacing:-.035em;text-shadow:1px 2px #964734}
 .deep-cut>div:last-child{position:absolute;letter-spacing:.18em;font-family:var(--jet),var(--mono),monospace;top:calc(50% + clamp(3.25rem,13vw,9.75rem));font-size:10px}
 .deep-line{position:absolute;z-index:10000;top:64%;left:0;width:hypot(100vw,28dvh);transform-origin:0 0;transform:rotate(atan2(-28dvh,100vw));opacity:0}
-.deep-line>div{height:2px;background:#d5dfe9;transform-origin:left;box-shadow:0 2px #6e85a6,0 0 8px 2px #6e85a6,0 0 25px #6e85a6}
+.deep-line>div{height:2px;background:#AFDDE5;transform-origin:left;box-shadow:0 2px #964734,0 0 8px 2px #964734,0 0 25px #964734}
 @media(prefers-reduced-motion:no-preference){.deep-line{opacity:1}.deep-line>div{opacity:0}}
 html.lenis,html.lenis body{height:auto}
 html.lenis-stopped{overflow:clip}
@@ -62,7 +62,7 @@ small,.baseline a,.intro,.tags,.ticker{font:400 11px/1.6 var(--mono);font-varian
 .banner{font-size:clamp(3rem,11vw,170px);overflow:hidden;text-transform:uppercase;padding:18px 0}
 .banner div{transform-origin:left}
 .flag{margin:60px 0}
-.flag .card{background:linear-gradient(118deg,var(--surface) 54%,#15151966 54%)}
+.flag .card{background:linear-gradient(118deg,var(--surface) 54%,#02495066 54%)}
 .flag .card a{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5%}
 .tags{display:flex;gap:6px;flex-wrap:wrap;font-size:10px}
 .tags span{padding:5px 9px;border:1px solid var(--hover);border-radius:6px}
@@ -209,8 +209,8 @@ output{position:fixed;bottom:30px;background:#fff;color:#111;padding:12px 25px;b
 .inkPointer i{width:46px;height:46px;margin:-23px;opacity:.88;transition:opacity .16s}
 .inkPointer b{width:7px;height:7px;margin:-3.5px}
 .inkPointer.soft i{opacity:.07}
-.inkPointer span{background:var(--ice);color:#0e0e11;border-radius:7px;padding:9px 13px;font:600 10px/1.2 var(--mono,monospace);text-transform:uppercase;letter-spacing:.05em;box-shadow:0 6px 18px #00191b55}
-.inkPointer span:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#6e85a6;margin-right:8px}
+.inkPointer span{background:var(--ice);color:#003135;border-radius:7px;padding:9px 13px;font:600 10px/1.2 var(--mono,monospace);text-transform:uppercase;letter-spacing:.05em;box-shadow:0 6px 18px #00191b55}
+.inkPointer span:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#964734;margin-right:8px}
 @media (pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference){
  html.trackingPointer,html.trackingPointer *{cursor:none!important}
  html.trackingPointer :is(input,textarea,select,iframe,dialog,dialog *,[contenteditable=true]){cursor:auto!important}
@@ -219,7 +219,7 @@ output{position:fixed;bottom:30px;background:#fff;color:#111;padding:12px 25px;b
  .nameLine .cipher:hover{color:transparent}
  .nameLine .cipher:hover:after{content:attr(data-symbol);position:absolute;inset:0;color:var(--ice);text-align:center;pointer-events:none;animation:decode .48s steps(1) infinite}
  .musicBand .animate-song-marquee:has(button:hover){animation-play-state:paused}
- .musicBand .animate-song-marquee button:hover{scale:1.075;outline:4px solid #f2f2f5;z-index:2}
+ .musicBand .animate-song-marquee button:hover{scale:1.075;outline:4px solid #F4FBFC;z-index:2}
  .musicBand .animate-song-marquee button{transition:scale .24s ease-out}
  .musicBand .animate-song-marquee button:hover img{filter:invert(1)}
 }
@@ -248,8 +248,8 @@ body {
 }
 
 ::selection {
-  background-color: #6e85a6;
-  color: #f2f2f5;
+  background-color: #964734;
+  color: #F4FBFC;
 }
 
 html.lenis,
@@ -278,7 +278,7 @@ html.lenis body {
 }
 
 :is(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid #6e85a6;
+  outline: 2px solid #964734;
   outline-offset: 2px;
 }
 
@@ -299,15 +299,15 @@ html.lenis body {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0e0e11;
+  background: #003135;
 }
 ::-webkit-scrollbar-thumb {
-  background: #151519;
+  background: #024950;
   border-radius: 9999px;
-  border: 2px solid #0e0e11;
+  border: 2px solid #003135;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #6e85a6;
+  background: #964734;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -357,7 +357,7 @@ html.lenis body {
 
 /* Accessible cyan-teal focus ring */
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid #6e85a6;
+  outline: 2px solid #964734;
   outline-offset: 2px;
 }
 
@@ -539,7 +539,7 @@ h2:hover {
 .inquiry button[type='submit'] {
   border-radius: 12px;
   background: var(--matte-accent);
-  color: #0e0e11;
+  color: #003135;
   font-weight: 700;
   letter-spacing: 0.04em;
   border: 1px solid rgba(200, 214, 229, 0.22);
@@ -578,14 +578,14 @@ h2:hover {
 }
 /* antarip-unified-matte-system */
 :root {
-  --bg: #0e0e11;
-  --surface: #151519;
-  --surface-hover: #1b1b21;
-  --accent: #6e85a6;
+  --bg: #003135;
+  --surface: #024950;
+  --surface-hover: #024950;
+  --accent: #964734;
   --accent-hover: #7f97b9;
-  --ice: #d5dfe9;
-  --ink: #f2f2f5;
-  --muted: #9b9ba8;
+  --ice: #AFDDE5;
+  --ink: #F4FBFC;
+  --muted: #AFDDE5;
   --label: #6e6e7a;
   --hairline: rgba(255, 255, 255, 0.07);
   --hairline-hover: rgba(110, 133, 166, 0.36);
@@ -603,7 +603,7 @@ body {
 
 ::selection {
   background-color: var(--accent);
-  color: #0e0e11;
+  color: #003135;
 }
 
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
@@ -722,7 +722,7 @@ h2:hover {
 #contact textarea,
 .inquiry input,
 .inquiry textarea {
-  background-color: #0e0e11 !important;
+  background-color: #003135 !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-radius: 12px;
   color: var(--ink) !important;
@@ -754,7 +754,7 @@ h2:hover {
 .inquiry button[type='submit'] {
   border-radius: 12px;
   background-color: var(--accent) !important;
-  color: #f2f2f5 !important;
+  color: #F4FBFC !important;
   font-weight: 600;
   letter-spacing: 0.05em;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;

@@ -92,7 +92,7 @@ Inspired by the traditional Indian bahi-khata, BahiAtlas combines modern financi
 
 An ESP32-based engineering project exploring pipeline monitoring, leak detection, localization and interactive 3D telemetry.
 
-`IoT` `Embedded Systems` `Sensor Networks` `3D Visualization`
+`IoT` `Sensor Networks` `3D Visualization`
 
 [Source Code](https://github.com/deepgotnochill-cmd/32BASED-Water-Leak-Detection-System) · [Live Dashboard](https://deepgotnochill-cmd.github.io/32BASED-Water-Leak-Detection-System/)
 
@@ -335,7 +335,6 @@ The portfolio brings these interests together into one evolving digital identity
 
 - [ ] Expanded engineering case studies.
 - [ ] Interactive technical knowledge graph.
-- [ ] Verified certification and achievement gallery.
 - [ ] Recruiter-focused portfolio experience.
 - [ ] Automated engineering development timeline.
 - [ ] Technical articles and development journals.

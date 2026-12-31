@@ -16,7 +16,7 @@ import {
   Trophy,
   Mail,
 } from 'lucide-react'
-import { profile as p, interests, type Project, certificates, topics } from '@/data/portfolio'
+import { profile as p, interests, type Project } from '@/data/portfolio'
 export { default as Music } from './Music'
 import { Ledger } from './Signal'
 import { Preview } from './Artwork'
@@ -227,7 +227,7 @@ export function Contact() {
           <a
             href={directGmail}
             {...ext}
-            className="inline-flex items-center gap-2 rounded-full border border-[#6e85a6]/35 bg-[#151519]/70 px-4 py-2.5 font-mono text-xs tracking-wider text-[#d5dfe9] transition hover:border-[#6e85a6] hover:text-white"
+            className="inline-flex items-center gap-2 rounded-full border border-[#964734]/35 bg-[#024950]/70 px-4 py-2.5 font-mono text-xs tracking-wider text-[#AFDDE5] transition hover:border-[#964734] hover:text-white"
           >
             <Mail size={14} />
             <span>OPEN IN GMAIL ↗</span>

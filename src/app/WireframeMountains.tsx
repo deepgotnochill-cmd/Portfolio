@@ -2,7 +2,7 @@
 import {useEffect,useRef} from 'react'
 import {useReducedMotion} from 'framer-motion'
 
-const ice='#d5dfe9',cyan='#6e85a6',dark='#0e0e11',mid='#151519',rust='#6e85a6'
+const ice='#AFDDE5',cyan='#964734',dark='#003135',mid='#024950',rust='#964734'
 const {sin,cos,exp,PI}=Math
 type C=CanvasRenderingContext2D
 function layer(paint:(c:C)=>void){

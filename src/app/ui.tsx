@@ -94,7 +94,7 @@ export function Home(){
    <div>{[0,1,2,3].map(i=><span key={i} aria-hidden={i>0}>{p.telemetry}</span>)}</div>
  </div>
  <Name/>
- <p className="heroStudy">B.Sc. (Hons.) Electronics · University of Delhi<br/>B.S. Data Science & AI · IIT Guwahati</p>
+ <p className="heroStudy">B.Sc. (Hons.) Electronics · University of Delhi<br/>B.Sc. (Hons.) Data Science & AI · IIT Guwahati</p>
  <div className="byline">I build software <em>that makes sense of signals.</em></div>
  <div className="introLinks"><a href="#work">Selected work <ArrowDown/></a><a href="#contact">Get in touch <ArrowUpRight/></a></div>
  </div>
@@ -104,7 +104,7 @@ export function Home(){
  <div className="aboutGrid"><div>
  <p>I’m <b>{p.name}</b>, {p.age} years old. I grew up in Siliguri and now live in {p.location}. I publish my work as <a href={p.github}>@{p.githubHandle}</a>.</p>
  <Degrees/>
- <p>I like problems that take me from a circuit to a line of code. With <Link href="/projects/aquanova">AquaNova</Link>, my team used flow and pressure readings to work out where a pipeline might be leaking. That’s the kind of problem I want to keep solving with machine learning and embedded systems.</p>
+ <p>I like problems that take me from a circuit to a line of code. With <Link href="/projects/aquanova">AquaNova</Link>, my team used flow and pressure readings to work out where a pipeline might be leaking. That’s the kind of problem I want to keep solving with machine learning and full-stack engineering.</p>
  <button className="btn white" onClick={()=>open('resume')}>View résumé ↗</button>
  </div><div className="highlights">
  <div className="school"><small>Siliguri · West Bengal</small><h3>Jermels Academy</h3>

@@ -1,0 +1,24 @@
+/* Alternating paper and ink chapters */
+#about,#now,#contact{--bg:#F4FBFC;--surface:#EAF3F4;--ink:#003135;--secondary:#024950;--ice:#024950;--line:rgba(0,49,53,.13);--glass:#0031350a;background:var(--bg);color:var(--ink);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);padding-block:clamp(4rem,9vw,8rem)}
+:is(#about,#now,#contact) :is(h2,h3,h4,p,b,small,em,a:not(.btn)){color:inherit}
+#journey,#work,#beyond{padding-block:clamp(4rem,9vw,8rem)}
+
+/* Editorial headlines with a hairline that draws in */
+main h2,main h3,.invitation{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+main h2{font-size:clamp(2.75rem,6vw,5.5rem);line-height:1}
+main section p{max-width:65ch;text-wrap:pretty}
+.heading{position:relative;padding-bottom:1.5rem}
+.heading::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line);transform-origin:left}
+small,time{font-variant-numeric:tabular-nums}
+:focus-visible{outline-color:#0FA4AF}
+
+/* Scroll motion: CSS only, off for reduced motion */
+body::after{content:"";position:fixed;inset:0 0 auto;height:2px;z-index:50;background:linear-gradient(90deg,#0FA4AF,#964734);transform:scaleX(0);transform-origin:left;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+ html:not(.quiet) body::after{animation:progress linear both;animation-timeline:scroll(root)}
+ html:not(.quiet) .heading::after{animation:progress linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+}}
+@keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* Cards and fields on paper */
+#about .degrees article,#about .school,#now .current>a,#contact :is(input,textarea){background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)}
