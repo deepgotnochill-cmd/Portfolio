@@ -460,3 +460,95 @@ html {
     will-change: auto;
   }
 }
+/* recruiter-motion-flow-v2 */
+html,
+body {
+  overflow-x: clip;
+  scroll-padding-top: 88px;
+}
+
+::selection {
+  background-color: #964734;
+  color: #F4FBFC;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth frosted glass across iOS Safari & desktop */
+.glass-pill,
+.desktopNavDock {
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Accessible cyan-teal focus ring */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid #0FA4AF;
+  outline-offset: 2px;
+}
+
+/* Damped editorial lift on interactive cards */
+.spotPanel {
+  border-color: rgba(175, 221, 229, 0.14);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.spotPanel:hover {
+  transform: translateY(-3px);
+  border-color: rgba(175, 221, 229, 0.3);
+}
+
+/* Smooth GPU-only anchor/card settle */
+@keyframes heroSettle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-settle {
+  animation: heroSettle 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Mobile header collision guard (360px - 899px) */
+@media (max-width: 899px) {
+  .desktopNavDock {
+    display: none !important;
+  }
+
+  header a,
+  header button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .spotPanel,
+  .spotPanel:hover,
+  .hero-settle {
+    transform: none !important;
+    animation: none !important;
+    will-change: auto;
+  }
+}
