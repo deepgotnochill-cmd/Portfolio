@@ -16,7 +16,6 @@ export default function SmoothScrollProvider({ children }: { children?: ReactNod
             Boolean(node.closest('dialog[open], [data-lenis-prevent], .caseDrawer, .jukebox')),
         })
 
-    // Cursor-tracking matte steel glow coordinates on titles & cards
     let rafId = 0
     const onPointerMove = (e: PointerEvent) => {
       if (prefersReduced || e.pointerType === 'touch') return
