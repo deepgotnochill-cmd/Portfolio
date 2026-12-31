@@ -15,6 +15,7 @@ import {existsSync} from 'node:fs'
 import {profile as p,highlights,socials,skills} from '@/data/portfolio'
 import {Shell} from './ui'
 import {base} from './site'
+import {Analytics} from '@vercel/analytics/next'
 
 const sans=local({src:'../../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2',variable:'--sans',weight:'100 900',adjustFontFallback:false})
 const mono=local({src:'../../node_modules/next/dist/next-devtools/server/font/geist-mono-latin.woff2',variable:'--mono',adjustFontFallback:false})
@@ -63,4 +64,4 @@ const showcase={
 }
 return <html lang="en" className={sans.variable+' '+mono.variable+' '+display.variable+' '+siteFonts}><body>
 <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@graph':[person,showcase,{'@type':'WebSite','@id':base+'/#website',name:siteName,alternateName:[p.name,'deepdattachaudhury'],url:base,publisher:{'@id':base+'/#deep'}}]}).replace(/</g,'\\u003c')}}/>
-<IntroSplash/><Shell portrait={portrait}>{children}</Shell></body></html>}
+<IntroSplash/><Shell portrait={portrait}>{children}</Shell><Analytics/></body></html>}
