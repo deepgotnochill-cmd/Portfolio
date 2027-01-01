@@ -23,7 +23,7 @@ export default function Motion(){
   const ac=new AbortController(),on={signal:ac.signal,passive:true}
   const letters=Array.from(hero.querySelectorAll<HTMLElement>('.cipher'))
   const deep=letters.slice(0,4)
-  const stage=hero.querySelector<HTMLElement>('.portraitStage')
+  const stage=hero.querySelector<HTMLElement>('.portraitFrame')
   const copy=hero.querySelector<HTMLElement>('.copy')
   const runs:Animation[]=[]
 

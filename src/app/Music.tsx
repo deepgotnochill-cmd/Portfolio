@@ -1,141 +1,143 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import './music.css'
+import { createPortal } from 'react-dom'
 import { ArrowUpRight, Pause, Play, SkipBack, SkipForward, X } from 'lucide-react'
 import { music, profile } from '@/data/portfolio'
 
+type Update = { data: { position: number; duration: number; isPaused: boolean; isBuffering: boolean; playingURI?: string } }
 type Player = {
-  addListener: (event: 'ready', callback: () => void) => void
+  addListener: (event: string, callback: (e: Update) => void) => void
+  loadUri: (uri: string) => void
   play: () => void
+  pause: () => void
+  resume: () => void
+  seek: (seconds: number) => void
   destroy: () => void
 }
-
 type SpotifyAPI = {
-  createController: (
-    element: HTMLElement,
-    options: { uri: string; width: string; height: number },
-    callback: (player: Player) => void
-  ) => void
+  createController: (element: HTMLElement, options: { uri: string; width: string; height: number }, callback: (player: Player) => void) => void
 }
+type Status = 'loading' | 'playing' | 'paused' | 'error'
 
 let api: Promise<SpotifyAPI> | undefined
 
 function spotify() {
-  if (!api) {
-    api = new Promise<SpotifyAPI>((resolve, reject) => {
-      const host = window as Window & { onSpotifyIframeApiReady?: (value: SpotifyAPI) => void }
-      const script = document.createElement('script')
-      script.src = 'https://open.spotify.com/embed/iframe-api/v1'
-      const timer = setTimeout(() => reject(new Error('Spotify timeout')), 8000)
-      host.onSpotifyIframeApiReady = (value) => {
-        clearTimeout(timer)
-        resolve(value)
-      }
-      script.onerror = () => {
-        clearTimeout(timer)
-        reject(new Error('Embed API unavailable'))
-      }
-      document.head.append(script)
-    })
-  }
+  api ??= new Promise<SpotifyAPI>((resolve, reject) => {
+    const host = window as Window & { onSpotifyIframeApiReady?: (value: SpotifyAPI) => void }
+    const script = document.createElement('script')
+    const fail = () => { clearTimeout(timer); script.remove(); api = undefined; reject(new Error('Spotify unavailable')) }
+    const timer = setTimeout(fail, 8000)
+    host.onSpotifyIframeApiReady = (value) => { clearTimeout(timer); resolve(value) }
+    script.src = 'https://open.spotify.com/embed/iframe-api/v1'
+    script.onerror = fail
+    document.head.append(script)
+  })
   return api
 }
 
-function Stream({ id, title }: { id: string; title: string }) {
-  const mount = useRef<HTMLDivElement>(null)
-  const [fallback, setFallback] = useState(false)
+/* One controller for the life of the player: tracks are swapped, never stacked */
+function useSpotify(uri: string | null) {
+  const slot = useRef<HTMLDivElement>(null)
+  const player = useRef<Player | null>(null)
+  const want = useRef('')
+  const autoplay = useRef(false)
+  const creating = useRef(false)
+  const alive = useRef(true)
+  const watchdog = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const [status, setStatus] = useState<Status>('loading')
+  const [time, setTime] = useState({ position: 0, duration: 0 })
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
-    if (fallback) return
-    const root = mount.current!
-    let disposed = false
-    let controller: Player | undefined
-    const timeout = setTimeout(() => {
-      if (!disposed) setFallback(true)
-    }, 13000)
-
-    spotify()
-      .then((service) => {
-        if (disposed) return
-        const slot = document.createElement('div')
-        root.replaceChildren(slot)
-        service.createController(
-          slot,
-          { uri: 'spotify:track:' + id, width: '100%', height: 80 },
-          (player) => {
-            if (disposed) {
-              player.destroy()
-              return
-            }
-            controller = player
-            player.addListener('ready', () => {
-              clearTimeout(timeout)
-              if (!disposed) player.play()
-            })
-          }
-        )
-      })
-      .catch(() => {
-        if (!disposed) setFallback(true)
-      })
-
+    alive.current = true
     return () => {
-      disposed = true
-      clearTimeout(timeout)
-      controller?.destroy()
-      root.replaceChildren()
-    }
-  }, [id, fallback])
-
-  if (fallback) {
-    return (
-      <iframe
-        title={'Spotify • ' + title}
-        width="100%"
-        height="80"
-        src={'https://open.spotify.com/embed/track/' + id}
-        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-      />
-    )
-  }
-
-  return <div ref={mount} className="streamSlot" aria-label={'Spotify • ' + title} />
-}
-
-export default function Music() {
-  const [index, select] = useState<number | null>(null)
-  const [hovered, setHovered] = useState<number | null>(null)
-  const [paused, freeze] = useState(false)
-  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-
-  const track = index === null ? null : music[index]
-  const hoveredTrack = hovered === null ? null : music[hovered]
-  const captionTrack = hoveredTrack ?? track
-
-  useEffect(() => {
-    return () => {
-      if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current)
+      alive.current = false
+      clearTimeout(watchdog.current)
+      player.current?.destroy()
+      player.current = null
+      creating.current = false
     }
   }, [])
 
-  const handleHoverStart = (i: number) => {
-    setHovered(i)
-    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current)
-    hoverTimerRef.current = setTimeout(() => {
-      select(i)
-    }, 150)
-  }
-
-  const handleHoverEnd = () => {
-    setHovered(null)
-    if (hoverTimerRef.current) {
-      clearTimeout(hoverTimerRef.current)
-      hoverTimerRef.current = null
+  useEffect(() => {
+    clearTimeout(watchdog.current)
+    if (!uri) return
+    want.current = uri
+    autoplay.current = true
+    setStatus('loading')
+    setTime({ position: 0, duration: 0 })
+    const fail = () => { if (alive.current) setStatus('error') }
+    watchdog.current = setTimeout(fail, 10000)
+    if (player.current) {
+      player.current.loadUri(uri)
+      player.current.play()
+      return
     }
+    if (creating.current) return
+    creating.current = true
+    spotify().then((service) => {
+      if (!alive.current || !slot.current) return
+      const element = document.createElement('div')
+      slot.current.replaceChildren(element)
+      const initial = want.current
+      service.createController(element, { uri: initial, width: '100%', height: 80 }, (c) => {
+        if (!alive.current) return c.destroy()
+        player.current = c
+        creating.current = false
+        c.addListener('ready', () => { if (autoplay.current) c.play() })
+        c.addListener('playback_update', ({ data }) => {
+          if (data.playingURI && data.playingURI !== want.current) return
+          clearTimeout(watchdog.current)
+          if (!data.isPaused) autoplay.current = false
+          setStatus(data.isBuffering ? 'loading' : data.isPaused ? 'paused' : 'playing')
+          setTime({ position: data.position / 1000, duration: data.duration / 1000 })
+        })
+        if (want.current !== initial) c.loadUri(want.current)
+      })
+    }).catch(() => { creating.current = false; fail() })
+  }, [uri, attempt])
+
+  return {
+    slot, status, ...time,
+    toggle() {
+      const c = player.current
+      if (!c) return
+      autoplay.current = false
+      if (status === 'playing') c.pause()
+      else c.resume()
+    },
+    stop() { autoplay.current = false; player.current?.pause() },
+    seek(seconds: number) {
+      player.current?.seek(Math.floor(seconds))
+      setTime((t) => ({ ...t, position: seconds }))
+    },
+    retry() {
+      player.current?.destroy()
+      player.current = null
+      creating.current = false
+      slot.current?.replaceChildren()
+      setAttempt((n) => n + 1)
+    },
   }
+}
+
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+
+export default function Music() {
+  const [index, select] = useState<number | null>(null)
+  const [paused, freeze] = useState(false)
+  const [mounted, mount] = useState(false)
+  useEffect(() => mount(true), [])
+  const [drag, setDrag] = useState<number | null>(null)
+  const track = index === null ? null : music[index]
+  const audio = useSpotify(track ? 'spotify:track:' + track.id : null)
+  const playing = !!track && audio.status === 'playing'
+  const commit = () => { if (drag !== null) { audio.seek(drag); setDrag(null) } }
+  const pick = (i: number) => { setDrag(null); if (i === index && audio.status !== 'error') audio.toggle(); else select(i) }
 
   const change = (delta: number) =>
-    select((i) => ((i ?? 0) + delta + music.length) % music.length)
+    { setDrag(null); select((i) => ((i ?? 0) + delta + music.length) % music.length) }
 
   return (
     <div className="musicBand" id="music">
@@ -150,7 +152,7 @@ export default function Music() {
         }}
       >
         <div
-          className="flex w-max gap-6 sm:gap-8 animate-song-marquee"
+          className="songStrip flex w-max gap-6 sm:gap-8 animate-song-marquee"
           style={{
             animationDuration: '90s',
             animationPlayState: paused ? 'paused' : undefined,
@@ -160,52 +162,18 @@ export default function Music() {
             <div className="flex shrink-0 gap-6 sm:gap-8" aria-hidden={n === 1} key={n}>
               {music.map(({ title, artist, art, id }, i) => {
                 const isActive = i === index
-                const isHovered = i === hovered
-                const showDisc = isActive || isHovered
 
                 return (
-                  <motion.button
+                  <button
                     key={`${n}-${id}`}
                     type="button"
                     aria-pressed={isActive}
-                    aria-label={'Play ' + title + ' by ' + artist}
+                    aria-label={(isActive && playing ? 'Pause ' : 'Play ') + title + ' by ' + artist}
                     tabIndex={n ? -1 : 0}
-                    onClick={() => select(i)}
-                    onMouseEnter={() => handleHoverStart(i)}
-                    onMouseLeave={handleHoverEnd}
-                    whileHover={{ y: -4 }}
-                    transition={{ type: 'spring', stiffness: 360, damping: 26 }}
-                    className="group relative shrink-0 w-[220px] sm:w-[270px] aspect-[16/10] rounded-2xl focus:outline-none cursor-pointer"
+                    onClick={() => pick(i)}
+                    className="group relative shrink-0 w-[220px] sm:w-[270px] aspect-[16/10] rounded-2xl cursor-pointer transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-[#8CC0EC]"
                   >
-                    {/* Floating Top-Edge Vinyl Indicator */}
-                    <AnimatePresence>
-                      {showDisc && (
-                        <motion.div
-                          initial={{ opacity: 0, scale: 0.5, y: 8 }}
-                          animate={{
-                            opacity: 1,
-                            scale: 1,
-                            y: 0,
-                            rotate: isActive ? 360 : 0,
-                          }}
-                          exit={{ opacity: 0, scale: 0.5, y: 8 }}
-                          transition={
-                            isActive
-                              ? {
-                                  rotate: { repeat: Infinity, duration: 4, ease: 'linear' },
-                                  opacity: { duration: 0.18 },
-                                  scale: { type: 'spring', stiffness: 420, damping: 24 },
-                                }
-                              : { type: 'spring', stiffness: 420, damping: 24 }
-                          }
-                          className={`pointer-events-none absolute -top-4 left-1/2 -translate-x-1/2 z-20 flex h-8 w-8 items-center justify-center rounded-full shadow-lg ring-2 ring-[#060B14] ${
-                            isActive ? 'bg-[#3A6D9C]' : 'bg-[#9BB0CB]'
-                          }`}
-                        >
-                          <span className="h-2 w-2 rounded-full bg-[#060B14]" />
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                    {isActive && <span aria-hidden className="disc" data-spin={playing} />}
 
                     {/* Full-Bleed HD Artwork Card */}
                     <div
@@ -215,6 +183,7 @@ export default function Music() {
                           : 'ring-1 ring-[#3A6D9C]/15 group-hover:ring-[#3A6D9C]/55 group-hover:shadow-[0_12px_30px_rgba(0,0,0,0.45)]'
                       }`}
                     >
+                      <span aria-hidden className="artName">{title}</span>
                       <img
                         src={'https://i.scdn.co/image/ab67616d0000b273' + art}
                         loading="lazy"
@@ -228,10 +197,10 @@ export default function Music() {
                             img.hidden = true
                           }
                         }}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                        className="relative h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                       />
                     </div>
-                  </motion.button>
+                  </button>
                 )
               })}
             </div>
@@ -239,11 +208,8 @@ export default function Music() {
         </div>
       </div>
 
-      {/* Centered Monospace Caption */}
       <small className="mt-4 block text-center tracking-[0.2em]">
-        {captionTrack
-          ? `${captionTrack.title} — ${captionTrack.artist}`
-          : 'CURATED FOCUS & LATE-NIGHT CODING TRACKS'}
+        {track ? `${track.title} — ${track.artist}` : 'CURATED FOCUS & LATE-NIGHT CODING TRACKS'}
       </small>
 
       {/* Existing Controls */}
@@ -259,7 +225,7 @@ export default function Music() {
           <select
             aria-label="Choose a song"
             value={index ?? ''}
-            onChange={(e) => select(Number(e.target.value))}
+            onChange={(e) => { setDrag(null); select(Number(e.target.value)) }}
           >
             <option value="" disabled>
               Choose a song
@@ -276,31 +242,26 @@ export default function Music() {
         </a>
       </div>
 
-      {/* Existing Spotify Jukebox */}
-      {track && (
-        <aside className="jukebox" aria-label="Spotify player">
-          <div>
-            <button aria-label="Previous song" onClick={() => change(-1)}>
-              <SkipBack />
-            </button>
-            <button aria-label="Next song" onClick={() => change(1)}>
-              <SkipForward />
-            </button>
-            <a
-              href={'https://open.spotify.com/track/' + track.id}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-live="polite"
-            >
-              {track.title} ↗
-            </a>
-            <button aria-label="Close player" onClick={() => select(null)}>
-              <X />
-            </button>
-          </div>
-          <Stream key={track.id} title={track.title} id={track.id} />
-        </aside>
-      )}
+      {mounted && createPortal(<aside className="jukebox" aria-label="Spotify player" hidden={!track}>
+        <div>
+          <button aria-label="Previous song" onClick={() => change(-1)}><SkipBack /></button>
+          <button aria-label={playing ? 'Pause' : 'Play'} disabled={audio.status === 'loading' || audio.status === 'error'} onClick={audio.toggle}>
+            {playing ? <Pause /> : <Play />}
+          </button>
+          <button aria-label="Next song" onClick={() => change(1)}><SkipForward /></button>
+          {track && <a key={track.id} className="trackName" href={'https://open.spotify.com/track/' + track.id} target="_blank" rel="noopener noreferrer" aria-live="polite">{track.title} ↗</a>}
+          <button aria-label="Close player" onClick={() => { audio.stop(); select(null) }}><X /></button>
+        </div>
+        <div className="seek">
+          <span>{clock(drag ?? audio.position)}</span>
+          <input type="range" aria-label="Seek" min={0} max={audio.duration || 1} step={1} value={drag ?? audio.position} disabled={!audio.duration}
+            onChange={(e) => setDrag(Number(e.target.value))} onPointerUp={commit} onPointerCancel={commit} onKeyUp={commit} onBlur={commit} />
+          <span>{clock(audio.duration)}</span>
+        </div>
+        {audio.status === 'loading' && <p role="status">Loading track…</p>}
+        {audio.status === 'error' && <p role="alert">Spotify isn’t responding. <button onClick={audio.retry}>Try again</button></p>}
+        <div ref={audio.slot} className="streamSlot" />
+      </aside>, document.body)}
     </div>
   )
 }
