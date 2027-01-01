@@ -4,16 +4,6 @@ import {useContext,useEffect} from 'react'
 import {Preferences} from './Signal'
 
 const ease='cubic-bezier(.16,1,.3,1)'
-/* One motion language per project world */
-const worlds:Record<string,[Keyframe[],KeyframeAnimationOptions]>={
- /* Revlyth: stepped scan, like indexing a repository */
- revlyth:[[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}],{duration:800,easing:ease}],
- /* BahiAtlas: a ledger page laid down from its top binding */
- 'bahi-atlas':[[{transform:'perspective(1400px) rotateX(-38deg)',opacity:0},{transform:'perspective(1400px) rotateX(3deg)',opacity:1,offset:.75},{transform:'none',opacity:1}],{duration:1100,easing:'cubic-bezier(.4,0,.2,1)'}],
- /* AquaNova: water filling the frame */
- aquanova:[[{clipPath:'ellipse(60% 0% at 20% 100%)'},{clipPath:'ellipse(90% 65% at 55% 100%)',offset:.55},{clipPath:'ellipse(160% 160% at 50% 100%)'}],{duration:1500,easing:'cubic-bezier(.45,0,.25,1)'}],
-}
-
 export default function Motion(){
  const quiet=useContext(Preferences)
  useEffect(()=>{
@@ -99,19 +89,6 @@ export default function Motion(){
   hero.addEventListener('pointerdown',point,on)
   hero.addEventListener('pointerleave',leave,on)
 
-  /* Project worlds arrive once each */
-  const seen=new IntersectionObserver(list=>list.forEach(e=>{
-   if(!e.isIntersecting)return
-   seen.unobserve(e.target)
-   const world=worlds[(e.target.parentElement as HTMLElement).dataset.world!]
-   if(world)runs.push(e.target.animate(world[0],world[1]))
-  }),{threshold:0})
-  const scan=()=>document.querySelectorAll('[data-world]>.build').forEach(n=>seen.observe(n))
-  scan()
-  const results=document.querySelector('#work')
-  const changed=new MutationObserver(scan)
-  if(results)changed.observe(results,{childList:true,subtree:true})
-
   /* Hero sinks back as the page moves on */
   const layers=[copy,hero.querySelector<HTMLElement>('.portraitStage')]
   let tick=0
@@ -124,7 +101,7 @@ export default function Motion(){
 
   return()=>{
    cancelAnimationFrame(tick);layers.forEach(n=>{if(n){n.style.transform='';n.style.opacity=''}})
-   ac.abort();leave();waiting?.disconnect();changed.disconnect();seen.disconnect();watch.disconnect();sizer.disconnect()
+   ac.abort();leave();waiting?.disconnect();watch.disconnect();sizer.disconnect()
    cancelAnimationFrame(first);cancelAnimationFrame(raf);visible=false
    runs.forEach(a=>a.cancel());letters.forEach(l=>l.style.opacity='');canvas.remove()
   }

@@ -1,4 +1,5 @@
 'use client'
+import './showpiece.css'
 import React, { useState, useRef } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
@@ -31,21 +32,8 @@ function gmailComposeUrl(to: string, subject: string, body: string) {
 }
 
 export function Showcase({ item }: { item: Project }) {
-  const node = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: node, offset: ['start start', 'end start'] })
-  const scale = useTransform(scrollYProgress, [0, 0.64], [1, 0.76])
-  const opacity = useTransform(scrollYProgress, [0, 0.45], [1, 0])
-  const reduce = useReducedMotion()
-
   return (
-    <div ref={node} className="sequence" data-world={item.slug}>
-      <motion.div className="splashTitle" aria-hidden style={reduce ? {} : { scale, opacity }}>
-        {item.slug === 'hand-frame-ar-studio'
-          ? 'Hand Frame AR'
-          : item.slug === 'e-yantra'
-          ? 'e-Yantra'
-          : item.title}
-      </motion.div>
+    <div className="sequence showpiece" data-world={item.slug}>
       <article className="build spotPanel">
         <div className="buildBar">
           {item.url && (
@@ -64,11 +52,11 @@ export function Showcase({ item }: { item: Project }) {
             <ArrowUpRight />
           </Link>
         </div>
+        <h3 className="mega">
+          <Link href={'/projects/' + item.slug}>{item.title}</Link>
+        </h3>
         <div className="buildBody">
           <div>
-            <h3>
-              <Link href={'/projects/' + item.slug}>{item.title}</Link>
-            </h3>
             <p>{item.summary}</p>
             <div className="toolset">
               {item.tags.map((t) => (

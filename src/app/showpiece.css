@@ -1,0 +1,34 @@
+/* One large card per project, in normal flow: nothing overlaps, nothing to glitch */
+#work .sequence.showpiece{width:min(1640px,94vw);margin-left:calc(50% - min(820px,47vw));padding:0 0 clamp(36px,8vh,96px)}
+#work .showpiece .build{display:flex;flex-direction:column;justify-content:center;margin:0;overflow:hidden;border:1px solid #3A6D9C55;border-radius:32px;padding:clamp(20px,3.6vw,64px);background:radial-gradient(75% 85% at 78% 55%,#1B3354,transparent 70%),linear-gradient(160deg,#101E36,#070C18 65%);box-shadow:inset 0 1px #EEF3FA1f,0 40px 90px #0009}
+#work .showpiece[data-world=bahi-atlas] .build,#work .showpiece[data-world=e-yantra] .build{background:radial-gradient(75% 85% at 70% 100%,#1B3354,transparent 70%),linear-gradient(200deg,#101E36,#070C18 65%)}
+#work .showpiece .build h3.mega{margin:0 0 clamp(16px,3vh,36px);font:400 clamp(46px,9vw,164px)/.98 var(--anton,var(--sans)),sans-serif;letter-spacing:0;text-transform:uppercase}
+.showpiece .mega a{background:linear-gradient(180deg,#EEF3FA 35%,#8CC0EC);-webkit-background-clip:text;background-clip:text;color:transparent}
+#work .showpiece .buildBar{margin-bottom:clamp(14px,3vh,32px)}
+.showpiece .monitor{box-shadow:0 0 0 1px #3A6D9C}
+.showpiece .machine{filter:none;transition:translate .5s cubic-bezier(.16,1,.3,1)}
+@media(min-width:961px){
+ #work .showpiece .build{min-height:min(88svh,920px)}
+ #work .showpiece .buildBody{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,4vw,72px)}
+ .showpiece .buildBody p{font-size:clamp(17px,1.35vw,22px);line-height:1.6}
+ .showpiece .machine{width:100%;max-width:96vh;margin-inline:auto}
+ .showpiece .build:hover .machine{translate:0 -8px}
+}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+ html:not(.quiet) #work .showpiece .build{animation:cardIn linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+ html:not(.quiet) .showpiece .mega{animation:megaIn linear both;animation-timeline:view();animation-range:entry 20% cover 38%}
+ @keyframes cardIn{from{scale:.93;opacity:.35}to{scale:1;opacity:1}}
+ @keyframes megaIn{from{clip-path:inset(0 100% 0 0);translate:-40px 0}to{clip-path:inset(-10% 0 -10% 0);translate:0}}
+}}
+/* Desktop: title and story on the left, a tall screen on the right, all in one view */
+@media(min-width:961px){
+ #work .showpiece .build{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);grid-template-rows:auto 1fr auto;grid-template-areas:'bar bar' 'title art' 'body art';column-gap:clamp(28px,3.5vw,64px);align-content:center;min-height:min(90svh,920px);padding:clamp(22px,4vh,52px) clamp(28px,3.2vw,60px)}
+ #work .showpiece .buildBar{grid-area:bar;margin-bottom:12px}
+ #work .showpiece .build h3.mega{grid-area:title;align-self:end;margin:0 0 20px;font-size:min(5.6vw,12vh,112px)}
+ #work .showpiece .buildBody{display:contents}
+ #work .showpiece .buildBody>:first-child{grid-area:body;align-self:start}
+ #work .showpiece .buildBody>:last-child{grid-area:art;align-self:center}
+ #work .showpiece .machine{max-width:90vh}
+ .showpiece .buildBody p{font-size:clamp(15px,min(1.2vw,2.2vh),20px)}
+}
+#work .showpiece .build h3.mega,.showpiece .mega a{overflow-wrap:normal;word-break:keep-all;hyphens:none}
