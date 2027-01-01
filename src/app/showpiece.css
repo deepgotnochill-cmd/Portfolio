@@ -32,3 +32,9 @@
  .showpiece .buildBody p{font-size:clamp(15px,min(1.2vw,2.2vh),20px)}
 }
 #work .showpiece .build h3.mega,.showpiece .mega a{overflow-wrap:normal;word-break:keep-all;hyphens:none}
+.preview.realApp:has(.waiting){animation:none}
+.showpiece .preview .waiting{position:absolute;inset:0;display:grid;place-items:center;color:#9BB0CB}
+.showpiece .preview .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#070C18}
+.showpiece .preview .poster[hidden]{display:none}
+#work .showpiece .build{box-shadow:inset 0 1px #EEF3FA1f,0 18px 36px #0007;contain:paint}
+html #work .showpiece .build{animation:none!important}

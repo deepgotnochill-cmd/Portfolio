@@ -1,6 +1,7 @@
 'use client'
 import {useEffect,useRef,useState,type PointerEvent} from 'react'
 import {Topology} from './Signature'
+import SignalExpress from './SignalExpress'
 
 export default function Portrait(){
  const [state,set]=useState<'idle'|'in'|'out'>('idle'),[run,replay]=useState(0)
@@ -10,15 +11,32 @@ const train=useRef<SVGGElement>(null),lastRun=useRef(0)
  useEffect(()=>{
   const el=train.current
   if(!el||state==='idle')return
-  let from=new DOMMatrix(getComputedStyle(el).transform).m41
-  if(state==='in'&&(run!==lastRun.current||from>=419))from=-420
+  const replayed=run!==lastRun.current
   lastRun.current=run
+  let from=new DOMMatrix(getComputedStyle(el).transform).m41
+  const coming=state==='in',to=coming?0:540
+  const fresh=coming&&(replayed||from>=539||from<=-539)
+  if(fresh)from=-540
   el.getAnimations().forEach(a=>a.cancel())
-  const to=state==='in'?0:420
-  const still=matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.contains('quiet')
   el.style.transform=`translateX(${to}px)`
-  if(!still)el.animate([{transform:`translateX(${from}px)`},{transform:`translateX(${to}px)`}],{duration:state==='in'?1300:800,easing:state==='in'?'cubic-bezier(.22,1,.36,1)':'cubic-bezier(.6,0,.8,.4)'})
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.contains('quiet'))return
+  const at=(x:number)=>`translateX(${x}px)`
+  if(fresh){
+   /* headlight creeps in, the train rushes, brakes, settles */
+   el.animate([{transform:at(-540),easing:'linear'},{transform:at(-440),offset:.24,easing:'cubic-bezier(.12,.75,.25,1)'},{transform:at(5),offset:.88,easing:'ease-in-out'},{transform:at(0)}],{duration:1900})
+  }else if(!coming&&Math.abs(from)<1){
+   el.animate([{transform:at(0),easing:'ease-out'},{transform:at(-9),offset:.22,easing:'cubic-bezier(.55,0,.9,.45)'},{transform:at(540)}],{duration:1200})
+   el.querySelector('.streaks')?.animate([{opacity:0},{opacity:0,offset:.3},{opacity:.9,offset:.55},{opacity:.9}],{duration:1200})
+  }else el.animate([{transform:at(from)},{transform:at(to)}],{duration:900,easing:'cubic-bezier(.4,0,.2,1)'})
  },[state,run])
+ /* Loops only run while the card is on screen */
+ useEffect(()=>{
+  const svg=ref.current?.querySelector('.sx')
+  if(!svg)return
+  const io=new IntersectionObserver(([e])=>svg.toggleAttribute('data-seen',e.isIntersecting))
+  io.observe(svg)
+  return ()=>io.disconnect()
+ },[])
  function tilt(e?:PointerEvent){
   const el=ref.current
   if(!el||!matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches)return
@@ -32,23 +50,7 @@ const train=useRef<SVGGElement>(null),lastRun=useRef(0)
   <button type="button" className="portraitFrame" aria-label="Summon Deep Express" aria-pressed={state==='in'} onClick={()=>set(state==='in'?'out':'in')} onPointerMove={tilt} onPointerLeave={()=>tilt()}>
    <span className="view" ref={ref}>
     <img src="/avatar.png" alt="Deep Datta Chaudhury’s avatar" width={614} height={614} fetchPriority="high" draggable={false}/>
-    <svg className="rail" viewBox="0 0 400 70" aria-hidden="true">
-     <path d="M0 56Q200 44 400 56" fill="none" stroke="#8CC0EC" strokeWidth="1.5"/>
-     <g className="train" ref={train}>
-      {/* A signal express: microchip carriages towing a square wave */}
-      <path d="M-6 38h14V24h14v14h14V24h14v14h10" fill="none" stroke="#8CC0EC" strokeWidth="2"/>
-      {['PID','AI','ESP32'].map((chip,i)=>{const x=68+i*80;return <g key={chip}>
-        <path d={`M${x+8} 20v30M${x+22} 20v30M${x+36} 20v30M${x+50} 20v30M${x+64} 20v30`} stroke="#9BB0CB" strokeWidth="3"/>
-        <rect x={x} y="24" width="72" height="22" rx="4" fill="#0C1628" stroke="#8CC0EC"/>
-        <circle cx={x+8} cy="30" r="2" fill="#EEF3FA"/>
-        <text x={x+38} y="39" textAnchor="middle" fontSize="11" fontFamily="monospace" fill="#EEF3FA">{chip}</text>
-        <path d={`M${x+72} 35h8`} stroke="#8CC0EC" strokeWidth="2"/>
-      </g>})}
-      <path d="M308 22h14l22 13-22 13h-14z" fill="#3A6D9C" stroke="#EEF3FA"/>
-      <path d="M344 35L400 20V50Z" fill="#8CC0EC" opacity=".22"/>
-      <path d="M70 54H330" stroke="#8CC0EC" strokeWidth="3" strokeDasharray="2 10" opacity=".7"/>
-    </g>
-    </svg>
+    <SignalExpress train={train} state={state}/>
    </span>
   </button>
   <p className="hint">Click portrait · Summon Deep Express</p>

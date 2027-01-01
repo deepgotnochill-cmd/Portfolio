@@ -1,0 +1,11 @@
+.portraitStage .rail.sx .train{transform:translateX(-540px)}
+.sx .sxTrack{opacity:.28;transition:opacity .6s .5s}
+.sx[data-on=true] .sxTrack{opacity:1;transition-delay:0s}
+.sx .streaks,.sx .signal{opacity:0}
+.sx[data-on=true][data-seen] .signal{animation:sxSignal 2.6s 1.7s linear infinite}
+.sx[data-on=true][data-seen] .win{animation:sxShimmer 3.4s ease-in-out infinite}
+.sx[data-on=true][data-seen] .win:nth-of-type(3n){animation-delay:-1.3s}
+@keyframes sxSignal{0%{transform:translateX(0);opacity:.9}100%{transform:translateX(500px);opacity:.9}}
+@keyframes sxShimmer{50%{opacity:.6}}
+.quiet .sx *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.sx *{animation:none!important;transition:none!important}}

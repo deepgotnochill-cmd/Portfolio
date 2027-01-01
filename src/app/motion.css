@@ -35,3 +35,4 @@ html[data-intro-active] :is(header>*,.portraitStage,.hero .baseline){opacity:0}
  html:not(.quiet) .arcFoot .deepWord{animation:closing linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
  @keyframes closing{from{clip-path:inset(0 50%);scale:.9;opacity:.2}to{clip-path:inset(-40px);scale:1;opacity:1}}
 }}
+.expressLine[data-off] *{animation-play-state:paused!important}

@@ -99,7 +99,13 @@ export default function Motion(){
   }
   addEventListener('scroll',()=>{tick||=requestAnimationFrame(sink)},on);sink()
 
+  /* Deep Express only animates while it can be seen */
+  const express=document.querySelector<HTMLElement>('.expressLine')
+  const idle=new IntersectionObserver(([e])=>express?.toggleAttribute('data-off',!e.isIntersecting))
+  if(express)idle.observe(express)
+
   return()=>{
+   idle.disconnect();express?.removeAttribute('data-off')
    cancelAnimationFrame(tick);layers.forEach(n=>{if(n){n.style.transform='';n.style.opacity=''}})
    ac.abort();leave();waiting?.disconnect();watch.disconnect();sizer.disconnect()
    cancelAnimationFrame(first);cancelAnimationFrame(raf);visible=false

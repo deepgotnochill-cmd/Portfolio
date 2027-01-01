@@ -56,3 +56,6 @@
  .words{grid-row:2}
  .words h3{font-size:clamp(44px,12vw,88px);margin:10px 0}
 }
+.film[data-live] .shot0 figcaption{opacity:clamp(0,(.3 - var(--p,0))*12,1)}
+.film[data-live] .shot1 figcaption{opacity:clamp(0,min((var(--p,0) - .41)*12,(.63 - var(--p,0))*12),1)}
+.film[data-live] .shot2 figcaption{opacity:clamp(0,(var(--p,0) - .76)*12,1)}
