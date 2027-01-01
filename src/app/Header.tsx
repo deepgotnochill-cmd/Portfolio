@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, useScroll } from 'framer-motion'
@@ -44,6 +44,25 @@ export default function Header({ resume, menu }: { resume: () => void; menu: () 
   const active = path === '/' ? section : 'work'
   const currentPill = hovered ?? active
 
+  /* The leading edge of the pill moves first, so it stretches as it travels */
+  const dock = useRef<HTMLElement>(null)
+  const [pill, setPill] = useState({ left: 0, right: 0, on: false, forward: true })
+  useEffect(() => {
+    const place = () => {
+      const bar = dock.current
+      const link = bar?.querySelector<HTMLElement>(`[data-key="${currentPill}"]`)
+      if (!bar || !link || !bar.clientWidth) return setPill((p) => ({ ...p, on: false }))
+      const left = link.offsetLeft
+      const right = bar.clientWidth - left - link.offsetWidth
+      setPill((p) => (p.left === left && p.right === right && p.on ? p : { left, right, on: true, forward: left > p.left }))
+    }
+    place()
+    addEventListener('resize', place)
+    return () => removeEventListener('resize', place)
+  }, [currentPill])
+  const fast = '.26s cubic-bezier(.3,.7,.2,1)'
+  const slow = '.52s .07s cubic-bezier(.3,.9,.2,1)'
+
   return (
     <>
       <motion.div aria-hidden className="scrollLine" style={{ scaleX: scrollYProgress }} />
@@ -59,9 +78,12 @@ export default function Header({ resume, menu }: { resume: () => void; menu: () 
         {/* Center: Floating Gooey Pill Dock (Desktop Only) */}
         <nav
           aria-label="Portfolio"
+          ref={dock}
           onMouseLeave={() => setHovered(null)}
-          className="desktopNavDock pointer-events-auto hidden lg:flex items-center gap-1 rounded-full border border-[#3A6D9C]/20 bg-[#0C1628]/75 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+          className="desktopNavDock relative pointer-events-auto hidden lg:flex items-center gap-1 rounded-full border border-[#3A6D9C]/20 bg-[#0C1628]/75 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl"
         >
+          <span aria-hidden className="navPill absolute top-1.5 bottom-1.5 rounded-full bg-[#3A6D9C]"
+            style={{ left: pill.left, right: pill.right, opacity: pill.on ? 1 : 0, transition: `left ${pill.forward ? slow : fast}, right ${pill.forward ? fast : slow}, opacity .2s` }} />
           {nav.map(([label, href]) => {
             const key = label.toLowerCase()
             const isActive = currentPill === key
@@ -69,19 +91,13 @@ export default function Header({ resume, menu }: { resume: () => void; menu: () 
               <Link
                 key={href}
                 href={href}
+                data-key={key}
                 onMouseEnter={() => setHovered(key)}
                 aria-current={active === key ? 'location' : undefined}
                 className={`relative rounded-full px-3.5 py-1.5 font-mono text-xs tracking-wide transition-colors ${
                   isActive ? 'text-white' : 'text-[#9BB0CB]/75 hover:text-[#9BB0CB]'
                 }`}
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="nav-gooey-pill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-                    className="absolute inset-0 -z-10 rounded-full bg-[#3A6D9C] shadow-sm"
-                  />
-                )}
                 {label}
               </Link>
             )

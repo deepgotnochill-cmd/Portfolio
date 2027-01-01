@@ -110,7 +110,18 @@ export default function Motion(){
   const changed=new MutationObserver(scan)
   if(results)changed.observe(results,{childList:true,subtree:true})
 
+  /* Hero sinks back as the page moves on */
+  const layers=[copy,hero.querySelector<HTMLElement>('.portraitStage')]
+  let tick=0
+  const sink=()=>{
+   tick=0
+   const q=Math.min(1,scrollY/(hero.offsetHeight*.85))
+   layers.forEach((n,i)=>{if(n){n.style.transform=q?`translate3d(0,${q*(i?60:130)}px,0) scale(${1-q*.08})`:'';n.style.opacity=q?String(1-q*.85):''}})
+  }
+  addEventListener('scroll',()=>{tick||=requestAnimationFrame(sink)},on);sink()
+
   return()=>{
+   cancelAnimationFrame(tick);layers.forEach(n=>{if(n){n.style.transform='';n.style.opacity=''}})
    ac.abort();leave();waiting?.disconnect();changed.disconnect();seen.disconnect();watch.disconnect();sizer.disconnect()
    cancelAnimationFrame(first);cancelAnimationFrame(raf);visible=false
    runs.forEach(a=>a.cancel());letters.forEach(l=>l.style.opacity='');canvas.remove()
