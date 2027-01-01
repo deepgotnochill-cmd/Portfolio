@@ -35,11 +35,19 @@ const train=useRef<SVGGElement>(null),lastRun=useRef(0)
     <svg className="rail" viewBox="0 0 400 70" aria-hidden="true">
      <path d="M0 56Q200 44 400 56" fill="none" stroke="#8CC0EC" strokeWidth="1.5"/>
      <g className="train" ref={train}>
-      <path d="M322 32L400 18V54Z" fill="#8CC0EC" opacity=".18"/>
-      <path d="M70 22H296Q320 26 326 46H70Z" fill="#101E36" stroke="#8CC0EC"/>
-      {[84,112,140,168,196,224,252,280].map(x=><rect key={x} x={x} y="29" width="18" height="8" rx="2" fill="#EEF3FA"/>)}
-      {[96,130,262,296].map(x=><circle key={x} cx={x} cy="49" r="4" fill="#4D84B5"/>)}
-     </g>
+      {/* A signal express: microchip carriages towing a square wave */}
+      <path d="M-6 38h14V24h14v14h14V24h14v14h10" fill="none" stroke="#8CC0EC" strokeWidth="2"/>
+      {['PID','AI','ESP32'].map((chip,i)=>{const x=68+i*80;return <g key={chip}>
+        <path d={`M${x+8} 20v30M${x+22} 20v30M${x+36} 20v30M${x+50} 20v30M${x+64} 20v30`} stroke="#9BB0CB" strokeWidth="3"/>
+        <rect x={x} y="24" width="72" height="22" rx="4" fill="#0C1628" stroke="#8CC0EC"/>
+        <circle cx={x+8} cy="30" r="2" fill="#EEF3FA"/>
+        <text x={x+38} y="39" textAnchor="middle" fontSize="11" fontFamily="monospace" fill="#EEF3FA">{chip}</text>
+        <path d={`M${x+72} 35h8`} stroke="#8CC0EC" strokeWidth="2"/>
+      </g>})}
+      <path d="M308 22h14l22 13-22 13h-14z" fill="#3A6D9C" stroke="#EEF3FA"/>
+      <path d="M344 35L400 20V50Z" fill="#8CC0EC" opacity=".22"/>
+      <path d="M70 54H330" stroke="#8CC0EC" strokeWidth="3" strokeDasharray="2 10" opacity=".7"/>
+    </g>
     </svg>
    </span>
   </button>

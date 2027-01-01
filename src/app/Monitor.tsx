@@ -7,6 +7,8 @@ export default function Monitor({url,title,children,camera=false}:{url?:string,t
  const modal=useRef<HTMLDialogElement>(null)
  const [large,expand]=useState(false)
  const [ready,show]=useState(false)
+ const [mounted,mount]=useState(false)
+ useEffect(()=>mount(true),[])
  useEffect(()=>{
   const screen=box.current!
   const resize=new ResizeObserver(([entry])=>{
@@ -20,7 +22,7 @@ export default function Monitor({url,title,children,camera=false}:{url?:string,t
    <div className="monitor" ref={box}>
     {url?<div className="preview realApp">
      {!ready&&<span className="waiting">{title}</span>}
-     <iframe title={title+' live overview'} src={url} loading="lazy" style={{pointerEvents:'none'}} tabIndex={-1} aria-hidden="true" sandbox="allow-scripts allow-same-origin" onLoad={()=>show(true)}/>
+     {mounted&&<iframe title={title+' live overview'} src={url} loading="lazy" style={{pointerEvents:'none',opacity:ready?1:0,transition:'opacity .6s'}} tabIndex={-1} aria-hidden="true" sandbox="allow-scripts allow-same-origin" onLoad={()=>show(true)}/>}
      <button className="expandArea" type="button" aria-label={'Expand '+title+' live preview'} onClick={()=>{expand(true);modal.current?.showModal()}}><span className="zoom"><Maximize2/> Expand</span></button>
     </div>:children}
    </div>

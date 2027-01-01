@@ -7,7 +7,7 @@ const ease='cubic-bezier(.16,1,.3,1)'
 /* One motion language per project world */
 const worlds:Record<string,[Keyframe[],KeyframeAnimationOptions]>={
  /* Revlyth: stepped scan, like indexing a repository */
- revlyth:[[{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)'}],{duration:900,easing:'steps(14,end)'}],
+ revlyth:[[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)'}],{duration:800,easing:ease}],
  /* BahiAtlas: a ledger page laid down from its top binding */
  'bahi-atlas':[[{transform:'perspective(1400px) rotateX(-38deg)',opacity:0},{transform:'perspective(1400px) rotateX(3deg)',opacity:1,offset:.75},{transform:'none',opacity:1}],{duration:1100,easing:'cubic-bezier(.4,0,.2,1)'}],
  /* AquaNova: water filling the frame */
@@ -29,6 +29,7 @@ export default function Motion(){
 
   /* Entrance, held until the intro splash lifts */
   const enter=()=>{
+   pop()
    letters.forEach((l,i)=>runs.push(l.animate(
     [{translate:i<4?`${(i-1.5)*.18}em .7em`:'0 .7em',clipPath:'inset(0 0 100% 0)'},{translate:'0 0',clipPath:'inset(-15% -10% -15% -10%)'}],
     {duration:i<4?1300:900,delay:i<4?i*90:320+i*28,easing:ease,fill:'backwards'})))
@@ -36,6 +37,7 @@ export default function Motion(){
    hero.querySelectorAll('.heroStudy,.byline,.introLinks').forEach((n,i)=>runs.push(n.animate(
     [{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(-20% -5% -20% 0)'}],{duration:1000,delay:750+i*140,easing:ease,fill:'backwards'})))
   }
+  const pop=()=>document.querySelectorAll('header>*,.portraitStage,.hero .baseline').forEach((n,i)=>runs.push(n.animate([{opacity:0,scale:'.86'},{opacity:1,scale:'1'}],{duration:800,delay:250+i*110,easing:'cubic-bezier(.2,1.3,.4,1)',fill:'backwards'})))
   let waiting:MutationObserver|undefined
   const first=requestAnimationFrame(()=>{
    if(!html.dataset.introActive)return enter()
@@ -103,7 +105,7 @@ export default function Motion(){
    seen.unobserve(e.target)
    const world=worlds[(e.target.parentElement as HTMLElement).dataset.world!]
    if(world)runs.push(e.target.animate(world[0],world[1]))
-  }),{threshold:.15})
+  }),{threshold:0})
   const scan=()=>document.querySelectorAll('[data-world]>.build').forEach(n=>seen.observe(n))
   scan()
   const results=document.querySelector('#work')

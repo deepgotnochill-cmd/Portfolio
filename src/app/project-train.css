@@ -1,6 +1,6 @@
 .expressLine{
  --car:min(34vw,392px);
- background:#0b2429;border:1px solid var(--line);border-radius:24px;
+ background:#101d35;border:1px solid var(--line);border-radius:24px;
  overflow:clip;margin:0 0 48px;isolation:isolate;
 }
 .stationHead,.dispatch,.boarding,.drive,.stops,.ticketLinks,.stationHead a,.ticketLinks a{
@@ -15,15 +15,15 @@
 .destination{
  position:absolute;left:3.5%;top:9%;color:#EEF3FA;font:500 12px var(--meta);
  letter-spacing:.11em;text-transform:uppercase;display:flex;align-items:center;gap:14px;
- background:#102e33da;border:1px solid #9BB0CB4d;padding:8px 14px;border-radius:5px
+ background:#13243fda;border:1px solid #9BB0CB4d;padding:8px 14px;border-radius:5px
 }
-.destination span{color:#ffbe8b;font-size:18px}
+.destination span{color:#acd1f1;font-size:18px}
 .trackBed{
- position:absolute;bottom:0;height:12%;left:0;right:0;border-top:4px solid #829695;
- background:repeating-linear-gradient(90deg,#162f34 0 12px,#060B14 12px 34px) top/100% 8px no-repeat,
- linear-gradient(#0a191f 8px,#425c5e 8px 11px,transparent 11px),
- repeating-linear-gradient(45deg,#091e21 0 56px,#234246 56px 64px);
- box-shadow:0 -2px #172629
+ position:absolute;bottom:0;height:12%;left:0;right:0;border-top:4px solid #679bc8;
+ background:repeating-linear-gradient(90deg,#142642 0 12px,#060B14 12px 34px) top/100% 8px no-repeat,
+ linear-gradient(#0d182c 8px,#2f5983 8px 11px,transparent 11px),
+ repeating-linear-gradient(45deg,#0e1a2f 0 56px,#1c3657 56px 64px);
+ box-shadow:0 -2px #12213b
 }
 .consist{
  width:var(--car);position:absolute;left:calc(50% - var(--car)/2);bottom:calc(12% + 4px);
@@ -36,22 +36,22 @@
 .coach{
  box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;
  gap:0;padding:0 2% 9%;color:#eef8f6;font-weight:650;container-type:inline-size;
- background:linear-gradient(#bccdc6 0 4%,#759296 4% 7%,#0b343a 7% 49%,#ecce9c 49% 53%,#116169 53% 82%,#0C1628 82%) center top/97% 99% no-repeat;
+ background:linear-gradient(#a5cdf0 0 4%,#6194c2 4% 7%,#152742 7% 49%,#b3d4f2 49% 53%,#284b72 53% 82%,#0C1628 82%) center top/97% 99% no-repeat;
  border-radius:7% 7% 0 0;transition:filter .25s;
 }
-.coach:before,.coach:after{content:"";position:absolute;width:3%;top:12%;bottom:26%;background:#081b20;border:1px solid #547276}
+.coach:before,.coach:after{content:"";position:absolute;width:3%;top:12%;bottom:26%;background:#0d192d;border:1px solid #4073a1}
 .coach:before{left:1%}.coach:after{right:1%}
 .coach[aria-pressed=true]{
- background-image:linear-gradient(#fbebcf 0 4%,#b88765 4% 7%,#702f25 7% 49%,#ffcf8c 49% 53%,#3A6D9C 53% 82%,#0C1628 82%)
+ background-image:linear-gradient(#d6e7f7 0 4%,#699dca 4% 7%,#224165 7% 49%,#b9d8f2 49% 53%,#3A6D9C 53% 82%,#0C1628 82%)
 }
 .coach:hover{color:white;filter:brightness(1.17)}
 .windows{position:absolute;left:7%;right:7%;top:16%;height:26%;display:flex;gap:2%}
 .windows i{
- flex:1;border-radius:17%;background:linear-gradient(117deg,#719699 30%,#99b5af 31% 46%,#5d888e 47%);
- border:2px solid #142c31;box-shadow:0 1px #ffffff42
+ flex:1;border-radius:17%;background:linear-gradient(117deg,#6296c3 30%,#84b8e4 31% 46%,#5286b4 47%);
+ border:2px solid #13243f;box-shadow:0 1px #ffffff42
 }
-.coach[aria-pressed=true] i{background:linear-gradient(115deg,#ffb766,#fff1bc 55%,#ffd078);box-shadow:0 0 10px #ffb76670}
-.windows i:nth-child(3n):after{content:"";display:block;width:100%;height:40%;background:#0a252b70;border-radius:4px 4px 0 0}
+.coach[aria-pressed=true] i{background:linear-gradient(115deg,#a2cbef,#dae9f7 55%,#b8d7f2);box-shadow:0 0 10px #a2cbef70}
+.windows i:nth-child(3n):after{content:"";display:block;width:100%;height:40%;background:#101e3570;border-radius:4px 4px 0 0}
 .coachLabel{display:flex;align-items:center;justify-content:center;gap:4cqw;font:600 4.35cqw/1.1 var(--inter,var(--sans));letter-spacing:-.025em;white-space:nowrap;height:11cqw}
 .coachLabel b{font:500 3.4cqw var(--meta);padding:.3cqw 1.6cqw;border:1px solid currentColor;border-radius:4px}
 .dispatch{border-bottom:1px dashed #9BB0CB53;padding-block:12px}
@@ -67,10 +67,10 @@
 .boarding{min-height:240px;padding-block:32px;background:var(--ocean)}
 .boarding>div:first-child{max-width:66%}
 .boarding h3{font:400 clamp(34px,4.2vw,62px)/1.04 var(--poster);text-transform:uppercase;letter-spacing:-.025em;margin:14px 0}
-.boarding p{max-width:64ch;color:#cee1e1}
+.boarding p{max-width:64ch;color:#bfdbf3}
 .ticketLinks{flex-direction:column;gap:8px;align-items:stretch;flex:none}
 .ticketLinks a{justify-content:space-between;min-width:175px;padding:10px 18px;border-radius:28px;border:1px solid var(--line)}
-.ticketLinks a:hover{background:#12616a;color:white}
+.ticketLinks a:hover{background:#284c73;color:white}
 @media(max-width:960px){
  .expressLine{--car:clamp(235px,47vw,335px)}
  .boarding{min-height:280px}
@@ -94,7 +94,7 @@
 }
 @media(prefers-reduced-motion:reduce){.consist{transition:none}}
 
-.headlight{filter:drop-shadow(0 0 5px #ffe09e)}
+.headlight{filter:drop-shadow(0 0 5px #c9e0f5)}
 @media(prefers-reduced-motion:no-preference){
  .consist[data-arrived=true]{animation:enterPlatform 2.1s cubic-bezier(.24,.68,.19,1) both}
  .consist[data-running=false]{animation-play-state:paused}

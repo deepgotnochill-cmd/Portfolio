@@ -12,7 +12,7 @@ function Valley(){
  return <svg className="valley" aria-hidden viewBox="0 0 1440 410" preserveAspectRatio="xMidYMid slice">
   <defs>
    <linearGradient id="dusk" x2="0" y2="1">
-    <stop stopColor="#427f87"/><stop offset=".52" stopColor="#ffd3ab"/><stop offset="1" stopColor="#af6250"/>
+    <stop stopColor="#16304F"/><stop offset=".52" stopColor="#3A6D9C"/><stop offset="1" stopColor="#0C1628"/>
    </linearGradient>
    <path id="pine" d="M0 0l-7 18h4l-9 16h6l-11 18h15v9h4v-9h15L6 34h6L3 18h4Z"/>
    <g id="mast">
@@ -21,20 +21,20 @@ function Valley(){
    </g>
   </defs>
   <path fill="url(#dusk)" d="M0 0h1440v410H0z"/>
-  <circle cx="805" cy="128" r="78" fill="#ffca93" opacity=".17"/>
-  <circle cx="805" cy="128" r="61" fill="#ffe5ae"/>
-  <g fill="#fff0cc" opacity=".54">
+  <circle cx="805" cy="128" r="78" fill="#8CC0EC" opacity=".17"/>
+  <circle cx="805" cy="128" r="61" fill="#EEF3FA"/>
+  <g fill="#9BB0CB" opacity=".54">
    <path d="M440 81h187l-66-3-25-6-16 4-33 1zm300 38h236l-101-4-19-3-37 4zm-98 18h146l-94-5z"/>
   </g>
-  <path fill="#849c98" d="M0 175L230 88l110 79 180-71 81 43 58-21 119 62 96-28 105-62 110 65 193-91 158 81v265H0Z"/>
-  <path fill="#527d7e" d="M0 80l233 92 73-41 98 12 166 67 104-53 53 31 90 8 172-69 55 23 142-85 254 108v240H0Z"/>
-  <path fill="#245960" d="M0 160L145 75l73 39 50-4 221 103 91-23 146 53 166-58 44 6 142-81 48 15 134-48 180 31v306H0Z"/>
+  <path fill="#2B4A6E" d="M0 175L230 88l110 79 180-71 81 43 58-21 119 62 96-28 105-62 110 65 193-91 158 81v265H0Z"/>
+  <path fill="#1E385A" d="M0 80l233 92 73-41 98 12 166 67 104-53 53 31 90 8 172-69 55 23 142-85 254 108v240H0Z"/>
+  <path fill="#152A47" d="M0 160L145 75l73 39 50-4 221 103 91-23 146 53 166-58 44 6 142-81 48 15 134-48 180 31v306H0Z"/>
   <g fill="#101E36">{Array.from({length:100},(_,i)=>{
    const h=25+(i*47%64)
    return <use key={i} href="#pine" transform={'translate('+i*15+' '+(261-h-Math.abs(48-i)*1.6)+') scale('+h/50+')'}/>
   })}</g>
   <path fill="#101E36" d="M0 189L720 263l720-74v230H0Z"/>
-  <path d="M633 81q7-2 12 4 2-7 10-9m-62 21q5-1 9 3 2-5 8-6m71 5q6 0 10 4 4-6 9-6" fill="none" stroke="#143b40" strokeLinecap="round"/>
+  <path d="M633 81q7-2 12 4 2-7 10-9m-62 21q5-1 9 3 2-5 8-6m71 5q6 0 10 4 4-6 9-6" fill="none" stroke="#101E36" strokeLinecap="round"/>
   <g fill="none" stroke="#101E36">
    {[110,510,910,1310].map(x=><g key={x} transform={'translate('+x+' 124)'}>
     <use href="#mast"/><path d="M-26 30q200 53 400 0M43 30q200 30 400 0"/>
@@ -46,28 +46,28 @@ function Valley(){
 
 function Chassis(){
  return <svg className="chassis" viewBox="0 0 340 27" aria-hidden>
-  <path d="M0 0h340v6H0zm101 6h138v14H101z" fill="#091c20"/>
+  <path d="M0 0h340v6H0zm101 6h138v14H101z" fill="#060B14"/>
   {[35,73,267,305].map(x=><g key={x}>
-   <circle cx={x} cy="14" r="12" fill="#07171b" stroke="#6a8382"/>
-   <circle className="rim" cx={x} cy="14" r="8" fill="none" stroke="#628083" strokeDasharray="4 8.57"/>
-   <circle cx={x} cy="14" r="5" fill="#486468"/>
+   <circle cx={x} cy="14" r="12" fill="#060B14" stroke="#9BB0CB"/>
+   <circle className="rim" cx={x} cy="14" r="8" fill="none" stroke="#4D84B5" strokeDasharray="4 8.57"/>
+   <circle cx={x} cy="14" r="5" fill="#3A6D9C"/>
   </g>)}
-  <path d="M28 10h52v6H28zm232 0h52v6h-52z" fill="#2e4b50"/>
+  <path d="M28 10h52v6H28zm232 0h52v6h-52z" fill="#2B4A6E"/>
  </svg>
 }
 
 function Engine(){
  return <div className="engineCar" aria-hidden>
   <svg viewBox="0 0 340 130">
-   <path fill="none" stroke="#112e31" style={{strokeWidth:4}} d="M247 32l-43-19 37-11h-20 42M98 25V14h72v11"/>
-   <path fill="#132d32" d="M12 117v-36l39-56q6-8 22-8h249l11 18v82z"/>
-   <path fill="#b55337" d="M12 108V81l37-53h284v80z"/>
-   <path fill="#f2deb4" d="M12 81h80l66-32h175v9H159L93 90H12z"/>
-   <path fill="#0a282e" d="M28 70l26-37h30v37zm68-37h25v24L96 69zm166 0h37v64h-37z"/>
-   <path fill="#9bcbc8" d="M34 66l22-30h16L48 66zm66-29h16l-16 17zm167 0h26v23h-26z"/>
-   <path fill="#203b3d" d="M8 99h326v14H8zm139-30h97v4h-97zm0 9h97v4h-97zm0 9h97v4h-97z"/>
-   <path fill="#ffedab" className="headlight" d="M12 79h17v9H12z"/>
-   <text x="165" y="44" fontSize="12" fontWeight="700" fill="#fff3d6">DDC  •  026</text>
+   <path fill="none" stroke="#101E36" style={{strokeWidth:4}} d="M247 32l-43-19 37-11h-20 42M98 25V14h72v11"/>
+   <path fill="#101E36" d="M12 117v-36l39-56q6-8 22-8h249l11 18v82z"/>
+   <path fill="#3A6D9C" d="M12 108V81l37-53h284v80z"/>
+   <path fill="#EEF3FA" d="M12 81h80l66-32h175v9H159L93 90H12z"/>
+   <path fill="#0B1526" d="M28 70l26-37h30v37zm68-37h25v24L96 69zm166 0h37v64h-37z"/>
+   <path fill="#8CC0EC" d="M34 66l22-30h16L48 66zm66-29h16l-16 17zm167 0h26v23h-26z"/>
+   <path fill="#1B3354" d="M8 99h326v14H8zm139-30h97v4h-97zm0 9h97v4h-97zm0 9h97v4h-97z"/>
+   <path fill="#EEF3FA" className="headlight" d="M12 79h17v9H12z"/>
+   <text x="165" y="44" fontSize="12" fontWeight="700" fill="#EEF3FA">DDC  •  026</text>
   </svg>
   <Chassis/>
  </div>

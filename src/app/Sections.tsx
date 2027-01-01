@@ -202,7 +202,7 @@ export function Contact() {
       <form ref={formRef} onSubmit={handleSubmit}>
         <small>What’s on your mind?</small>
         <div className="filters">
-          {['Project', 'Research', 'Hackathon', 'Other'].map((t) => (
+          {['Project', 'Freelance', 'Collaboration', 'Job', 'Internship', 'Just saying hi'].map((t) => (
             <button type="button" aria-pressed={topic === t} key={t} onClick={() => set(t)}>
               {t}
             </button>

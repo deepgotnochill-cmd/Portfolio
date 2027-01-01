@@ -10,3 +10,21 @@
  @keyframes caseOpen{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
 }
 @media(prefers-reduced-motion:reduce){.navPill{transition:none!important}}
+/* Gleam: display type, lit cards, scroll-linked arrivals */
+.heading h2,#beyond h3,#now h3,.capabilities button{font-family:var(--anton,var(--sans)),sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.heading h2{background:linear-gradient(100deg,#EEF3FA 40%,#8CC0EC 50%,#EEF3FA 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.degrees article,.current>a,.capabilities li,#beyond article,#now .row,.inquiry form{border:1px solid #3A6D9C66;border-radius:16px;background-image:radial-gradient(260px at var(--mx,50%) var(--my,0%),#3A6D9C40,transparent 70%);box-shadow:inset 0 1px #EEF3FA1f,0 0 24px #3A6D9C1f;transition:box-shadow .35s,border-color .35s}
+.degrees article:hover,.current>a:hover,.capabilities li:hover,#beyond article:hover,#now .row:hover{border-color:#8CC0EC;box-shadow:inset 0 1px #EEF3FA33,0 0 38px #3A6D9C80}
+.inquiry form{padding:24px}
+.inquiry input:focus,.inquiry textarea:focus{box-shadow:0 0 0 1px #8CC0EC,0 0 24px #3A6D9C80}
+.inquiry .filters button[aria-pressed=true]{background:#3A6D9C;color:#EEF3FA;box-shadow:0 0 20px #3A6D9C}
+.inquiry .filters{flex-wrap:wrap}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+ html:not(.quiet) :is(.degrees article,.current>a,.capabilities li,#beyond article,#now .row){animation:settle linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+ html:not(.quiet) .heading h2{animation:sheen linear both;animation-timeline:view()}
+ @keyframes settle{from{scale:.9;clip-path:inset(0 14% 0 14% round 16px);opacity:.2}to{scale:1;clip-path:inset(-40px round 16px);opacity:1}}
+ @keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
+}}
+.preview.realApp{background:linear-gradient(110deg,#0C1628 35%,#1B3354 50%,#0C1628 65%) 0 0/250% 100%}
+@media(prefers-reduced-motion:no-preference){.preview.realApp:has(.waiting){animation:loadSheen 1.6s linear infinite}}
+@keyframes loadSheen{from{background-position:100% 0}to{background-position:-50% 0}}
