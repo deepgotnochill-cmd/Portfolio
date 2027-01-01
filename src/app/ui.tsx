@@ -11,7 +11,6 @@ import Portrait from './Portrait'
 import {Lab,Capabilities,Polish} from './Signature'
 import CaseDrawer from './CaseDrawer'
 import Motion from './Motion'
-import Pitchverse from './Pitchverse'
 import ProjectTrain from './ProjectTrain'
 import Link from 'next/link'
 import {MotionConfig} from 'framer-motion'
@@ -130,7 +129,6 @@ export function Home(){
  </div>
  <div id="arsenal"><h3>Technical arsenal</h3>{Object.entries(skills).map(([k,v])=><div key={k} className="row"><b>{k}</b><p>{v}</p></div>)}</div>
  </section>
- <Pitchverse/>
  <Journey/>
  <section id="now" data-stop>
    <Heading n="04 — Now" title="Now"/>
