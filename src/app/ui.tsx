@@ -10,6 +10,7 @@ import SmoothScrollProvider from './SmoothScrollProvider'
 import Portrait from './Portrait'
 import {Lab,Capabilities,Polish} from './Signature'
 import CaseDrawer from './CaseDrawer'
+import Motion from './Motion'
 import ProjectTrain from './ProjectTrain'
 import Link from 'next/link'
 import {MotionConfig} from 'framer-motion'
@@ -87,7 +88,7 @@ export function Home(){
  const [index,setIndex]=useState(false)
  useEffect(()=>{try{setIndex(localStorage.getItem('workView')==='Index')}catch{}},[])
  
- return <main id="content"><Signal/><Polish/>
+ return <main id="content"><Signal/><Polish/><Motion/>
  <div className="hero" id="hero" data-stop>
  <Portrait/>
  <div className="copy">

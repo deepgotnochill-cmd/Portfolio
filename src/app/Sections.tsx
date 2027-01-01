@@ -38,7 +38,7 @@ export function Showcase({ item }: { item: Project }) {
   const reduce = useReducedMotion()
 
   return (
-    <div ref={node} className="sequence">
+    <div ref={node} className="sequence" data-world={item.slug}>
       <motion.div className="splashTitle" aria-hidden style={reduce ? {} : { scale, opacity }}>
         {item.slug === 'hand-frame-ar-studio'
           ? 'Hand Frame AR'

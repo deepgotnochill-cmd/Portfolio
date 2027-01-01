@@ -1,0 +1,9 @@
+.hero{isolation:isolate}
+.heroNet{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.7}
+.hero .cipher{display:inline-block}
+.portraitStage,.hero .copy{transition:translate .5s cubic-bezier(.16,1,.3,1)}
+.hero .cipher{transition:translate .3s ease-out}
+@media (prefers-reduced-motion:no-preference){
+ html:not(.quiet) .caseEnter{animation:caseOpen .7s cubic-bezier(.16,1,.3,1) backwards}
+ @keyframes caseOpen{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+}
