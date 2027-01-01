@@ -1,14 +1,6 @@
 .topology{position:absolute;right:0;top:50%;translate:0 -50%;width:min(36%,450px);background:#EEF3FA;border-radius:50% 50% 12px 12px;padding:14px;transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .topology svg,.lab svg{width:100%;height:auto}
 .topology .flow,.lab .flow{stroke-dasharray:10 5}
-.lab{border:1px solid var(--line);border-radius:12px;padding:clamp(1rem,3vw,2rem);margin-block:2rem;min-width:0}
-.labTabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem}
-.lab button{border:1px solid var(--line);border-radius:99px;padding:8px 16px;background:none;color:inherit}
-.lab button[aria-pressed=true]{background:#3A6D9C;color:#EEF3FA}
-.lab pre{margin:0 0 .75rem;white-space:pre-wrap}
-.lab code{display:block;padding:8px 12px}
-.lab code[data-changed=true]{background:#3A6D9C;color:#EEF3FA}
-.lab [data-leak=true]{border-left:3px solid #3A6D9C;padding-left:12px}
 .capabilities{list-style:none;padding:0;margin:3rem 0}
 .capabilities li{position:relative;border-top:1px solid var(--line)}
 .capabilities button{width:100%;padding:18px 0;background:none;border:0;color:inherit;font:400 clamp(1.4rem,3vw,2.2rem) var(--serif);text-align:left}
@@ -23,7 +15,6 @@
 @media(prefers-reduced-motion:no-preference){
  html:not(.quiet) .flow{animation:flow 1.6s linear infinite}
  html:not(.quiet) .orbit{transform-origin:200px 200px;animation:spin 90s linear infinite}
- html:not(.quiet) .labStage{animation:enter .35s ease-out}
 }
 @keyframes flow{to{stroke-dashoffset:-30}}
 @keyframes spin{to{transform:rotate(1turn)}}

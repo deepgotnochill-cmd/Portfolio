@@ -1,6 +1,8 @@
 'use client'
 import './signature.css'
-import {useEffect,useRef,useState,type PointerEvent} from 'react'
+import {useEffect,useRef,useState,type CSSProperties,type PointerEvent} from 'react'
+import './bench.css'
+import Link from 'next/link'
 import {interests,projects,skills} from '@/data/portfolio'
 
 export function Topology(){
@@ -26,25 +28,46 @@ export function Topology(){
 
 const diff={'Commit A':['const ref = "main"','return explain(repo, ref)'],'Commit B':['const ref = commit.sha','return explain(repo, ref)'],'AI Explanation':['const ref = commit.sha','The explanation now cites one fixed revision.']}
 const ledger=['Entry','Integer paise','Storage','Charts']
+const acts=[
+ {slug:'revlyth',name:'Revlyth',claim:'Every explanation, pinned to a commit.'},
+ {slug:'bahi-atlas',name:'BahiAtlas',claim:'Money, counted in whole paise.'},
+ {slug:'aquanova',name:'AquaNova',claim:'Find the leak in the flow.'}
+]
 export function Lab(){
- const [tab,setTab]=useState('Revlyth'),[view,setView]=useState<keyof typeof diff>('Commit A'),[node,setNode]=useState(0),[leak,setLeak]=useState(false)
- const bahi=projects.find(x=>x.slug==='bahi-atlas')!
- const pick=(list:string[],value:string,set:(v:string)=>void)=><div className="labTabs">{list.map(x=><button type="button" key={x} aria-pressed={x===value} onClick={()=>set(x)}>{x}</button>)}</div>
- return <div className="lab">
-  {pick(['Revlyth','BahiAtlas','AquaNova'],tab,setTab)}
-  <div className="labStage" key={tab}>
-   {tab==='Revlyth'&&<>{pick(Object.keys(diff),view,v=>setView(v as keyof typeof diff))}
-    <pre>{diff[view].map((line,i)=><code key={view+i} data-changed={i===(view==='AI Explanation'?1:0)&&view!=='Commit A'}>{line}</code>)}</pre><small>Illustrative example, not live repository output.</small></>}
-   {tab==='BahiAtlas'&&<>{pick(ledger,ledger[node],v=>setNode(ledger.indexOf(v)))}
-    <svg viewBox="0 0 400 70" aria-hidden="true"><path d="M20 35H380" stroke="#9BB0CB"/>{ledger.map((x,i)=><circle key={x} cx={20+i*120} cy="35" r={i===node?13:7} fill={i===node?'#3A6D9C':'#060B14'} stroke="#8CC0EC"/>)}</svg>
-    <p>{bahi.architecture[node]}</p></>}
-   {tab==='AquaNova'&&<><svg viewBox="0 0 400 110" role="img" aria-label={leak?'Leak detected':'Flow normal'} fill="none">
-     <path d="M10 45H390" stroke="#9BB0CB" strokeWidth="14" opacity=".25"/><path className="flow" d={leak?'M10 45H200':'M10 45H390'} stroke="#8CC0EC" strokeWidth="4"/>
-     {leak&&<path className="flow" d="M200 45V105" stroke="#3A6D9C" strokeWidth="5"/>}
-     {[80,200,320].map(x=><circle key={x} cx={x} cy="45" r="11" fill={leak&&x===200?'#3A6D9C':'#060B14'} stroke="#9BB0CB"/>)}
+ const [tab,setTab]=useState(0),[view,setView]=useState<keyof typeof diff>('Commit A'),[node,setNode]=useState(0),[leak,setLeak]=useState(false),[seen,setSeen]=useState(false)
+ const ref=useRef<HTMLDivElement>(null)
+ const act=acts[tab],data=projects.find(x=>x.slug===act.slug)!,bahi=projects.find(x=>x.slug==='bahi-atlas')!
+ useEffect(()=>{
+  const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){setSeen(true);io.disconnect()}})
+  io.observe(ref.current!)
+  return ()=>io.disconnect()
+ },[])
+ return <div className="lab bench" ref={ref} data-in={seen||undefined} data-act={act.slug}>
+  <div className="benchTabs" role="group" aria-label="Choose a project">{acts.map((x,i)=><button type="button" key={x.slug} aria-pressed={i===tab} onClick={()=>setTab(i)}>
+   <strong>{x.name}</strong><span>{projects.find(p=>p.slug===x.slug)?.field}</span>
+  </button>)}</div>
+  <div className="benchStage" key={act.slug}>
+   <div className="benchHead"><h3>{act.claim}</h3><Link href={'/projects/'+data.slug}>Read the {act.name} case study ↗</Link></div>
+   {tab===0&&<div className="editor">
+    <div className="commits">{(Object.keys(diff) as (keyof typeof diff)[]).map(x=><button type="button" key={x} aria-pressed={x===view} onClick={()=>setView(x)}>{x}</button>)}</div>
+    <pre key={view}>{diff[view].map((line,i)=><code key={line} data-changed={view!=='Commit A'&&i===(view==='AI Explanation'?1:0)}>{line}</code>)}</pre>
+    <small>Illustrative example, not live repository output.</small>
+   </div>}
+   {tab===1&&<div className="ledger">
+    <ol style={{'--at':node/(ledger.length-1)} as CSSProperties}>{ledger.map((x,i)=><li key={x} data-done={i<=node}>
+     <button type="button" aria-pressed={i===node} onClick={()=>setNode(i)}><i>{i+1}</i>{x}</button></li>)}</ol>
+    <p className="readout" key={node} aria-live="polite">{bahi.architecture[node]}</p>
+   </div>}
+   {tab===2&&<div className="pipeline" data-leak={leak}>
+    <svg viewBox="0 0 800 190" role="img" aria-label={leak?'Leak detected':'Flow normal'} fill="none">
+     <path className="pipe" d="M0 70H800"/>
+     <path className="water" d={leak?'M0 70H400':'M0 70H800'}/>
+     {leak&&<><path className="water dim" d="M400 70H800"/><path className="water spill" d="M400 84C400 120 380 140 366 180M400 84V184M400 84C400 120 420 140 434 180"/></>}
+     {[150,400,650].map(x=><g key={x} className="sensor" data-hot={leak&&x===400}><circle className="ping" cx={x} cy="70" r="24"/><circle cx={x} cy="70" r="22"/><circle cx={x} cy="70" r="6"/></g>)}
     </svg>
-    <button type="button" className="valve" aria-pressed={leak} onClick={()=>setLeak(!leak)}>{leak?'Close leak valve':'Open leak valve'}</button>
-    <p role="status" data-leak={leak}>{leak?'Simulated leak between the upstream and downstream sensors.':'Simulated flow is normal.'}</p></>}
+    <div><button type="button" className="valve" aria-pressed={leak} onClick={()=>setLeak(!leak)}>{leak?'Close leak valve':'Open leak valve'}</button>
+    <p className="readout" role="status">{leak?'Simulated leak between the upstream and downstream sensors.':'Simulated flow is normal.'}</p></div>
+   </div>}
   </div>
  </div>
 }

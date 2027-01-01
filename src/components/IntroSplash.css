@@ -13,4 +13,9 @@
 @keyframes introPush{from{scale:.9}to{scale:1.08}}
 @keyframes introDraw{from{scale:0 1}}
 @keyframes introOut{from{clip-path:inset(0)}to{clip-path:inset(50% 0);visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.dci-root{display:none}}
+.dci-root.short{animation:introFade .35s .8s forwards}
+.dci-root.short,.dci-root.short *{animation-delay:0s}
+.dci-root.short{animation-delay:.8s}
+.dci-root.short *,.dci-root.short::before,.dci-root.short::after{animation:none}
+@media(prefers-reduced-motion:reduce){.dci-root{animation:introFade .35s .8s forwards}.dci-root *,.dci-root::before,.dci-root::after{animation:none!important}}
+@keyframes introFade{to{opacity:0;visibility:hidden}}

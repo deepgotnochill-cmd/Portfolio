@@ -28,3 +28,10 @@
 .preview.realApp{background:linear-gradient(110deg,#0C1628 35%,#1B3354 50%,#0C1628 65%) 0 0/250% 100%}
 @media(prefers-reduced-motion:no-preference){.preview.realApp:has(.waiting){animation:loadSheen 1.6s linear infinite}}
 @keyframes loadSheen{from{background-position:100% 0}to{background-position:-50% 0}}
+html[data-intro-active] :is(header>*,.portraitStage,.hero .baseline){opacity:0}
+/* Closing shot: the intro's glowing DEEP returns at the end of the page */
+.arcFoot .deepWord{text-shadow:0 0 32px #3A6D9C}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+ html:not(.quiet) .arcFoot .deepWord{animation:closing linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+ @keyframes closing{from{clip-path:inset(0 50%);scale:.9;opacity:.2}to{clip-path:inset(-40px);scale:1;opacity:1}}
+}}
