@@ -49,7 +49,8 @@ const train=useRef<SVGGElement>(null),lastRun=useRef(0)
   <Topology/>
   <button type="button" className="portraitFrame" aria-label="Summon Deep Express" aria-pressed={state==='in'} onClick={()=>set(state==='in'?'out':'in')} onPointerMove={tilt} onPointerLeave={()=>tilt()}>
    <span className="view" ref={ref}>
-    <img src="/avatar.png" alt="Deep Datta Chaudhury’s avatar" width={614} height={614} fetchPriority="high" draggable={false}/>
+    <img src="/deep.jpg" alt="Deep Datta Chaudhury" width={1000} height={1050} fetchPriority="high" draggable={false}/>
+    <i className="grade" aria-hidden="true"/>
     <SignalExpress train={train} state={state}/>
    </span>
   </button>

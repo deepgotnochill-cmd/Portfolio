@@ -36,3 +36,18 @@ html[data-intro-active] :is(header>*,.portraitStage,.hero .baseline){opacity:0}
  @keyframes closing{from{clip-path:inset(0 50%);scale:.9;opacity:.2}to{clip-path:inset(-40px);scale:1;opacity:1}}
 }}
 .expressLine[data-off] *{animation-play-state:paused!important}
+/* The photo keeps its own colour on the face; only the surroundings fall into the site's night */
+.portraitStage .view .grade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 64% at 50% 42%,#0000 54%,#0C1628a6 76%,#060B14f2 100%),linear-gradient(#0000 68%,#060B14cc);box-shadow:inset 0 0 0 1px #8CC0EC66,inset 0 0 40px #3A6D9C99;border-radius:inherit}
+/* Glowing letters */
+.hero .cipher{--g:0;text-shadow:0 0 calc(var(--g)*14px) #EEF3FA,0 0 calc(var(--g)*44px) #8CC0EC,0 0 calc(var(--g)*80px) #3A6D9C}
+.heading h2{background:none!important;color:#EEF3FA!important;text-shadow:0 0 18px #3A6D9C99}
+.showpiece .mega a{text-shadow:none}
+.showpiece .mega{filter:none;text-shadow:0 0 26px #3A6D9C}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.quiet):not([data-intro-active]) .hero .cipher{animation:letterLight 6s calc(var(--n,0)*.09s + 2.2s) ease-in-out 3}
+ @keyframes letterLight{0%,14%,100%{text-shadow:0 0 calc(var(--g)*14px) #EEF3FA,0 0 calc(var(--g)*44px) #8CC0EC}6%{text-shadow:0 0 12px #EEF3FA,0 0 34px #8CC0EC,0 0 70px #3A6D9C}}
+ @supports (animation-timeline:view()){
+  html:not(.quiet) .heading h2,html:not(.quiet) .showpiece .mega{animation:ignite linear both!important;animation-timeline:view()!important;animation-range:entry 0% entry 100%!important}
+  @keyframes ignite{from{opacity:.2;scale:.96}to{opacity:1;scale:1}}
+ }
+}
