@@ -1,0 +1,269 @@
+.ix-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ix-item {
+  position: relative !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 18px !important;
+  border: 1px solid rgba(140, 192, 236, 0.14) !important;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 18, 34, 0.88) 0%,
+    rgba(8, 14, 28, 0.78) 100%
+  ) !important;
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    background 280ms ease,
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease !important;
+}
+
+/* Cinema spotlight: dim sibling rows when one is hovered */
+.ix-list:has(.ix-item:hover) .ix-item:not(:hover) {
+  opacity: 0.44;
+  transform: scale(0.992);
+}
+
+/* Cursor-tracking radial pool in each row's signature accent color */
+.ix-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    520px circle at var(--ix-mx, 30%) var(--ix-my, 50%),
+    color-mix(in srgb, var(--ix-accent, #8cc0ec) 22%, transparent) 0%,
+    color-mix(in srgb, var(--ix-accent, #8cc0ec) 7%, transparent) 38%,
+    transparent 72%
+  );
+  transition: opacity 300ms ease;
+  z-index: 0;
+}
+
+/* Diagonal brushed-glass sheen sweep */
+.ix-item::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -35%;
+  width: 28%;
+  height: 180%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+  transform: rotate(22deg) translateX(0);
+  opacity: 0;
+  z-index: 1;
+}
+
+.ix-item:hover {
+  opacity: 1 !important;
+  transform: translateY(-2px) scale(1.006);
+  border-color: color-mix(in srgb, var(--ix-accent, #8cc0ec) 52%, transparent) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ix-accent, #8cc0ec) 24%, transparent),
+    0 14px 38px -14px color-mix(in srgb, var(--ix-accent, #8cc0ec) 48%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--ix-accent, #8cc0ec) 30%, transparent) !important;
+}
+
+.ix-item:hover::before {
+  opacity: 1;
+}
+
+.ix-item:hover::after {
+  opacity: 1;
+  animation: ix-sheen 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ix-sheen {
+  0% {
+    transform: rotate(22deg) translateX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: rotate(22deg) translateX(520%);
+    opacity: 0;
+  }
+}
+
+/* Keep existing title crisp and glide right on hover */
+.ix-title-wrap {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), text-shadow 300ms ease;
+}
+
+.ix-item:hover .ix-title-wrap {
+  transform: translateX(10px);
+  text-shadow: 0 0 22px color-mix(in srgb, var(--ix-accent, #8cc0ec) 58%, transparent);
+}
+
+/* Left accent bar that ignites on hover */
+.ix-rail {
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--ix-accent, #8cc0ec);
+  box-shadow: 0 0 14px var(--ix-accent, #8cc0ec);
+  transform: scaleY(0.18);
+  opacity: 0;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+  z-index: 2;
+}
+
+.ix-item:hover .ix-rail {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+/* Index badge (01..08) */
+.ix-num {
+  position: relative;
+  z-index: 2;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(180, 204, 232, 0.42);
+  transition: color 240ms ease, text-shadow 240ms ease;
+  flex-shrink: 0;
+}
+
+.ix-item:hover .ix-num {
+  color: var(--ix-accent, #8cc0ec);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--ix-accent, #8cc0ec) 75%, transparent);
+}
+
+/* Right-side editorial signal deck */
+.ix-meta {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
+  flex-shrink: 0;
+  padding-right: 4px;
+}
+
+.ix-tags {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(190, 212, 238, 0.4);
+  transition: color 260ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+
+.ix-item:hover .ix-tags {
+  color: rgba(235, 244, 255, 0.92);
+  transform: translateX(-4px);
+}
+
+/* 3-bar micro signal pulse */
+.ix-pulse {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+  opacity: 0.22;
+  transition: opacity 240ms ease;
+}
+
+.ix-pulse i {
+  display: block;
+  width: 2px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--ix-accent, #8cc0ec);
+  box-shadow: 0 0 8px var(--ix-accent, #8cc0ec);
+}
+
+.ix-pulse i:nth-child(2) {
+  height: 9px;
+}
+
+.ix-pulse i:nth-child(3) {
+  height: 6px;
+}
+
+.ix-item:hover .ix-pulse {
+  opacity: 1;
+}
+
+.ix-item:hover .ix-pulse i {
+  animation: ix-bar 920ms ease-in-out infinite alternate;
+}
+
+.ix-item:hover .ix-pulse i:nth-child(2) {
+  animation-delay: 160ms;
+}
+
+.ix-item:hover .ix-pulse i:nth-child(3) {
+  animation-delay: 320ms;
+}
+
+@keyframes ix-bar {
+  0% {
+    transform: scaleY(0.45);
+  }
+  100% {
+    transform: scaleY(1.35);
+  }
+}
+
+.ix-arrow {
+  font-size: 15px;
+  line-height: 1;
+  color: rgba(186, 210, 238, 0.35);
+  transition: color 240ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ix-item:hover .ix-arrow {
+  color: var(--ix-accent, #8cc0ec);
+  transform: translate(3px, -3px);
+}
+
+/* Mobile cleanup */
+@media (max-width: 720px) {
+  .ix-tags,
+  .ix-pulse {
+    display: none;
+  }
+  .ix-item:hover .ix-title-wrap {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ix-item,
+  .ix-item::before,
+  .ix-item::after,
+  .ix-title-wrap,
+  .ix-pulse i {
+    animation: none !important;
+    transition: none !important;
+  }
+}
