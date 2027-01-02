@@ -2,7 +2,7 @@
 import {useEffect,useRef,useState,createContext,useContext} from 'react'
 import {matches} from './search'
 import Header,{nav} from './Header'
-import {Signal,Journey,Preferences} from './Signal'
+import {Journey,Preferences} from './Signal'
 import {Music,Showcase,Contact,Vault,Beyond} from './Sections'
 import {Cursor} from './Artwork'
 import {Footer} from './Footer'
@@ -11,6 +11,7 @@ import Portrait from './Portrait'
 import {Lab,Capabilities,Polish} from './Signature'
 import CaseDrawer from './CaseDrawer'
 import Motion from './Motion'
+import Nervous from './Nervous'
 import Pitchverse from './Pitchverse'
 import ProjectTrain from './ProjectTrain'
 import Link from 'next/link'
@@ -89,7 +90,7 @@ export function Home(){
  const [index,setIndex]=useState(false)
  useEffect(()=>{try{setIndex(localStorage.getItem('workView')==='Index')}catch{}},[])
  
- return <main id="content"><Signal/><Polish/><Motion/>
+ return <main id="content"><Nervous/><Polish/><Motion/>
  <div className="hero" id="hero" data-stop>
  <Portrait/>
  <div className="copy">
