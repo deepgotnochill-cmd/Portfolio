@@ -97,7 +97,7 @@ export function Cursor(){
 export function Preview({id}:{id:string}){
  const app=projects.find(item=>item.slug===id)
  if(!app)return null
- return <Monitor title={app.title} url={app.liveUrl} camera={id==='hand-frame-ar-studio'}>
+ return <Monitor title={app.title} url={app.liveUrl||app.live} camera={id==='hand-frame-ar-studio'}>
   {app.image&&<a className="screenPhoto" href={app.image} target="_blank" rel="noopener noreferrer">
    <img src={app.image} loading="lazy" decoding="async" alt={id==='e-yantra'?'e-Yantra simulation course in CoppeliaSim':'The Mask Within game artwork'}/>
   </a>}

@@ -40,7 +40,7 @@ export function Shell({children,portrait}:{children:React.ReactNode,portrait:boo
  async function copy(){try{await navigator.clipboard.writeText(p.email);tell('Email copied')}catch{tell(p.email)}setTimeout(()=>tell(''),3500)}
  const commands=[['Return to top','/#top'],[quiet?'Restore motion':'Reduce motion','motion'],['Arsenal','/#arsenal'],['Spotify',p.spotify],...nav,['View résumé','resume'],...(email?[['Copy email','copy']]:[]),...socials.map(([name,url])=>[name,url]),...projects.map(x=>[x.title,'/projects/'+x.slug])].filter(([s])=>matches(s,q))
  return <MotionConfig reducedMotion={quiet?"always":"user"}><Open.Provider value={open}>
- <a className="skip" href="#content">Skip to content</a><CaseDrawer closeMenu={()=>open(null)}/><div id="top"/>{!quiet&&<><SmoothScrollProvider/><Cursor/></>}<Header resume={()=>open('resume')} menu={()=>open('menu')}/>
+ <a className="skip" href="#content">Skip to content</a><CaseDrawer closeMenu={()=>open(null)}/><div id="top"/>{!quiet&&<><SmoothScrollProvider/></>}<Header resume={()=>open('resume')} menu={()=>open('menu')}/>
  <Preferences.Provider value={quiet}>{children}</Preferences.Provider>
  <Footer/>
  {toast&&<output>{toast}</output>}

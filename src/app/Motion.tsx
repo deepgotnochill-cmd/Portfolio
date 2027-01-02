@@ -36,45 +36,7 @@ export default function Motion(){
    waiting.observe(html,{attributeFilter:['data-intro-active']})
   })
 
-  /* Signal network: drifting nodes, links, and packets that travel them */
-  const canvas=document.createElement('canvas')
-  canvas.className='heroNet';canvas.setAttribute('aria-hidden','true')
-  hero.prepend(canvas)
-  const c=canvas.getContext('2d')!
-  let w=0,h=0,raf=0,visible=true,px=-999,py=-999
-  const count=innerWidth<700?18:40
-  const nodes=Array.from({length:count},(_,i)=>({x:(i*.7549+.1)%1,y:(i*.5698+.1)%1,p:i*2.4}))
-  const size=()=>{
-   const d=Math.min(devicePixelRatio,1.5);w=hero.clientWidth;h=hero.clientHeight
-   canvas.width=w*d;canvas.height=h*d;c.setTransform(d,0,0,d,0,0)
-  }
-  const draw=(t:number)=>{
-   raf=0;c.clearRect(0,0,w,h)
-   const pts=nodes.map(n=>{
-    let x=n.x*w+Math.sin(t/3200+n.p)*18,y=n.y*h+Math.cos(t/4100+n.p)*18
-    const dx=px-x,dy=py-y,near=Math.max(0,1-Math.hypot(dx,dy)/220)
-    x+=dx*near*.22;y+=dy*near*.22
-    return {x,y,near}
-   })
-   const reach=Math.min(320,w*.45)
-   pts.forEach((a,i)=>{
-    for(let j=i+1;j<pts.length;j++){
-     const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y)
-     if(d>reach)continue
-     c.strokeStyle=`rgba(77,132,181,${(1-d/reach)*(.45+a.near*.5)})`
-     c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()
-     if((i+j)%11===0){const k=(t/2600+i*.17)%1;c.fillStyle='#8CC0EC';c.fillRect(a.x+(b.x-a.x)*k-1.5,a.y+(b.y-a.y)*k-1.5,3,3)}
-    }
-    c.fillStyle=`rgba(140,192,236,${.35+a.near*.65})`
-    c.beginPath();c.arc(a.x,a.y,1.6+a.near*2,0,7);c.fill()
-   })
-   if(visible)raf=requestAnimationFrame(draw)
-  }
-  size()
-  const sizer=new ResizeObserver(size);sizer.observe(hero)
-  const watch=new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!raf)raf=requestAnimationFrame(draw)})
-  watch.observe(hero)
-
+  let px=-999,py=-999
   /* Depth and the DEEP signature answer the pointer; touch gets the tap */
   const point=(e:PointerEvent)=>{
    const r=hero.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top
@@ -107,9 +69,9 @@ export default function Motion(){
   return()=>{
    idle.disconnect();express?.removeAttribute('data-off')
    cancelAnimationFrame(tick);layers.forEach(n=>{if(n){n.style.transform='';n.style.opacity=''}})
-   ac.abort();leave();waiting?.disconnect();watch.disconnect();sizer.disconnect()
-   cancelAnimationFrame(first);cancelAnimationFrame(raf);visible=false
-   runs.forEach(a=>a.cancel());letters.forEach(l=>l.style.opacity='');canvas.remove()
+   ac.abort();leave();waiting?.disconnect();
+   cancelAnimationFrame(first);void px;void py
+   runs.forEach(a=>a.cancel());letters.forEach(l=>l.style.opacity='')
   }
  },[quiet])
  return null

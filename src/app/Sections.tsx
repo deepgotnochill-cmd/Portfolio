@@ -31,6 +31,17 @@ function gmailComposeUrl(to: string, subject: string, body: string) {
   )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
+/* Flow and decision come straight from the project data */
+function SystemView({ item }: { item: Project }) {
+  if (!item.architecture?.length) return null
+  return (
+    <div className="system">
+      <div><small>How it moves</small><ol>{item.architecture.slice(0, 4).map((step) => <li key={step}>{step}</li>)}</ol></div>
+      {item.solution && <div><small>Engineering decision</small><p>{item.solution}</p></div>}
+    </div>
+  )
+}
+
 export function Showcase({ item }: { item: Project }) {
   return (
     <div className="sequence showpiece" data-world={item.slug}>
@@ -70,6 +81,7 @@ export function Showcase({ item }: { item: Project }) {
           </div>
           <Preview id={item.slug} />
         </div>
+        <SystemView item={item} />
       </article>
     </div>
   )
