@@ -1,0 +1,169 @@
+.cg-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cg-root[data-active="true"] {
+  opacity: 1;
+}
+
+/* Soft volumetric atmospheric bloom (pre-baked gradient, zero blur repaint) */
+.cg-halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 440px;
+  height: 440px;
+  margin-left: -220px;
+  margin-top: -220px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(140, 192, 236, 0.145) 0%,
+    rgba(58, 109, 156, 0.088) 28%,
+    rgba(18, 42, 72, 0.036) 56%,
+    transparent 76%
+  );
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  opacity: 0.92;
+  transition: opacity 260ms ease;
+}
+
+.cg-root[data-state="link"] .cg-halo {
+  opacity: 1;
+  background: radial-gradient(
+    circle,
+    rgba(155, 208, 250, 0.19) 0%,
+    rgba(58, 109, 156, 0.11) 30%,
+    rgba(18, 42, 72, 0.04) 58%,
+    transparent 76%
+  );
+}
+
+.cg-root[data-state="media"] .cg-halo {
+  opacity: 0.96;
+}
+
+.cg-root[data-state="input"] .cg-halo {
+  opacity: 0.35;
+}
+
+/* Precision glass aperture ring */
+.cg-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  margin-left: -19px;
+  margin-top: -19px;
+  will-change: transform;
+}
+
+.cg-ring-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  border: 1px solid rgba(186, 220, 250, 0.36);
+  background: radial-gradient(
+    circle at 32% 30%,
+    rgba(238, 243, 250, 0.09) 0%,
+    rgba(140, 192, 236, 0.04) 48%,
+    transparent 78%
+  );
+  box-shadow: 0 0 18px rgba(140, 192, 236, 0.18);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease,
+    opacity 200ms ease;
+}
+
+.cg-root[data-state="link"] .cg-ring-inner {
+  transform: scale(1.56);
+  border-color: rgba(140, 192, 236, 0.72);
+  background-color: rgba(140, 192, 236, 0.08);
+  box-shadow:
+    0 0 26px rgba(140, 192, 236, 0.34),
+    inset 0 0 14px rgba(140, 192, 236, 0.12);
+}
+
+.cg-root[data-state="media"] .cg-ring-inner {
+  transform: scale(2.1);
+  border-color: rgba(210, 232, 252, 0.48);
+  background-color: rgba(140, 192, 236, 0.035);
+  box-shadow: 0 0 32px rgba(140, 192, 236, 0.22);
+}
+
+.cg-root[data-state="input"] .cg-ring-inner {
+  transform: scale(0.65);
+  opacity: 0.22;
+}
+
+.cg-root[data-down="true"] .cg-ring-inner {
+  transform: scale(0.84);
+}
+
+/* Instant tactile specular dot */
+.cg-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  margin-top: -2.5px;
+  border-radius: 9999px;
+  background: #eef3fa;
+  box-shadow: 0 0 10px rgba(140, 192, 236, 0.9);
+  will-change: transform, opacity;
+  transition: opacity 180ms ease;
+}
+
+.cg-root[data-state="input"] .cg-dot {
+  opacity: 0.18;
+}
+
+/* Single reused click echo ripple */
+.cg-ripple {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 9999px;
+  border: 1px solid rgba(186, 224, 255, 0.72);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.cg-ripple.is-active {
+  animation: cg-echo 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cg-echo {
+  0% {
+    opacity: 0.78;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 6.4;
+  }
+}
+
+/* Never show custom cursor on touch or reduced-motion */
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cg-root {
+    display: none !important;
+  }
+}
