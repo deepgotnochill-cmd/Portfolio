@@ -4,18 +4,24 @@
 .spine .cord,.spine .charge{left:13px;top:0;width:2px;height:100%;background:#3A6D9C55}
 .spine .charge{background:#8CC0EC;transform-origin:top;transform:scaleY(var(--at))}
 .spine .head{left:0;top:0;width:100%;height:100%;transform:translateY(calc(var(--at) * 100%))}
-.spine .head::before{content:'';position:absolute;left:7px;top:-7px;width:14px;height:14px;rotate:45deg;border-radius:3px;background:#EEF3FA;box-shadow:0 0 0 5px #3A6D9C66,0 0 22px 6px #8CC0EC88}
-.spine .head::after{content:'';position:absolute;left:5px;top:-9px;width:18px;height:18px;border:1px solid #8CC0EC;border-radius:50%}
+.spine .head::before{content:'';position:absolute;left:6px;top:-8px;width:16px;height:16px;border-radius:50%;background:radial-gradient(#EEF3FA 0 22%,#8CC0EC 38%,#3A6D9C88 58%,#3A6D9C00 72%)}
+.spine .head svg{position:absolute;left:-6px;top:-20px;width:40px;height:40px;fill:none;stroke:#EEF3FA;stroke-width:.9;opacity:0}
+.spine[data-moving=true] .head svg{opacity:1}
 .spine button{position:absolute;left:0;width:28px;height:28px;margin-top:-14px;padding:0;background:none;border:0;cursor:pointer}
 .spine button::before{content:'';position:absolute;left:6px;top:11px;width:16px;height:6px;border-radius:6px;background:#0C1628;border:1px solid #3A6D9C;transition:scale .25s,background .25s}
 .spine button:hover::before,.spine button:focus-visible::before{scale:1.4;background:#8CC0EC}
 .spine span{position:absolute;left:34px;top:4px;padding:3px 10px;border:1px solid #3A6D9C;border-radius:99px;background:#0C1628;color:#EEF3FA;font:11px var(--jet,var(--mono)),monospace;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
 .spine button:hover span,.spine button:focus-visible span{opacity:1}
 @media(prefers-reduced-motion:no-preference){
- .spine .head::after{animation:spinePulse 1.8s ease-out infinite}
+ .spine[data-moving=true] .head path{animation:crackle .34s steps(1) infinite}
+ .spine[data-moving=true] .head path+path{animation-delay:-.17s}
  .spine [aria-current] span{animation:spineName 2.2s}
  .quiet .spine *{animation:none!important}
 }
-@keyframes spinePulse{from{scale:.7;opacity:1}to{scale:2.2;opacity:0}}
+@keyframes crackle{0%{opacity:1}50%{opacity:.15;scale:-1 1}}
+.storm[data-live=false] .arc{visibility:hidden}
 @keyframes spineName{10%,75%{opacity:1}100%{opacity:0}}
-@media(max-width:899px){.spine{display:none}.nerves{opacity:.7}}
+@media(max-width:899px){.spine{display:none}.nerves{opacity:.75}}
+/* strikes lose strength before they reach the reading column */
+.arc:nth-of-type(3){-webkit-mask-image:linear-gradient(90deg,#000 12%,#0006 45%,#0002 70%,#0000);mask-image:linear-gradient(90deg,#000 12%,#0006 45%,#0002 70%,#0000)}
+.arc:nth-of-type(4){-webkit-mask-image:linear-gradient(270deg,#000 25%,#0004 70%,#0000);mask-image:linear-gradient(270deg,#000 25%,#0004 70%,#0000)}
