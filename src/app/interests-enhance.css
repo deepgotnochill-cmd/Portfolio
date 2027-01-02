@@ -267,3 +267,22 @@
     transition: none !important;
   }
 }
+/* Click & first-hover glow burst pulse */
+.ix-item.ix-burst {
+  animation: ix-impact 560ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ix-impact {
+  0% {
+    box-shadow:
+      0 0 0 0 color-mix(in srgb, var(--ix-accent, #8cc0ec) 68%, transparent),
+      0 0 28px color-mix(in srgb, var(--ix-accent, #8cc0ec) 52%, transparent),
+      inset 0 0 26px color-mix(in srgb, var(--ix-accent, #8cc0ec) 28%, transparent);
+  }
+  100% {
+    box-shadow:
+      0 0 0 18px color-mix(in srgb, var(--ix-accent, #8cc0ec) 0%, transparent),
+      0 14px 38px -14px color-mix(in srgb, var(--ix-accent, #8cc0ec) 48%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--ix-accent, #8cc0ec) 30%, transparent);
+  }
+}

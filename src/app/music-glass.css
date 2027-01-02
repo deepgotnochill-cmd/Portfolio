@@ -1,0 +1,144 @@
+/* Full-bleed premium glossy glass music cards (zero padding, zero player chrome) */
+.mg-strip:has(.mg-card:hover) .mg-card:not(:hover) {
+  opacity: 0.54;
+  filter: saturate(0.72) brightness(0.86);
+  transform: scale(0.975);
+}
+
+.mg-card {
+  position: relative !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(12, 20, 36, 0.35) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.10),
+    0 10px 28px -12px rgba(0, 0, 0, 0.72) !important;
+  backdrop-filter: blur(10px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(140%) !important;
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease,
+    opacity 280ms ease,
+    filter 280ms ease !important;
+  will-change: transform, box-shadow;
+}
+
+/* Force album art to cover 100% edge-to-edge */
+.mg-card > img,
+.mg-card img.mg-cover {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: inherit !important;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), filter 320ms ease !important;
+  z-index: 0 !important;
+}
+
+/* Hide visible play / pause / resume player controls cleanly */
+.mg-card button[aria-label*="play" i],
+.mg-card button[aria-label*="pause" i],
+.mg-card .play,
+.mg-card .controls,
+.mg-card [class*="playBtn" i],
+.mg-card [class*="playerBar" i],
+.mg-card [class*="progress" i] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Layer 1: Convex premium glass specular reflection */
+.mg-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      142deg,
+      rgba(255, 255, 255, 0.30) 0%,
+      rgba(255, 255, 255, 0.08) 24%,
+      rgba(255, 255, 255, 0.0) 48%,
+      rgba(255, 255, 255, 0.04) 76%,
+      rgba(160, 212, 255, 0.14) 100%
+    );
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.42);
+  opacity: 0.78;
+  transition: opacity 280ms ease;
+}
+
+/* Layer 2: Cursor-tracking liquid gloss highlight */
+.mg-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(
+    220px circle at var(--mg-mx, 50%) var(--mg-my, 35%),
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(160, 214, 255, 0.14) 34%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 260ms ease;
+}
+
+.mg-card:hover,
+.mg-card[data-mg-playing="true"] {
+  z-index: 8;
+  opacity: 1 !important;
+  filter: none !important;
+  transform: translateY(-6px) scale(1.065) !important;
+  border-color: rgba(190, 226, 255, 0.58) !important;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+    inset 0 0 0 1px rgba(180, 224, 255, 0.25),
+    0 22px 46px -12px rgba(0, 0, 0, 0.78),
+    0 0 30px rgba(140, 192, 236, 0.36) !important;
+}
+
+.mg-card:hover img.mg-cover,
+.mg-card:hover > img {
+  transform: scale(1.08);
+  filter: contrast(1.06) saturate(1.12);
+}
+
+.mg-card:hover::before {
+  opacity: 1;
+}
+
+.mg-card:hover::after {
+  opacity: 1;
+}
+
+/* Subtle floating glass caption (appears only on hover) */
+.mg-card figcaption,
+.mg-card [class*="caption" i],
+.mg-card [class*="label" i] {
+  position: relative;
+  z-index: 4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-card,
+  .mg-card img,
+  .mg-card::before,
+  .mg-card::after {
+    transition: none !important;
+  }
+}

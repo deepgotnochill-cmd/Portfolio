@@ -1,4 +1,6 @@
-import {display,siteFonts} from '@display'
+import {display,siteFonts} from '@display'
+import "./music-glass.css";
+import MusicGlass from "./MusicGlass";
 import "./interests-enhance.css";
 import InterestsEnhance from "./InterestsEnhance";
 import "./cursor-glow.css";
@@ -70,4 +72,5 @@ return <html lang="en" className={sans.variable+' '+mono.variable+' '+display.va
 <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@graph':[person,showcase,{'@type':'WebSite','@id':base+'/#website',name:siteName,alternateName:[p.name,'deepdattachaudhury'],url:base,publisher:{'@id':base+'/#deep'}}]}).replace(/</g,'\\u003c')}}/>
 <IntroSplash/><Shell portrait={portrait}>{children}</Shell>        <CursorGlow />
               <InterestsEnhance />
+              <MusicGlass />
       </body></html>}

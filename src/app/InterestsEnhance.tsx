@@ -89,6 +89,14 @@ function enhanceInterests() {
     el.appendChild(titleWrap);
     el.appendChild(meta);
 
+    const triggerBurst = () => {
+      el.classList.remove('ix-burst');
+      void el.offsetWidth;
+      el.classList.add('ix-burst');
+    };
+    el.addEventListener('pointerenter', triggerBurst, { passive: true });
+    el.addEventListener('pointerdown', triggerBurst, { passive: true });
+
     el.addEventListener(
       'pointermove',
       (e: PointerEvent) => {
